@@ -13,7 +13,7 @@ sourceId: "3.10.2.1 Foundations/01 Agent 的定义与组成"
 ---
 # Agent 是什么：三条判据
 
-我见过不止一个团队，把 system prompt 里加上一句 "You are an autonomous agent. Think step by step and use tools when needed." 便称作上线了 Agent。演示很成功：模型确实调用了工具。三周后运维发现，它偶尔会连续调用同一接口十七次，账单翻了三倍，任务并没有完成。
+把 system prompt 里加一句 "You are an autonomous agent. Think step by step and use tools when needed." 就当成了 Agent，是相当常见的误解。演示通常很成功：模型确实会调用工具。问题出在演示之后——它会连续调用同一个接口十几次，账单翻上去，而任务并没有完成。
 
 问题不在那句话，在于他们只加了提示，没加循环、没加停止条件、没加失败处理。**Agent 不是模型的一种状态，而是一个系统的结构。** 这一节把结构里最硬的部分说清楚：怎么判断一个系统到底是不是 Agent，以及这条判据在工程实践中的含义。
 
