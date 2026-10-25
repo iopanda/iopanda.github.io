@@ -1,0 +1,120 @@
+---
+import AiTree from './AiTree.astro';
+import type { AiChapter } from '../lib/ai';
+
+interface Props {
+  chapters: AiChapter[];
+  activeChapter: string;
+  activeSection?: string;
+  activeSubsection?: string;
+  activeArticle?: string;
+}
+
+const { chapters, activeChapter, activeSection, activeSubsection, activeArticle } = Astro.props;
+---
+
+<button
+  class="ai-sidebar-open"
+  type="button"
+  data-ai-sidebar-open
+  aria-controls="ai-sidebar"
+  aria-expanded="false"
+  aria-label="打开专栏目录"
+>
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M2 4h12M2 8h12M2 12h12"></path>
+  </svg>
+  <span>目录</span>
+</button>
+
+<aside class="ai-sidebar" id="ai-sidebar" aria-label="专栏目录">
+  <div class="ai-sidebar-head">
+    <a class="ai-sidebar-home" href="/ai/">AI 专栏</a>
+    <button
+      class="ai-sidebar-collapse"
+      type="button"
+      data-ai-sidebar-collapse
+      aria-label="收起目录栏"
+      title="收起目录栏"
+    >
+      <span aria-hidden="true">‹</span>
+    </button>
+  </div>
+
+  <AiTree
+    chapters={chapters}
+    activeChapter={activeChapter}
+    activeSection={activeSection}
+    activeSubsection={activeSubsection}
+    activeArticle={activeArticle}
+  />
+</aside>
+
+<div class="ai-overlay" data-ai-overlay hidden></div>
+
+<script is:inline>
+  (() => {
+    const layout = document.querySelector('[data-ai-layout]');
+    const sidebar = document.querySelector('[data-ai-sidebar-open]');
+    const collapse = document.querySelector('[data-ai-sidebar-collapse]');
+    const overlay = document.querySelector('[data-ai-overlay]');
+    const panel = document.getElementById('ai-sidebar');
+    if (!layout || !sidebar || !panel) return;
+
+    const COLLAPSE_KEY = 'iopanda.aiSidebar.collapsed';
+    const mobileQuery = window.matchMedia('(max-width: 1100px)');
+
+    function readCollapsed() {
+      try {
+        return localStorage.getItem(COLLAPSE_KEY) === '1';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function setCollapsed(collapsed) {
+      layout.setAttribute('data-sidebar-collapsed', collapsed ? 'true' : 'false');
+      try {
+        localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0');
+      } catch (_) {
+        /* ignore */
+      }
+    }
+
+    function setDrawer(open) {
+      layout.setAttribute('data-drawer-open', open ? 'true' : 'false');
+      sidebar.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sidebar.setAttribute('aria-label', open ? '关闭专栏目录' : '打开专栏目录');
+      if (overlay) overlay.hidden = !open;
+      document.body.classList.toggle('is-drawer-open', open);
+    }
+
+    setCollapsed(readCollapsed());
+
+    sidebar.addEventListener('click', () => {
+      if (mobileQuery.matches) setDrawer(layout.getAttribute('data-drawer-open') !== 'true');
+      else setCollapsed(false);
+    });
+
+    collapse?.addEventListener('click', () => {
+      if (mobileQuery.matches) setDrawer(false);
+      else {
+        setCollapsed(true);
+        sidebar.focus?.();
+      }
+    });
+
+    overlay?.addEventListener('click', () => setDrawer(false));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && layout.getAttribute('data-drawer-open') === 'true') {
+        setDrawer(false);
+        sidebar.focus();
+      }
+    });
+
+    mobileQuery.addEventListener('change', (event) => {
+      if (!event.matches) setDrawer(false);
+    });
+  })();
+</script>

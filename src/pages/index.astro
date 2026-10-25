@@ -1,9 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getColumnsWithStats } from '../data/columns';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const aboutHref = `${base}/about/`;
 const githubHref = 'https://github.com/iopanda';
+const columns = await getColumnsWithStats();
+
+function columnHref(href: string): string {
+  return href.startsWith('http') ? href : `${base}${href}`;
+}
+
+const statusLabels = {
+  live: '在线',
+  soon: '筹备中',
+  archived: '归档',
+} as const;
 ---
 
 <BaseLayout
@@ -32,6 +44,45 @@ const githubHref = 'https://github.com/iopanda';
       >
         GitHub <span aria-hidden="true">↗</span>
       </a>
+    </div>
+  </section>
+
+  <section class="section columns-section" aria-labelledby="columns-title">
+    <div class="section-heading">
+      <h2 id="columns-title">专栏</h2>
+      <span>Columns</span>
+    </div>
+
+    <div class="column-grid">
+      {columns.map((column, index) => (
+        <a class="column-card" href={columnHref(column.href)}>
+          <div class="column-card-top">
+            <span class="column-index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span class:list={['column-status', `column-status--${column.status}`]}>
+              {statusLabels[column.status]}
+            </span>
+          </div>
+
+          <p class="column-subtitle">{column.subtitle}</p>
+          <h3>{column.title}</h3>
+          <p class="column-description">{column.description}</p>
+
+          <div class="column-card-foot">
+            {column.stats ? (
+              <span class="column-stats">
+                <strong>{column.stats.articles}</strong> 篇 ·{' '}
+                <strong>{column.stats.chapters}</strong> 章 ·{' '}
+                <strong>{column.stats.sections}</strong> 节
+              </span>
+            ) : (
+              <span class="column-stats">即将上线</span>
+            )}
+            <span class="column-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 

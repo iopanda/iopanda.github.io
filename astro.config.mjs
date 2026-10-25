@@ -1,7 +1,10 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { remarkObsidian } from './src/lib/remark-obsidian.mjs';
+import { rehypeCodeBlocks, rehypeSourceReferences } from './src/lib/rehype-code-blocks.mjs';
 
 /**
  * Markdown 正文里的 <img> 默认没有 loading 属性，又没有引入 remark/rehype 插件；
@@ -48,5 +51,11 @@ const lazyAiImages = {
 export default defineConfig({
   site: 'https://iopanda.github.io',
   base: '/',
+  markdown: {
+    processor: satteri({
+      mdastPlugins: [remarkObsidian],
+      hastPlugins: [rehypeCodeBlocks, rehypeSourceReferences],
+    }),
+  },
   integrations: [lazyAiImages],
 });

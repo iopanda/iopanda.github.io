@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import AiTree from '../../../components/AiTree.astro';
+import AiSidebar from '../../../components/AiSidebar.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { getAiChapters } from '../../../lib/ai';
 
@@ -16,14 +16,12 @@ if (!chapter) {
   throw new Error(`AI chapter not found: ${Astro.url.pathname}`);
 }
 
-const description = `AI 专栏 ${chapter.title} 章：共 ${chapter.sectionCount} 节、${chapter.articleCount} 篇文章。`;
+const description = `AI 专栏 ${chapter.title} 章：共 ${chapter.sectionCount} 节、${chapter.subsectionCount} 个小节、${chapter.articleCount} 篇文章。`;
 ---
 
-<BaseLayout title={`${chapter.title} · AI 专栏`} description={description}>
-  <div class="ai-layout">
-    <aside class="ai-sidebar">
-      <AiTree chapters={chapters} activeChapter={chapter.dir} />
-    </aside>
+<BaseLayout title={`${chapter.title} · AI 专栏`} description={description} wide>
+  <div class="ai-layout" data-ai-layout data-sidebar-collapsed="false">
+    <AiSidebar chapters={chapters} activeChapter={chapter.dir} />
 
     <div class="ai-main">
       <Breadcrumbs
@@ -36,7 +34,9 @@ const description = `AI 专栏 ${chapter.title} 章：共 ${chapter.sectionCount
       <header class="ai-index-header">
         <p class="eyebrow">Chapter {String(chapter.number).padStart(2, '0')}</p>
         <h1>{chapter.title}</h1>
-        <p class="lede">{chapter.sectionCount} 节 · {chapter.articleCount} 篇文章</p>
+        <p class="lede">
+          {chapter.sectionCount} 节 · {chapter.subsectionCount} 个小节 · {chapter.articleCount} 篇文章
+        </p>
       </header>
 
       <ol class="ai-section-list">

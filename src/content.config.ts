@@ -10,6 +10,8 @@ const ai = defineCollection({
     chapterTitle: z.string(),
     section: z.number().int(),
     sectionTitle: z.string(),
+    subsection: z.number().int(),
+    subsectionTitle: z.string(),
     group: z.string().default(''),
     // 绝大多数值是 "YYYY-MM-DD HH:mm" 字符串；YAML 会把纯日期解析成 Date，统一还原成字符串。
     created: z

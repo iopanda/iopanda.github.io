@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import AiTree from '../../../../components/AiTree.astro';
+import AiSidebar from '../../../../components/AiSidebar.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
 import { getAiChapters } from '../../../../lib/ai';
 
@@ -24,15 +24,13 @@ if (!chapter || !section) {
 const description = `${chapter.title} / ${section.title}：${section.articleCount} 篇文章，按编号排序。`;
 ---
 
-<BaseLayout title={`${section.title} · ${chapter.title}`} description={description}>
-  <div class="ai-layout">
-    <aside class="ai-sidebar">
-      <AiTree
-        chapters={chapters}
-        activeChapter={chapter.dir}
-        activeSection={section.dir}
-      />
-    </aside>
+<BaseLayout title={`${section.title} · ${chapter.title}`} description={description} wide>
+  <div class="ai-layout" data-ai-layout data-sidebar-collapsed="false">
+    <AiSidebar
+      chapters={chapters}
+      activeChapter={chapter.dir}
+      activeSection={section.dir}
+    />
 
     <div class="ai-main">
       <Breadcrumbs
@@ -48,19 +46,49 @@ const description = `${chapter.title} / ${section.title}：${section.articleCoun
           Chapter {String(chapter.number).padStart(2, '0')} · Section {section.dir}
         </p>
         <h1>{section.title}</h1>
-        <p class="lede">{section.articleCount} 篇文章，按编号排序。</p>
+        <p class="lede">
+          {section.subsectionCount} 个小节 · {section.articleCount} 篇文章，按编号排序。
+        </p>
       </header>
 
-      <ol class="ai-article-list">
-        {section.articles.map((article) => (
-          <li>
-            <a href={article.url}>
-              <span class="num">{article.number}</span>
-              <span>{article.title}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      <section aria-labelledby="ai-subsections-title">
+        <div class="section-heading section-heading--tight">
+          <h2 id="ai-subsections-title">小节</h2>
+          <span>Subsections</span>
+        </div>
+
+        <ol class="ai-subsection-list">
+          {section.subsections.map((subsection) => (
+            <li>
+              <a href={subsection.url}>
+                <span class="ai-list-num">{subsection.dir}</span>
+                <span class="ai-list-title">{subsection.title}</span>
+                <span class="ai-list-count">{subsection.articleCount} 篇</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {section.directArticles.length > 0 && (
+        <section class="ai-direct-articles" aria-labelledby="ai-direct-title">
+          <div class="section-heading section-heading--tight">
+            <h2 id="ai-direct-title">本节文章</h2>
+            <span>Direct</span>
+          </div>
+
+          <ol class="ai-article-list">
+            {section.directArticles.map((article) => (
+              <li>
+                <a href={article.url}>
+                  <span class="num">{article.number}</span>
+                  <span>{article.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   </div>
 </BaseLayout>
