@@ -334,24 +334,11 @@ class Migrator:
             if not chapter_dir.is_dir():
                 raise SystemExit(f"missing chapter directory: {chapter_dir}")
 
-            # Chapter-root files form section 00 (章导览) as direct articles.
-            root_files = sorted(
-                (p for p in chapter_dir.iterdir() if p.is_file() and p.suffix.lower() == ".md"),
-                key=lambda p: natural_dir_key(p.name),
-            )
-            if root_files:
-                section = SectionPlan(
-                    chapter=chapter,
-                    chapter_slug=slug,
-                    chapter_title=chapter_title,
-                    section=0,
-                    title="章导览",
-                    directory=dirname,
-                )
-                section.direct_articles = [
-                    self._make_article(path, section, None) for path in root_files
-                ]
-                self._finalise_section(section)
+            # Chapter-root notes are scaffolding (reading plans, folder READMEs).
+            # They are not book content and are deliberately dropped.
+            for stale in (chapter_dir.glob("*.md"),):
+                for path in stale:
+                    print(f"skipped chapter-root note: {path.name}")
 
             section_dirs = []
             for path in chapter_dir.iterdir():
