@@ -15,7 +15,7 @@ sourceId: "3.10.3.1 Agent Frameworks/01 LangGraph/README"
 ---
 # LangGraph 概览
 
-> 在 [最小 ReAct Agent 实战](/ai/02-agents/01/06/) 里，我们已经手写过一个最小 Agent 循环：Thought → Action → Observation，能跑，但也很快暴露出工程问题——状态靠变量临时拼、出错后只能整轮重来、插入人工确认全靠 if/else、长流程一多就不知道自己现在到底在哪一步。LangGraph 的出现，正是为了把这类「会跑但不好管」的 Agent，重写成**显式状态 + 显式节点 + 显式边**的运行图：官方把它定义为一个面向 long-running、stateful agents 的 low-level orchestration framework，强调 durable execution、streaming、human-in-the-loop、persistence 与 memory。[1][6] 这一章要讲的不是 LangGraph 的 API 细节，而是它背后的工程判断：**为什么复杂 Agent 迟早会长成图，以及图为什么比一条长 prompt 链更适合交付。**
+> 在 [最小 ReAct Agent 实战](/ai/02-agents/01/08/) 里，我们已经手写过一个最小 Agent 循环：Thought → Action → Observation，能跑，但也很快暴露出工程问题——状态靠变量临时拼、出错后只能整轮重来、插入人工确认全靠 if/else、长流程一多就不知道自己现在到底在哪一步。LangGraph 的出现，正是为了把这类「会跑但不好管」的 Agent，重写成**显式状态 + 显式节点 + 显式边**的运行图：官方把它定义为一个面向 long-running、stateful agents 的 low-level orchestration framework，强调 durable execution、streaming、human-in-the-loop、persistence 与 memory。[1][6] 这一章要讲的不是 LangGraph 的 API 细节，而是它背后的工程判断：**为什么复杂 Agent 迟早会长成图，以及图为什么比一条长 prompt 链更适合交付。**
 
 **学习目标**：学完本章，你将能够——
 

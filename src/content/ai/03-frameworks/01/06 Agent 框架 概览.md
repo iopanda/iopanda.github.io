@@ -25,7 +25,7 @@ sourceId: "3.10.3.1 Agent Frameworks/README"
 
 ## 1. 为什么 03 还要单开一个 Framework 模块
 
-- 在 [最小 ReAct Agent 实战](/ai/02-agents/01/06/) 里，你已经能徒手写循环；在 [02.04 Tool Use and Protocols](/ai/02-agents/04/01/)、[02.05 Memory and Retrieval](/ai/02-agents/05/01/)、[02.07 Evaluation and Observability](/ai/02-agents/07/01/) 里，你也知道工具、记忆、评测与 tracing 该怎么接。但**知道部件是什么，不等于知道系统该怎么搭**。
+- 在 [最小 ReAct Agent 实战](/ai/02-agents/01/08/) 里，你已经能徒手写循环；在 [02.04 Tool Use and Protocols](/ai/02-agents/04/01/)、[02.05 Memory and Retrieval](/ai/02-agents/05/01/)、[02.07 Evaluation and Observability](/ai/02-agents/07/01/) 里，你也知道工具、记忆、评测与 tracing 该怎么接。但**知道部件是什么，不等于知道系统该怎么搭**。
 - 手写 Agent 最大的问题不是「能不能跑起来」，而是**跑起来以后怎么继续活下去**：
   - 状态在哪里持久化？
   - 失败后如何恢复？
