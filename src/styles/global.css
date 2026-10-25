@@ -621,6 +621,54 @@ main {
   letter-spacing: 0;
 }
 
+.ai-hero-actions {
+  margin-top: 1.75rem;
+}
+
+.ai-graph-entry {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+  padding: 0.62rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.84rem;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.ai-graph-entry:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ai-graph-entry-label {
+  font-weight: 650;
+}
+
+.ai-graph-entry-desc {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.ai-graph-entry-arrow {
+  color: var(--faint);
+  transition: transform 160ms ease;
+}
+
+.ai-graph-entry:hover .ai-graph-entry-arrow {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
 .ai-chapter-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -1448,6 +1496,34 @@ html[data-theme-pref="dark"] .theme-label::after {
 }
 
 .ai-sidebar-home:hover {
+  color: var(--accent);
+}
+
+.ai-sidebar-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ai-sidebar-graph {
+  padding: 0.24rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.ai-sidebar-graph:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
   color: var(--accent);
 }
 

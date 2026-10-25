@@ -30,15 +30,18 @@ const { chapters, activeChapter, activeSection, activeSubsection, activeArticle 
 <aside class="ai-sidebar" id="ai-sidebar" aria-label="专栏目录">
   <div class="ai-sidebar-head">
     <a class="ai-sidebar-home" href="/ai/">AI 专栏</a>
-    <button
-      class="ai-sidebar-collapse"
-      type="button"
-      data-ai-sidebar-collapse
-      aria-label="收起目录栏"
-      title="收起目录栏"
-    >
-      <span aria-hidden="true">‹</span>
-    </button>
+    <div class="ai-sidebar-tools">
+      <a class="ai-sidebar-graph" href="/ai/graph/" title="查看文章关系图">关系图</a>
+      <button
+        class="ai-sidebar-collapse"
+        type="button"
+        data-ai-sidebar-collapse
+        aria-label="收起目录栏"
+        title="收起目录栏"
+      >
+        <span aria-hidden="true">‹</span>
+      </button>
+    </div>
   </div>
 
   <AiTree

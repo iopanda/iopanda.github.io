@@ -39,13 +39,15 @@ let chapters = 0;
 let sections = 0;
 let subsections = 0;
 let articles = 0;
+let graphPages = 0;
 
 for (const file of htmlFiles) {
   const parts = aiParts(file);
   if (parts.length === 1 && parts[0] === 'index.html') home += 1;
   if (parts[0] !== 'ai') continue;
   if (parts.length === 2 && parts[1] === 'index.html') continue;
-  if (parts.length === 3 && parts[2] === 'index.html') chapters += 1;
+  if (parts.length === 3 && parts[1] === 'graph' && parts[2] === 'index.html') graphPages += 1;
+  else if (parts.length === 3 && parts[2] === 'index.html') chapters += 1;
   else if (parts.length === 4 && parts[3] === 'index.html') sections += 1;
   else if (parts.length === 5 && parts[4] === 'index.html') subsections += 1;
   else if (parts.length === 6 && parts[5] === 'index.html') articles += 1;
@@ -79,13 +81,19 @@ console.log(`章页: ${chapters}`);
 console.log(`节页: ${sections}`);
 console.log(`小节页: ${subsections}`);
 console.log(`文章页: ${articles}`);
-console.log(`HTML 总数: ${htmlFiles.length}`);
+console.log(`关系图页: ${graphPages}`);
+console.log(`HTML 总数: ${htmlFiles.length}（加入关系图前为 665）`);
 
 check('四层页面齐全', aiCounts.columnHome === 1 && chapters === 5 && sections === 33);
 check(
   '文章页数量为 510',
   articles === 510,
   `实际 ${articles}；小节 ${subsections}`
+);
+check(
+  '页面总数 = 之前 665 + 1',
+  htmlFiles.length === 666 && graphPages === 1,
+  `实际 ${htmlFiles.length} 个 HTML，关系图页 ${graphPages}`
 );
 
 /* 2. 断链 */
@@ -198,6 +206,100 @@ try {
   check('scripts/test-obsidian-syntax.mjs exit 0', false);
 }
 
+/* 8. 关系图 */
+console.log('\n== 关系图 ==');
+const graphDataPath = path.join(dist, 'ai-graph.json');
+const graphPagePath = path.join(dist, 'ai', 'graph', 'index.html');
+const graphScriptPath = path.join(dist, 'ai-graph.js');
+
+check('图数据文件存在', existsSync(graphDataPath), 'dist/ai-graph.json');
+check('关系图页面存在', existsSync(graphPagePath), '/ai/graph/');
+check('图脚本存在', existsSync(graphScriptPath), 'dist/ai-graph.js');
+
+let graph = null;
+try {
+  graph = JSON.parse(readFileSync(graphDataPath, 'utf8'));
+} catch (error) {
+  console.error(`  无法解析图数据：${error.message}`);
+}
+
+if (graph) {
+  const nodes = Array.isArray(graph.nodes) ? graph.nodes : [];
+  const edges = Array.isArray(graph.edges) ? graph.edges : [];
+  const degree = new Array(nodes.length).fill(0);
+  let invalidEdges = 0;
+
+  for (const edge of edges) {
+    if (!Array.isArray(edge) || edge.length !== 2) {
+      invalidEdges += 1;
+      continue;
+    }
+    const [source, target] = edge;
+    if (
+      !Number.isInteger(source) ||
+      !Number.isInteger(target) ||
+      source < 0 ||
+      target < 0 ||
+      source >= nodes.length ||
+      target >= nodes.length
+    ) {
+      invalidEdges += 1;
+      continue;
+    }
+    degree[source] += 1;
+    degree[target] += 1;
+  }
+
+  const orphans = degree.filter((value) => value === 0).length;
+  const nodeShapeOk = nodes.every(
+    (node, index) =>
+      typeof node.id === 'string' &&
+      typeof node.n === 'string' &&
+      typeof node.t === 'string' &&
+      Number.isInteger(node.c) &&
+      Number.isInteger(node.s) &&
+      Number.isInteger(node.sub) &&
+      typeof node.href === 'string' &&
+      node.href.startsWith('/ai/') &&
+      Number.isInteger(node.deg) &&
+      node.deg === degree[index]
+  );
+  const missingNodePages = nodes.filter(
+    (node) => !existsSync(path.join(dist, node.href, 'index.html'))
+  );
+
+  console.log(`节点: ${nodes.length}`);
+  console.log(`边: ${edges.length}`);
+  console.log(`孤立节点: ${orphans}`);
+  console.log(
+    `原始文章级链接: ${graph.stats?.articleLinks ?? '?'}，重复: ${graph.stats?.duplicateLinks ?? '?'}，非文章级: ${graph.stats?.nonArticleLinks ?? '?'}，未解析: ${graph.stats?.unresolvedLinks ?? '?'}`
+  );
+
+  check('节点数为 510', nodes.length === 510, `实际 ${nodes.length}`);
+  check('边数大于 0', edges.length > 0, `实际 ${edges.length}`);
+  check('边索引全部合法', invalidEdges === 0, `非法边 ${invalidEdges}`);
+  check('节点字段与度数齐全', nodeShapeOk);
+  check('孤立节点统计一致', graph.stats?.orphans === orphans, `JSON ${graph.stats?.orphans}，重算 ${orphans}`);
+  check('每个节点的 href 都有对应页面', missingNodePages.length === 0, `缺失 ${missingNodePages.length}`);
+}
+
+const graphHtml = existsSync(graphPagePath) ? readFileSync(graphPagePath, 'utf8') : '';
+const aiHomeHtml = readFileSync(path.join(dist, 'ai', 'index.html'), 'utf8');
+check('关系图页面含 canvas 元素', /<canvas\b/i.test(graphHtml));
+check('关系图页面引用图脚本', /<script[^>]+src="[^"]*ai-graph\.js"/.test(graphHtml));
+check('关系图页面含 noscript 兜底', /<noscript[\s>]/i.test(graphHtml));
+check('关系图页面含列表模式链接', /href="\/ai\/"/.test(graphHtml) && /列表模式/.test(graphHtml));
+check('AI 专栏首页含关系图入口', /href="\/ai\/graph\/"/.test(aiHomeHtml));
+check('文章页侧边栏含关系图入口', /href="\/ai\/graph\/"/.test(articleHtml));
+
+const graphScriptSource = existsSync(graphScriptPath)
+  ? readFileSync(graphScriptPath, 'utf8')
+  : '';
+const graphScriptLines = graphScriptSource
+  ? graphScriptSource.replace(/\n$/, '').split('\n').length
+  : 0;
+console.log(`图脚本: dist/ai-graph.js（${graphScriptLines} 行）`);
+
 /* 入口 URL */
 const sampleArticle = firstArticle
   ? `/${path.relative(dist, firstArticle).replaceAll('\\', '/').replace(/index\.html$/, '')}`
@@ -205,6 +307,8 @@ const sampleArticle = firstArticle
 console.log('\n== 入口 ==');
 console.log(`首页: /`);
 console.log(`专栏首页: /ai/`);
+console.log(`关系图: /ai/graph/`);
+console.log(`图数据: /ai-graph.json`);
 console.log(`文章页: ${sampleArticle}`);
 
 if (failures.length > 0) {
