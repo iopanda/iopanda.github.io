@@ -201,7 +201,3 @@ sourceId: "3.10.3.1 Agent Frameworks/01 LangGraph/03 MessagesState、ToolNode �
 - [2] https://docs.langchain.com/oss/python/langgraph/overview — LangGraph docs overview
 - [3] https://github.com/langchain-ai/langgraph/tree/main/libs/prebuilt — LangGraph prebuilt README
 - [4] https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/message.py — LangGraph message graph source
-
-上一篇：[02 持久化、中断、人审与工程落地](/ai/03-frameworks/01/01/03/)——工程能力立住后，本篇讨论如何用高层预构件更快落地常见 Agent 形态。
-
-下一篇：[04 Checkpointer、thread_id 与持久化后端选型](/ai/03-frameworks/01/01/05/)——LangGraph 真正走向生产时，最关键的不是是否能跑，而是状态怎么保存、隔离、恢复与清理。

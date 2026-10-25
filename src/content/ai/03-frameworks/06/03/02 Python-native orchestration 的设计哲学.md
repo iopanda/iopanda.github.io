@@ -84,7 +84,3 @@ Prefect 的概念文档明确区分了两者的分工：[18]
 
 - [13] https://github.com/PrefectHQ/prefect/blob/main/README.md — Prefect README
 - [18] https://docs.prefect.io/v3/concepts/flows — Prefect flows concept doc
-
-上一篇：[03.06.03 Prefect](/ai/03-frameworks/06/03/01/)
-
-下一篇：[02 flow、task、state 与 deployment](/ai/03-frameworks/06/03/03/)

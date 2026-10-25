@@ -184,7 +184,3 @@ CrewAI tests 里有一整批：
 - [31] https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/src/crewai/flow/flow.py — CrewAI flow source
 - [32] https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/src/crewai/flow/human_feedback.py — CrewAI human feedback source
 - [33] https://github.com/crewAIInc/crewAI/tree/main/lib/crewai/src/crewai/flow/persistence — CrewAI flow persistence source tree
-
-上一篇：[03 AgentExecutor、Reasoning、Knowledge 与 Guardrails](/ai/03-frameworks/01/03/04/)——角色对象的执行边界立住后，本篇继续把人类和持久化接进流程本体。
-
-下一篇：[05 课程助教 Agent 的 CrewAI 架构案例](/ai/03-frameworks/01/03/06/)——把 Crew、Flow、human feedback 和 persistence 重新组装回一个真实业务案例。

@@ -94,7 +94,3 @@ README 的表述非常直接：它把先进 RAG 与 Agent capabilities 融合起
 
 - [43] https://github.com/infiniflow/ragflow — RAGFlow GitHub
 - [62] https://github.com/infiniflow/ragflow/blob/main/README.md — RAGFlow README
-
-上一篇：[03 RAGFlow](/ai/03-frameworks/02/03/01/)
-
-下一篇：[02 Parsing、Chunking、Indexing 与 Knowledge Pipeline](/ai/03-frameworks/02/03/03/)

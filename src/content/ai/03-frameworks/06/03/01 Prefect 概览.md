@@ -40,7 +40,3 @@ sourceId: "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.3 Prefect/README"
 4. [04 观测、部署与工程边界](/ai/03-frameworks/06/03/05/)
 5. [05 课程助教 Agent 的 Prefect 架构案例](/ai/03-frameworks/06/03/06/)
 6. [06 Prefect 与 Temporal、Airflow、Dagster、Kestra 的深度对比](/ai/03-frameworks/06/03/07/)
-
-上一篇：[03.06.02 Apache Airflow](/ai/03-frameworks/06/02/01/)
-
-下一篇：[01 Python-native orchestration 的设计哲学](/ai/03-frameworks/06/03/02/)

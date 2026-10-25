@@ -63,7 +63,3 @@ sourceId: "3.10.4.4 Prompt Management/04 Guidance/README"
 - [2] https://raw.githubusercontent.com/guidance-ai/guidance/main/README.md — Guidance README
 - [3] https://api.github.com/repos/guidance-ai/guidance — Guidance GitHub API
 - [4] https://guidance.readthedocs.io/en/latest/ — Guidance docs
-
-上一篇：[03 DSPy](/ai/04-tooling/04/03/01/)——上一产品代表程序抽象与优化路线；这一篇切到生成控制与约束路线。
-
-下一篇：[01 产品定位、受控生成心智与适用场景](/ai/04-tooling/04/04/02/)——先从产品定位与适用边界开始。

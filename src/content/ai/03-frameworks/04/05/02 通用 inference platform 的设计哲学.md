@@ -97,7 +97,3 @@ Triton 的价值不只在 HTTP/gRPC，而在它把这些能力连在一起：[7]
 ## 引用
 
 - [7] https://github.com/triton-inference-server/server/blob/main/README.md — Triton README
-
-上一篇：[03.04.05 Triton Inference Server](/ai/03-frameworks/04/05/01/)
-
-下一篇：[02 model repository、backend、batching 与 ensemble](/ai/03-frameworks/04/05/03/)

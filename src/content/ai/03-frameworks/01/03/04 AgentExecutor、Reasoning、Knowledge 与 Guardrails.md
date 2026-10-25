@@ -199,7 +199,3 @@ CrewAI 的 Agent 支持 `knowledge_sources`，而源码中的 `knowledge/knowled
 - [11] https://docs.crewai.com — CrewAI docs
 - [12] https://raw.githubusercontent.com/crewAIInc/crewAI/main/docs/v1.15.18/en/concepts/agents.mdx — CrewAI agents concepts
 - [30] https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/src/crewai/agent/core.py — CrewAI agent core source
-
-上一篇：[02 Flows、持久化与业务自动化](/ai/03-frameworks/01/03/03/)——上一章讲系统怎么管活；本篇下钻到单个角色自己是怎么“干活”的。
-
-下一篇：[04 Human Feedback、Checkpoint 与可恢复业务流程](/ai/03-frameworks/01/03/05/)——角色能力立住后，下一篇继续看 CrewAI 怎样把人类反馈、持久化与恢复做进业务流程。

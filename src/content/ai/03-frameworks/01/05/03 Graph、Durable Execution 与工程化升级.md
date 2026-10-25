@@ -182,7 +182,3 @@ PydanticAI 的路线正好适合这种情境：
 - [2] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/graph.md — Pydantic AI graph doc
 - [3] https://github.com/pydantic/pydantic-ai — PydanticAI GitHub
 - [4] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/multi-agent-applications.md — Pydantic AI multi-agent applications doc
-
-上一篇：[01 类型系统、依赖注入与输出契约](/ai/03-frameworks/01/05/02/)——先把单体 Agent 的工程边界立住；本篇继续看它如何向复杂运行时升级。
-
-下一篇：[03 Tools、Capabilities、Usage Limits 与取消语义](/ai/03-frameworks/01/05/04/)——graph/durable 的升级路径立住后，下一篇继续看它如何把工具、能力、预算和取消做成运行纪律。

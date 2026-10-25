@@ -101,7 +101,3 @@ README 里列出的能力说明它不只是几种分数：[10]
 
 - [10] https://github.com/confident-ai/deepeval/blob/main/README.md — DeepEval README
 - [12] https://github.com/confident-ai/deepeval/blob/main/typescript/README.md — DeepEval TypeScript README
-
-上一篇：[03.05.05 DeepEval](/ai/03-frameworks/05/05/01/)
-
-下一篇：[02 metrics、test cases 与 dataset-driven testing](/ai/03-frameworks/05/05/03/)

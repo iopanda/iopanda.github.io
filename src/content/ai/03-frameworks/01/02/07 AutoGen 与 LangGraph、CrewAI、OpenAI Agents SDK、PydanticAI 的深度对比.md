@@ -204,7 +204,3 @@ AutoGen 的中心则是：
 - [9] https://arxiv.org/abs/2308.08155 — AutoGen paper
 - [10] https://github.com/microsoft/agent-framework — Microsoft Agent Framework GitHub
 - [40] https://raw.githubusercontent.com/microsoft/autogen/main/docs/design/05%20-%20Services.md — AutoGen services design
-
-上一篇：[05 课程助教 Agent 的 AutoGen 架构案例](/ai/03-frameworks/01/02/06/)——真实案例让它的优点与风险都更清楚；本篇则把它重新放回整个框架版图中判断。
-
-下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/07/)，从全局再次复核 AutoGen 在 top5 中应占什么位置。

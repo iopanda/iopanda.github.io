@@ -112,7 +112,3 @@ README 明确写到 Full Developer API for custom integrations。[1]
 - [1] https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/master/README.md — AnythingLLM README
 - [2] https://anythingllm.com/ — AnythingLLM homepage
 - [3] https://docs.anythingllm.com/ — AnythingLLM docs
-
-上一篇：[01 产品定位、local-first工作台心智与适用场景](/ai/04-tooling/03/05/02/)——先理解定位，再看它的能力如何构成完整工作台。
-
-下一篇：[03 质量、社区、价格与采用边界](/ai/04-tooling/03/05/04/)——能力之后，再回头判断它是否成熟、贵不贵、采用边界在哪。

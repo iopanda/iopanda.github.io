@@ -208,7 +208,3 @@ AutoGen 很容易写出“大家聊得挺热闹，但到底谁说了算”不清
 - [37] https://github.com/microsoft/autogen/blob/main/python/packages/autogen-core/src/autogen_core/_routed_agent.py — AutoGen routed agent source
 - [38] https://github.com/microsoft/autogen/tree/main/python/packages/autogen-agentchat/src/autogen_agentchat — AutoGen AgentChat source tree
 - [40] https://raw.githubusercontent.com/microsoft/autogen/main/docs/design/05%20-%20Services.md — AutoGen services design
-
-上一篇：[04 Agent Worker、Services 与分布式运行时](/ai/03-frameworks/01/02/05/)——runtime 图景讲完后，本篇把它们装回课程助教这个真实系统。
-
-下一篇：[06 AutoGen 与 LangGraph、CrewAI、OpenAI Agents SDK、PydanticAI 的深度对比](/ai/03-frameworks/01/02/07/)——案例落地之后，再回头看 AutoGen 在整个框架版图中的独特位置。

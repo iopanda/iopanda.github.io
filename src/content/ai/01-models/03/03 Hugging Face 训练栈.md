@@ -173,7 +173,3 @@ python -m finetune.src.inspect_stack
 - [Hugging Face:聊天模板](https://huggingface.co/docs/transformers/main/en/chat_templating)
 - [Hugging Face:加载模型](https://huggingface.co/docs/transformers/main/en/models)
 - [Hugging Face:Datasets JSON 加载](https://huggingface.co/docs/datasets/loading#json)
-
-上一篇:[指令数据集设计](/ai/01-models/03/02/)——数据已经可以被机器验证。
-
-下一篇:[监督微调 SFT](/ai/01-models/03/04/)——在正确模板上完成第一次监督微调。

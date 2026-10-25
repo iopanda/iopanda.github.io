@@ -233,7 +233,3 @@ CrewAI 则是把 Agent 变成 organization-inspired business role。
 - [14] https://raw.githubusercontent.com/crewAIInc/crewAI/main/docs/v1.15.18/en/concepts/flows.mdx — CrewAI flows concepts
 - [30] https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/src/crewai/agent/core.py — CrewAI agent core source
 - [31] https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/src/crewai/flow/flow.py — CrewAI flow source
-
-上一篇：[05 课程助教 Agent 的 CrewAI 架构案例](/ai/03-frameworks/01/03/06/)——真实案例说明了 CrewAI 怎样落回业务系统；本篇再回头说它为什么更像业务组织框架。
-
-下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/07/)，把 CrewAI 放回整个 top5 框架版图中复核。

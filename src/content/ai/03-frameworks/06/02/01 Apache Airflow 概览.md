@@ -40,7 +40,3 @@ sourceId: "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.2 Apache Airflow/
 4. [04 运营可视化、部署与工程边界](/ai/03-frameworks/06/02/05/)
 5. [05 课程助教系统的数据/评估管线案例](/ai/03-frameworks/06/02/06/)
 6. [06 Airflow 与 Temporal、Prefect、Dagster、Kestra 的深度对比](/ai/03-frameworks/06/02/07/)
-
-上一篇：[03.06.01 Temporal](/ai/03-frameworks/06/01/01/)
-
-下一篇：[01 DAG scheduling platform 的设计哲学](/ai/03-frameworks/06/02/02/)

@@ -102,7 +102,3 @@ Temporal 的 workflow lifecycle 和 history service 文档写得非常清楚：[
 - [5] https://github.com/temporalio/temporal/blob/main/README.md — Temporal README
 - [6] https://github.com/temporalio/temporal/blob/main/docs/architecture/workflow-lifecycle.md — Temporal workflow lifecycle doc
 - [9] https://github.com/temporalio/temporal/blob/main/docs/architecture/history-service.md — Temporal history service doc
-
-上一篇：[03.06.01 Temporal](/ai/03-frameworks/06/01/01/)
-
-下一篇：[02 workflow state、activity、retry、timer 与 signal](/ai/03-frameworks/06/01/03/)

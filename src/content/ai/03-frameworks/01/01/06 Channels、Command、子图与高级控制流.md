@@ -219,7 +219,3 @@ LangGraph 的 subgraph / graph interrupt / parent command 这些语义，正是�
 - [1] https://github.com/langchain-ai/langgraph — LangGraph GitHub
 - [2] https://docs.langchain.com/oss/python/langgraph/overview — LangGraph docs overview
 - [29] https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/message.py — LangGraph message graph source
-
-上一篇：[04 Checkpointer、thread_id 与持久化后端选型](/ai/03-frameworks/01/01/05/)——持久化层立住后，本篇继续下钻 LangGraph 更底层的控制语义。
-
-下一篇：[06 课程助教 Agent 的 LangGraph 架构案例](/ai/03-frameworks/01/01/07/)——高级控制流零件讲完后，下一篇把它们组装回一个真实业务系统。

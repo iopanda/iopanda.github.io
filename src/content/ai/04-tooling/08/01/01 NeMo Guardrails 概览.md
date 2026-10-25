@@ -40,6 +40,3 @@ sourceId: "3.10.4.8 Safety Guardrails and Moderation/01 NeMo Guardrails/README"
 ## 引用
 
 - 回到本组总览：[04.08 Safety Guardrails and Moderation](/ai/04-tooling/08/06/)
-
-上一篇：[04.08 Safety Guardrails and Moderation](/ai/04-tooling/08/06/)
-下一篇：[Guardrails AI](/ai/04-tooling/08/02/01/)

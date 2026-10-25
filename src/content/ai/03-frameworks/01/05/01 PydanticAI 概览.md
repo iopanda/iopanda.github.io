@@ -230,7 +230,3 @@ PydanticAI 文档把多 Agent 应用的复杂度分成五个层级：
 - [23] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/multi-agent-applications.md — Pydantic AI multi-agent applications doc
 - [4] https://github.com/openai/openai-agents-python — OpenAI Agents SDK GitHub
 - [15] https://openai.github.io/openai-agents-python — OpenAI Agents SDK docs
-
-上一篇：[04 OpenAI Agents SDK](/ai/03-frameworks/01/04/01/)——上一章强调现代 Agent 原语的一体化；本章把视角压回 Python 工程契约。
-
-下一篇：[06 Agent Framework 选型矩阵](/ai/03-frameworks/01/07/)——把前五篇画像收口成真正可用于架构决策的横向对比与选型方法。

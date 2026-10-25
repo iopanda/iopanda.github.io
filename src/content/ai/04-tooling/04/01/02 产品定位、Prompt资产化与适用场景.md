@@ -102,7 +102,3 @@ Langfuse Prompts 的价值就是把这些问题系统化地收拢起来。[2][4]
 - [2] https://raw.githubusercontent.com/langfuse/langfuse/main/README.md — Langfuse README
 - [4] https://langfuse.com/docs/prompt-management/get-started — Langfuse prompt management docs
 - [5] https://langfuse.com/pricing — Langfuse pricing
-
-上一篇：[01 Langfuse Prompts](/ai/04-tooling/04/01/01/)——先看目录地图，再进入产品定位。
-
-下一篇：[02 版本、发布、回滚、Playground与协作能力](/ai/04-tooling/04/01/03/)——定位之后，再看它如何把 prompt 真正放进工程流程。

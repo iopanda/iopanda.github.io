@@ -68,7 +68,3 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.4 promptfoo
 - [10] https://github.com/promptfoo/promptfoo/blob/main/README.md — promptfoo README
 - [11] https://github.com/promptfoo/promptfoo/blob/main/site/docs/usage/command-line.md — promptfoo command line docs
 - [12] https://github.com/promptfoo/promptfoo/blob/main/site/docs/red-team/quickstart.md — promptfoo red team quickstart
-
-上一篇：[04 团队协作、基线管理与工程边界](/ai/03-frameworks/05/04/05/)
-
-下一篇：[06 promptfoo 与 Langfuse、Phoenix、MLflow、DeepEval 的深度对比](/ai/03-frameworks/05/04/07/)

@@ -64,7 +64,3 @@ sourceId: "3.10.4.2 Observability and Evaluation/05 Ragas/README"
 - [3] https://api.github.com/repos/vibrantlabsai/ragas — Ragas GitHub API
 - [4] https://docs.ragas.io/en/latest/ — Ragas docs home
 - [5] https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/ — Ragas metrics docs
-
-上一篇：[04 DeepEval](/ai/04-tooling/02/04/01/)——上一产品代表通用、代码优先的评测框架；这一篇切到更聚焦 RAG 的专用评测路线。
-
-下一篇：[01 产品定位、RAG 专用视角与适用场景](/ai/04-tooling/02/05/02/)——先从定位、适用边界与 RAG 专用视角开始。

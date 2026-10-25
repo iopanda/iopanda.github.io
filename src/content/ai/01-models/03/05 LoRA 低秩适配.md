@@ -153,7 +153,3 @@ print(model.peft_config, len(tokenizer))
 
 - [PEFT:LoRA 方法](https://huggingface.co/docs/peft/main/en/task_guides/lora_based_methods)
 - [LoRA 原始论文](https://arxiv.org/abs/2106.09685)
-
-上一篇:[监督微调 SFT](/ai/01-models/03/04/)——第一次真实训练已完成,adapter 的机制与每个参数的含义在本章展开。
-
-下一篇:[QLoRA 量化微调](/ai/01-models/03/06/)——显存仍不足时,结合低比特加载基座完成同一任务。

@@ -304,7 +304,3 @@ LangGraph 适合承载的是：
 - [3] https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint — LangGraph checkpoint README
 - [28] https://github.com/langchain-ai/langgraph/tree/main/libs/prebuilt — LangGraph prebuilt README
 - [29] https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/message.py — LangGraph message graph source
-
-上一篇：[05 Channels、Command、子图与高级控制流](/ai/03-frameworks/01/01/06/)——高级控制流的零件讲完后，本篇把它们组装回一个真实业务案例。
-
-下一篇：[07 LangGraph 与 CrewAI、OpenAI Agents SDK、PydanticAI 的深度对比](/ai/03-frameworks/01/01/08/)——案例落地之后，再回头看它和其他框架的根本差异。

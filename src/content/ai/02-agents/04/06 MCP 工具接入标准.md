@@ -116,12 +116,10 @@ COURSE_DB = {   # 演示用静态课程表,生产可换成 02.05 的资料库或
 
 mcp = FastMCP("ta-server")
 
-
 @mcp.tool()
 def search_course(module_id: str) -> str:
     """按模块 ID 返回课程模块的标题与一句话简介(只读)。"""
     return COURSE_DB.get(module_id, "未收录该模块")
-
 
 @mcp.tool()
 def calculate_score(score: float) -> str:
@@ -131,7 +129,6 @@ def calculate_score(score: float) -> str:
     standard = round(score, 1)
     comment = "优秀" if standard >= 90 else ("合格" if standard >= 60 else "待加强")
     return "标准分:%s,评语:%s" % (standard, comment)
-
 
 if __name__ == "__main__":
     mcp.run()   # 默认 stdio 传输:从 stdin 读请求、往 stdout 写响应
@@ -146,7 +143,6 @@ import asyncio
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-
 async def main():
     params = StdioServerParameters(command="python3", args=["ta_mcp_server.py"])
     async with stdio_client(params) as (read_stream, write_stream):
@@ -159,7 +155,6 @@ async def main():
             print("search_course('31024') ->", result.content[0].text)
             result = await session.call_tool("calculate_score", {"score": 93})
             print("calculate_score(93) ->", result.content[0].text)
-
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -222,7 +217,3 @@ if __name__ == "__main__":
 - [MCP 官方文档:Architecture overview(host/client/server 与三类原语)](https://modelcontextprotocol.io/docs/learn/architecture)
 - [modelcontextprotocol(GitHub 官方组织:规范、Python/TS SDK 与工具)](https://github.com/modelcontextprotocol)
 - [modelcontextprotocol/servers:参考 server 实现(含 filesystem、database 等)](https://github.com/modelcontextprotocol/servers)
-
-上一篇:[代码执行型工具的风险](/ai/02-agents/04/05/)——沙箱管住了「单个高危工具怎么执行」,本章回答工具多了之后「怎么标准化接入」:N×M 集成问题与 MCP 协议。
-
-下一篇:[权限边界与工具安全](/ai/02-agents/04/07/)——MCP 把工具接入面从进程内函数扩大到任意 server,下一章回答接入之后的关键问题:每个工具、每次调用能碰什么。

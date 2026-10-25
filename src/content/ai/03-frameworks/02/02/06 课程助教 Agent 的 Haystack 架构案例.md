@@ -207,7 +207,3 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/02 Haystack/05 课程助教 Age
 - [58] https://github.com/deepset-ai/haystack/blob/main/haystack/components/retrievers/in_memory/embedding_retriever.py — Haystack embedding retriever source
 - [59] https://github.com/deepset-ai/haystack/blob/main/haystack/components/routers/conditional_router.py — Haystack conditional router source
 - [60] https://github.com/deepset-ai/haystack/blob/main/haystack/components/rankers/llm_ranker.py — Haystack LLM ranker source
-
-上一篇：[04 Agentic Pipeline、Routing 与 Tool-aware Retrieval](/ai/03-frameworks/02/02/05/)——route 与动态 retrieval 讲完后，本篇把它们组装回课程助教这个真实系统。
-
-下一篇：[06 Haystack 与 LlamaIndex、RAGFlow、LightRAG、Pathway 的深度对比](/ai/03-frameworks/02/02/07/)——案例落地后，再回头看 Haystack 在 retrieval framework 版图里的独特位置。

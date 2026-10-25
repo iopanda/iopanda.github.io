@@ -66,7 +66,3 @@ sourceId: "3.10.4.4 Prompt Management/03 DSPy/README"
 - [5] https://dspy.ai/learn/optimization/overview/ — DSPy optimization docs
 - [6] https://dspy.ai/learn/programming/modules/ — DSPy modules docs
 - [10] https://dspy.ai/community/built-with-dspy/ — Built with DSPy
-
-上一篇：[02 Promptfoo](/ai/04-tooling/04/02/01/)——上一产品代表 prompt 的测试与门禁层；这一篇切到程序抽象与优化层。
-
-下一篇：[01 产品定位、程序化Prompt工程与适用场景](/ai/04-tooling/04/03/02/)——先从产品定位与适用边界开始。

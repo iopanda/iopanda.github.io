@@ -40,7 +40,3 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.4 promptfoo
 4. [04 团队协作、基线管理与工程边界](/ai/03-frameworks/05/04/05/)
 5. [05 课程助教 Agent 的 promptfoo 架构案例](/ai/03-frameworks/05/04/06/)
 6. [06 promptfoo 与 Langfuse、Phoenix、MLflow、DeepEval 的深度对比](/ai/03-frameworks/05/04/07/)
-
-上一篇：[03.05.03 MLflow](/ai/03-frameworks/05/03/01/)
-
-下一篇：[01 AI testing framework 的设计哲学](/ai/03-frameworks/05/04/02/)

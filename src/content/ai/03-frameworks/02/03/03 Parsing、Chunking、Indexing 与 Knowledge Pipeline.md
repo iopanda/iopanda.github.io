@@ -94,7 +94,3 @@ RAGFlow 文档里专门有 metadata management，并明确说 metadata 用于 so
 - [62] https://github.com/infiniflow/ragflow/blob/main/README.md — RAGFlow README
 - [64] https://github.com/infiniflow/ragflow/blob/main/deepdoc/parser/docling_parser.py — RAGFlow docling parser source
 - [66] https://github.com/infiniflow/ragflow/blob/main/docs/guides/dataset/metadata_management.md — RAGFlow metadata management guide
-
-上一篇：[01 RAG Engine 的设计哲学](/ai/03-frameworks/02/03/02/)
-
-下一篇：[03 Retrieval、Context Layer 与 Agent Integration](/ai/03-frameworks/02/03/04/)

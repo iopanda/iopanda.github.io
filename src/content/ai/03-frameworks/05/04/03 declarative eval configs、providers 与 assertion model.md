@@ -85,7 +85,3 @@ promptfoo 的比较能力来自 providers 被正式化：
 ## 引用
 
 - [11] https://github.com/promptfoo/promptfoo/blob/main/site/docs/usage/command-line.md — promptfoo command line docs
-
-上一篇：[01 AI testing framework 的设计哲学](/ai/03-frameworks/05/04/02/)
-
-下一篇：[03 regression、red teaming、security scanning 与 CI/CD](/ai/03-frameworks/05/04/04/)

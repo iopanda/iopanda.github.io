@@ -227,7 +227,3 @@ PydanticAI 则更先把：
 - [20] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/agent.md — Pydantic AI agent doc
 - [23] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/multi-agent-applications.md — Pydantic AI multi-agent applications doc
 - [36] https://github.com/pydantic/pydantic-ai/tree/main/examples/pydantic_ai_examples — Pydantic AI examples tree
-
-上一篇：[05 课程助教 Agent 的 PydanticAI 架构案例](/ai/03-frameworks/01/05/06/)——案例说明了它如何从 typed service 长成真实系统；本篇则说明它在整个版图中的独特位置。
-
-下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/07/)，把 PydanticAI 放回 top5 全局版图中复核。

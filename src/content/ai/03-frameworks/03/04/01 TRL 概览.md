@@ -40,7 +40,3 @@ sourceId: "3.10.3.3 Training and Fine-tuning Frameworks/04 TRL/README"
 4. [04 训练稳定性、评测与工程边界](/ai/03-frameworks/03/04/05/)
 5. [05 课程助教 Agent 的 TRL 架构案例](/ai/03-frameworks/03/04/06/)
 6. [06 TRL 与 PEFT、LLaMA-Factory、Unsloth、Axolotl 的深度对比](/ai/03-frameworks/03/04/07/)
-
-上一篇：[03 PEFT](/ai/03-frameworks/03/03/01/)
-
-下一篇：[01 Alignment framework 的设计哲学](/ai/03-frameworks/03/04/02/)

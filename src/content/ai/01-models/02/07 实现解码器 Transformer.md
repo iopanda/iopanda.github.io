@@ -192,7 +192,6 @@ class CausalSelfAttention(nn.Module):
         # 最后过一层输出投影，混合各个头的信息
         return self.proj(out)
 
-
 """
 一个 Transformer 残差块：注意力子层 + 前馈子层。
 采用 Pre-Norm 结构（先归一化，再送入子层），相比原始 Transformer 的 Post-Norm
@@ -373,7 +372,3 @@ if __name__ == "__main__":
 - [PyTorch:`nn.MultiheadAttention` 的因果语义](https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html)
 - Alammar,[The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
 - Karpathy,[nanoGPT 参考实现](https://github.com/karpathy/nanoGPT)
-
-上一篇:[构建数据管道](/ai/01-models/02/06/)——batch 已具备正确的输入与下一词标签。
-
-下一篇:[训练循环与检查点](/ai/01-models/02/08/)——下一步让模型通过损失函数和反向传播学习这些样本。

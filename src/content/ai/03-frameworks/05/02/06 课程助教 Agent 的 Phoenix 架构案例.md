@@ -64,7 +64,3 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.2 Phoenix/0
 ## 引用
 
 - [25] /private/tmp/eval-framework-research/phoenix/README.md — Phoenix README
-
-上一篇：[04 线上诊断、根因分析与工程边界](/ai/03-frameworks/05/02/05/)
-
-下一篇：[06 Phoenix 与 Langfuse、MLflow、promptfoo、DeepEval 的深度对比](/ai/03-frameworks/05/02/07/)

@@ -98,7 +98,3 @@ README 和 AGENTS.md 都说明，它不只是 kernel 集合，还包括：[13][1
 
 - [13] https://github.com/NVIDIA/TensorRT-LLM/blob/main/README.md — TensorRT-LLM README
 - [14] https://github.com/NVIDIA/TensorRT-LLM/blob/main/AGENTS.md — TensorRT-LLM AGENTS overview
-
-上一篇：[03.04.03 TensorRT-LLM](/ai/03-frameworks/04/03/01/)
-
-下一篇：[02 kernels、graph compilation、quantization 与 execution](/ai/03-frameworks/04/03/03/)

@@ -203,7 +203,3 @@ Anthropic 把 Agent 形态分成 workflows 与 agents，并强调能写死的流
 - [1] https://github.com/langchain-ai/langgraph — LangGraph GitHub
 - [6] https://docs.langchain.com/oss/python/langgraph/overview — LangGraph docs overview
 - [24] https://www.anthropic.com/research/building-effective-agents — Anthropic: Building effective agents
-
-上一篇：[03.01 Agent Frameworks](/ai/03-frameworks/01/06/)——先有框架地图，再看单个框架的设计中心。
-
-下一篇：[02 AutoGen](/ai/03-frameworks/01/02/01/)——从状态图切到多 Agent 协作：为什么 AutoGen 会把 Agent 系统想成一组彼此通信的角色。

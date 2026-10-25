@@ -177,7 +177,3 @@ README 专门写到：Built for context engineering，系统应显式控制信�
 - [42] https://github.com/deepset-ai/haystack — Haystack GitHub
 - [54] https://github.com/deepset-ai/haystack/blob/main/README.md — Haystack README
 - [55] https://github.com/deepset-ai/haystack/blob/main/haystack/core/pipeline/pipeline.py — Haystack pipeline source
-
-上一篇：[02 Haystack](/ai/03-frameworks/02/02/01/)——总览篇先说明它走的是显式检索管道路线；本篇开始拆它的第一语言。
-
-下一篇：[02 Document Store、Retriever、Ranker、Generator](/ai/03-frameworks/02/02/03/)——pipeline 语言立住后，下一篇继续看组成这条链的核心组件家族。

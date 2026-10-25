@@ -40,7 +40,3 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.5 DeepEval/
 4. [04 judge 可靠性、成本与工程边界](/ai/03-frameworks/05/05/05/)
 5. [05 课程助教 Agent 的 DeepEval 架构案例](/ai/03-frameworks/05/05/06/)
 6. [06 DeepEval 与 Langfuse、Phoenix、MLflow、promptfoo 的深度对比](/ai/03-frameworks/05/05/07/)
-
-上一篇：[03.05.04 promptfoo](/ai/03-frameworks/05/04/01/)
-
-下一篇：[01 code-first LLM eval 的设计哲学](/ai/03-frameworks/05/05/02/)

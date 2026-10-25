@@ -196,5 +196,3 @@ if __name__ == "__main__":
 - [Anthropic:How we built our multi-agent research system(token 开销实测)](https://www.anthropic.com/engineering/multi-agent-research-system)
 
 上一篇(纯文本衔接 02.05 末篇):06 记忆的隐私、污染与遗忘——那章为单 Agent 的记忆装上隐私、污染与遗忘防线,单 Agent 的五大件至此集齐;02.05 全貌见其 README。本章起进入 02.06 Multi-Agent Systems,回答「一个人干不了所有角色时怎么办」。
-
-下一篇:[协作模式编排者与工作者](/ai/02-agents/06/03/)——知道「为什么要多 Agent」之后,下一章学第一种也最流行的协作模式:一个编排者拆任务、派给 worker、汇总结果,课程助教将首次拥有真正的团队。

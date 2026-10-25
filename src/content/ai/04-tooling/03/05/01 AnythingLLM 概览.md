@@ -65,7 +65,3 @@ sourceId: "3.10.4.3 Application Platforms and Workflows/05 AnythingLLM/README"
 - [4] https://anythingllm.com/ — AnythingLLM homepage
 - [5] https://anythingllm.com/pricing — AnythingLLM pricing
 - [6] https://docs.anythingllm.com/ — AnythingLLM docs
-
-上一篇：[04 Open WebUI](/ai/04-tooling/03/04/01/)——上一产品代表统一 AI 前台与主权工作空间路线；这一篇切到 local-first 知识工作台路线。
-
-下一篇：[01 产品定位、local-first工作台心智与适用场景](/ai/04-tooling/03/05/02/)——先从产品定位与适用边界开始。

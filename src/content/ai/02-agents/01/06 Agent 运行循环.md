@@ -127,10 +127,6 @@ return fail("budget exhausted", trace)        # 终止②：预算耗尽
 
 而观察的可靠性，最终受限于模型能理解什么、能记住什么。下一节讨论这条边界。
 
-上一篇：[自主度是有价格的](/ai/02-agents/01/05/)
-
-下一节：[模型的边界就是 Agent 的边界](/ai/02-agents/01/07/)
-
 ## 延伸阅读
 
 - Yao, S. et al. (2022). *ReAct: Synergizing Reasoning and Acting in Language Models.* arXiv:2210.03629

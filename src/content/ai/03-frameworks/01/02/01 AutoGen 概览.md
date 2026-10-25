@@ -205,7 +205,3 @@ AutoGen 在 2026 年的官方 README 明确给出 caution：项目进入 mainten
 - [19] https://pydantic.dev/docs/ai — Pydantic AI docs
 - [20] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/agent.md — Pydantic AI agent doc
 - [23] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/multi-agent-applications.md — Pydantic AI multi-agent applications doc
-
-上一篇：[01 LangGraph](/ai/03-frameworks/01/01/01/)——上一章强调状态机与显式控制流；本章转到角色协作与事件传播。
-
-下一篇：[03 CrewAI](/ai/03-frameworks/01/03/01/)——如果说 AutoGen 更像研究范式的先驱，那么 CrewAI 则更像把角色团队做成业务自动化产品语义。

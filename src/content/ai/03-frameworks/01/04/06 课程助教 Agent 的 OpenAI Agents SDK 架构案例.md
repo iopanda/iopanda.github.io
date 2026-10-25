@@ -225,7 +225,3 @@ sourceId: "3.10.3.1 Agent Frameworks/04 OpenAI Agents SDK/05 课程助教 Agent 
 - [2] https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/handoffs.md — OpenAI Agents handoffs doc
 - [3] https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/guardrails.md — OpenAI Agents guardrails doc
 - [4] https://github.com/openai/openai-agents-python — OpenAI Agents SDK GitHub
-
-上一篇：[04 Tracing、Testing、Realtime 与 Voice 的应用形态](/ai/03-frameworks/01/04/05/)——运行时形态讲完后，本篇把它们装回课程助教这个真实系统。
-
-下一篇：[06 OpenAI Agents SDK 与 LangGraph、CrewAI、PydanticAI 的深度对比](/ai/03-frameworks/01/04/07/)——真实案例落地后，再回头看它和其他框架的根本差异。

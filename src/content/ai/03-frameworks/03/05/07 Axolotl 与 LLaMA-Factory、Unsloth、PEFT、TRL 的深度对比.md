@@ -75,7 +75,3 @@ sourceId: "3.10.3.3 Training and Fine-tuning Frameworks/05 Axolotl/06 Axolotl �
 - [81] https://github.com/unslothai/unsloth — Unsloth GitHub
 - [77] https://github.com/huggingface/peft — PEFT GitHub
 - [78] https://github.com/huggingface/trl — TRL GitHub
-
-上一篇：[05 课程助教 Agent 的 Axolotl 架构案例](/ai/03-frameworks/03/05/06/)
-
-下一篇：回到 [06 Training Framework 选型矩阵](/ai/03-frameworks/03/06/01/)

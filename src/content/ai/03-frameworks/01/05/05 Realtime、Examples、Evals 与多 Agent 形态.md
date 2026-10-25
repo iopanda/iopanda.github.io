@@ -196,7 +196,3 @@ PydanticAI 不是这样。它在 examples 上铺开的版图，恰恰说明：
 - [19] https://pydantic.dev/docs/ai — Pydantic AI docs
 - [23] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/multi-agent-applications.md — Pydantic AI multi-agent applications doc
 - [36] https://github.com/pydantic/pydantic-ai/tree/main/examples/pydantic_ai_examples — Pydantic AI examples tree
-
-上一篇：[03 Tools、Capabilities、Usage Limits 与取消语义](/ai/03-frameworks/01/05/04/)——运行时纪律讲完后，本篇继续看它如何扩展到更丰富的产品形态。
-
-下一篇：[05 课程助教 Agent 的 PydanticAI 架构案例](/ai/03-frameworks/01/05/06/)——把这些 typed/runtime 能力重新装回课程助教这个真实系统。

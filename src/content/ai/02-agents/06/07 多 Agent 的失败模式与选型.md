@@ -103,7 +103,6 @@ sourceId: "3.10.2.6 Multi-Agent Systems/06 多 Agent 的失败模式与选型"
 #   Q2 distinct_role 角色/工具/上下文真的不同吗?(只是换 system prompt 不算)
 #   Q3 single_fails  单 Agent + 工具确实搞不定、或评测不达标吗?(用 02.07 的评测说话)
 
-
 def decide(splittable, distinct_role, single_fails):
     """三问全真才上多 Agent;否则返回 avoid 并给出否决理由"""
     reasons = []
@@ -116,7 +115,6 @@ def decide(splittable, distinct_role, single_fails):
     if splittable and distinct_role and single_fails:
         return "USE", reasons + ["三问全过:分工带来可测收益,上多 Agent 并装护栏"]
     return "AVOID", reasons
-
 
 CASES = [  # (任务, 可拆?, 角色真不同?, 单Agent+工具失败?)
     ("A:问平均分与班级水平",     False, False, False),
@@ -170,7 +168,3 @@ if __name__ == "__main__":
 - [MAST 项目主页(失败模式定义与标注数据集)](https://multi-agent-systems-failure-taxonomy.github.io/MAST/)
 - [Anthropic:Building Effective Agents(先试最简单方案,不要过早构建多 Agent)](https://www.anthropic.com/engineering/building-effective-agents)
 - [Anthropic:How we built our multi-agent research system(编排者-工作者实战结论)](https://www.anthropic.com/engineering/built-multi-agent-research-system)
-
-上一篇:[多 Agent 框架实践](/ai/02-agents/06/06/)——05 章让多 Agent「跑得动」,本章回答它「该不该跑」:失败模式、评测失效与三问选型,02.06 至此收官。
-
-下一篇:进入 02.07 Evaluation and Observability,见其 README——多 Agent 越复杂越要测、越要看得见,下个模块把轨迹级评测与可观测性补齐。

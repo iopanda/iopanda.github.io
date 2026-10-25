@@ -189,7 +189,3 @@ AutoGen 设计里一个很成熟的点是：
 - [8] https://raw.githubusercontent.com/microsoft/autogen/main/docs/design/01%20-%20Programming%20Model.md — AutoGen programming model
 - [40] https://raw.githubusercontent.com/microsoft/autogen/main/docs/design/05%20-%20Services.md — AutoGen services design
 - [2] https://github.com/microsoft/autogen — AutoGen GitHub
-
-上一篇：[03 AgentChat、RoutedAgent 与消息协议](/ai/03-frameworks/01/02/04/)——消息协议层立住后，本篇继续往更大的 runtime 图景推进。
-
-下一篇：[05 课程助教 Agent 的 AutoGen 架构案例](/ai/03-frameworks/01/02/06/)——把协议与 runtime 结构重新落回课程助教这个真实系统。

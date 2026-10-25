@@ -226,7 +226,3 @@ checkpoint 接口要求实现 `.delete_thread()`。[2] 这件事常被忽略，�
 - [2] https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint — LangGraph checkpoint README
 - [3] https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-sqlite — LangGraph checkpoint sqlite README
 - [4] https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-postgres — LangGraph checkpoint postgres README
-
-上一篇：[03 MessagesState、ToolNode 与 create_react_agent](/ai/03-frameworks/01/01/04/)——高层预构件解决了常见模式的起步问题；本篇下钻到生产里最关键的持久化语义。
-
-下一篇：[05 Channels、Command、子图与高级控制流](/ai/03-frameworks/01/01/06/)——持久化只是开始，下一篇继续下钻 LangGraph 更像系统运行时的高级控制流语义。

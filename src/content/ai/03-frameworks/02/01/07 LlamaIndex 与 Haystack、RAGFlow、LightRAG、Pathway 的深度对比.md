@@ -233,7 +233,3 @@ LlamaIndex 也可以做持续更新，但它的第一世界观更偏：
 - [43] https://github.com/infiniflow/ragflow — RAGFlow GitHub
 - [44] https://github.com/HKUDS/LightRAG — LightRAG GitHub
 - [45] https://github.com/pathwaycom/pathway — Pathway GitHub
-
-上一篇：[05 课程助教 Agent 的 LlamaIndex 架构案例](/ai/03-frameworks/02/01/06/)——案例说明了它如何落回真实知识系统；本篇则把它放回整个 retrieval framework 版图里判断。
-
-下一篇：回到 [06 RAG Framework 选型矩阵](/ai/03-frameworks/02/06/01/)，把 LlamaIndex 放回 top5 全局版图中复核。

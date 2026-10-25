@@ -132,7 +132,6 @@ GRADES = {        # 学员档案:{学员: 第三章三次练习成绩}(02.05 长
 }
 DISPLAY = {"xiaoming": "小明", "xiaohong": "小红"}
 
-
 class WorkState(TypedDict, total=False):
     """全图共享的显式状态:02 章里链式传递的 carried dict,在框架版里收敛成一张表"""
     question: str    # 学员原问
@@ -143,7 +142,6 @@ class WorkState(TypedDict, total=False):
     answer: str      # 回答员产物
     error: str       # 任一步失败原因:失败进状态,而不是抛穿进程
 
-
 def retrieve(state: WorkState) -> dict:
     """检索员节点:只查不算;真实场景换成一次带检索员 system prompt 的模型调用"""
     learner = state.get("learner_id") or ("xiaoming" if "我" in state.get("question", "") else "xiaohong")
@@ -152,18 +150,15 @@ def retrieve(state: WorkState) -> dict:
         return {"learner_id": learner, "error": "档案查无此学员: %s" % learner}
     return {"learner_id": learner, "scores": scores}
 
-
 def route_after_retrieve(state: WorkState) -> str:
     """条件边:有 error 走 end(错误留在状态里可查),否则走 compute"""
     return "end" if state.get("error") else "compute"
-
 
 def compute(state: WorkState) -> dict:
     """计算员节点:只算不查;算平均分与班级差距"""
     scores = state["scores"]
     avg = sum(scores) / len(scores)
     return {"avg": round(avg, 1), "gap": round(avg - CLASS_AVG, 1)}
-
 
 def answer(state: WorkState) -> dict:
     """回答员节点:只组织语言;真实场景此处调用 LLM 生成个性化评语"""
@@ -172,7 +167,6 @@ def answer(state: WorkState) -> dict:
     trend = "高于" if gap >= 0 else "低于"
     return {"answer": "%s,你第三章三次练习的平均分是 %s 分,%s班级平均分(%s 分)。"
                       % (name, avg, trend, CLASS_AVG)}
-
 
 def build_graph():
     """把 02 章 plan() + for 循环改写成「图」:节点 = worker,边 = 数据流向"""
@@ -189,7 +183,6 @@ def build_graph():
     # 断点续跑与回放的底座;人工介入可在此基础上用 interrupt() 挂起等人。
     return builder.compile(checkpointer=Saver())
 
-
 def run_case(question, thread_id, learner_id=None):
     app = build_graph()
     inputs = {"question": question}
@@ -204,7 +197,6 @@ def run_case(question, thread_id, learner_id=None):
     print("状态快照: learner=%s scores=%s avg=%s gap=%s" %
           (result["learner_id"], result["scores"], result["avg"], result["gap"]))
     return result
-
 
 if __name__ == "__main__":
     run_case("老师,我第三章的三次练习各多少分?", "ta-001")
@@ -247,6 +239,3 @@ if __name__ == "__main__":
 - [LangGraph 官方文档(Graph API:StateGraph / compile / checkpointer)](https://docs.langchain.com/oss/python/langgraph/graph-api)
 - [Microsoft Agent Framework 官方博客(AutoGen 与 Semantic Kernel 合流,1.0 发布)](https://devblogs.microsoft.com/agent-framework/)
 - [Anthropic:Building Effective Agents(对框架与复杂度的提醒)](https://www.anthropic.com/engineering/building-effective-agents)
-
-上一篇:[Agent 间通信与协议](/ai/02-agents/06/05/)——04 章把消息、schema、超时做成你自己的信道;本章把「执行层」交给框架:状态、循环、检查点、人工介入,一行配置换十年重造。
-下一篇:[多 Agent 的失败模式与选型](/ai/02-agents/06/07/)——框架跑通了不等于该跑:级联错误、上下文污染、成本失控……下一章讲多 Agent 怎么坏,以及什么时候根本不该用它。

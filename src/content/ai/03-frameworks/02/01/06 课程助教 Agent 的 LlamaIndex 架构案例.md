@@ -244,7 +244,3 @@ FAQ 更适合按：
 - [50] https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/query_engine/retriever_query_engine.py — LlamaIndex retriever query engine source
 - [51] https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/query_engine/router_query_engine.py — LlamaIndex router query engine source
 - [52] https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/query_engine/sub_question_query_engine.py — LlamaIndex sub question query engine source
-
-上一篇：[04 多索引、多数据源与 Agentic Retrieval](/ai/03-frameworks/02/01/05/)——对象层、查询层和多索引结构都讲完后，本篇把它们组装回课程助教这个真实系统。
-
-下一篇：[06 LlamaIndex 与 Haystack、RAGFlow、LightRAG、Pathway 的深度对比](/ai/03-frameworks/02/01/07/)——具体案例落地后，再回头看 LlamaIndex 在整个 retrieval framework 版图里的独特位置。

@@ -40,7 +40,3 @@ sourceId: "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.4 llama.cpp/README
 4. [04 性能、模型规模与适用边界](/ai/03-frameworks/04/04/05/)
 5. [05 离线课程助教的 llama.cpp 架构案例](/ai/03-frameworks/04/04/06/)
 6. [06 llama.cpp 与 vLLM、SGLang、TensorRT-LLM、Triton 的深度对比](/ai/03-frameworks/04/04/07/)
-
-上一篇：[03.04.03 TensorRT-LLM](/ai/03-frameworks/04/03/01/)
-
-下一篇：[01 本地推理运行时的设计哲学](/ai/03-frameworks/04/04/02/)

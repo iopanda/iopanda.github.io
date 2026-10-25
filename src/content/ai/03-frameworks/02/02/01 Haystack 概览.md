@@ -40,7 +40,3 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/02 Haystack/README"
 4. [04 Agentic Pipeline、Routing 与 Tool-aware Retrieval](/ai/03-frameworks/02/02/05/)
 5. [05 课程助教 Agent 的 Haystack 架构案例](/ai/03-frameworks/02/02/06/)
 6. [06 Haystack 与 LlamaIndex、RAGFlow、LightRAG、Pathway 的深度对比](/ai/03-frameworks/02/02/07/)
-
-上一篇：[01 LlamaIndex](/ai/03-frameworks/02/01/01/)
-
-下一篇：[01 Pipeline 思维与 Component 设计哲学](/ai/03-frameworks/02/02/02/)

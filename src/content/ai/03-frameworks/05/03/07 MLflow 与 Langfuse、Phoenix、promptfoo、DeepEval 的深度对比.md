@@ -75,7 +75,3 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.3 MLflow/06
 - [19] https://github.com/Arize-ai/phoenix — Phoenix GitHub
 - [21] https://github.com/promptfoo/promptfoo — promptfoo GitHub
 - [22] https://github.com/confident-ai/deepeval — DeepEval GitHub
-
-上一篇：[05 企业课程助教系统的 MLflow 架构案例](/ai/03-frameworks/05/03/06/)
-
-下一篇：回到 [03.05.06 Evaluation Framework 选型矩阵](/ai/03-frameworks/05/06/01/)

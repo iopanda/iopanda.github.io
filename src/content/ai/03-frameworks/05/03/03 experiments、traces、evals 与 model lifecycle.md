@@ -76,7 +76,3 @@ MLflow 的独特性就在于：
 - [32] https://github.com/mlflow/mlflow/blob/master/libs/typescript/README.md — MLflow TypeScript SDK README
 - [33] https://github.com/mlflow/mlflow/blob/master/examples/evaluation/README.md — MLflow evaluation examples README
 - [34] https://github.com/mlflow/mlflow/blob/master/examples/llms/README.md — MLflow LLM examples README
-
-上一篇：[01 通用 AI engineering 平台的设计哲学](/ai/03-frameworks/05/03/02/)
-
-下一篇：[03 GenAI 与传统 ML 的统一治理](/ai/03-frameworks/05/03/04/)

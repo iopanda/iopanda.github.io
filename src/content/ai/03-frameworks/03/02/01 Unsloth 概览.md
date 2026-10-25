@@ -40,7 +40,3 @@ sourceId: "3.10.3.3 Training and Fine-tuning Frameworks/02 Unsloth/README"
 4. [04 单卡/小团队场景的适用边界](/ai/03-frameworks/03/02/05/)
 5. [05 课程助教 Agent 的 Unsloth 架构案例](/ai/03-frameworks/03/02/06/)
 6. [06 Unsloth 与 PEFT、TRL、LLaMA-Factory、Axolotl 的深度对比](/ai/03-frameworks/03/02/07/)
-
-上一篇：[01 LLaMA-Factory](/ai/03-frameworks/03/01/01/)
-
-下一篇：[01 速度、显存与“先跑起来”路线的设计哲学](/ai/03-frameworks/03/02/02/)

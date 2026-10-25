@@ -69,7 +69,3 @@ sourceId: "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.5 Triton Inference
 - [8] https://github.com/triton-inference-server/server/blob/main/docs/user_guide/model_repository.md — Triton model repository doc
 - [10] https://github.com/triton-inference-server/server/blob/main/docs/user_guide/ensemble_models.md — Triton ensemble models doc
 - [11] https://github.com/triton-inference-server/server/blob/main/docs/user_guide/metrics.md — Triton metrics doc
-
-上一篇：[04 多模型运营、可观测性与工程边界](/ai/03-frameworks/04/05/05/)
-
-下一篇：[06 Triton 与 vLLM、SGLang、TensorRT-LLM、llama.cpp 的深度对比](/ai/03-frameworks/04/05/07/)

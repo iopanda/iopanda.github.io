@@ -186,7 +186,3 @@ docs 和 README 都给出了 `RealtimeAgent` 的位置。[2]
 - [2] https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/agents.md — OpenAI Agents core agents doc
 - [3] https://github.com/openai/openai-agents-python/tree/main/examples/sandbox — OpenAI Agents SDK sandbox examples
 - [4] https://github.com/openai/openai-agents-python — OpenAI Agents SDK GitHub
-
-上一篇：[03 Handoffs、Agent-as-Tool 与 MCP 工具生态](/ai/03-frameworks/01/04/04/)——协作与工具拓扑立住后，本篇继续看它在真实产品形态上的野心。
-
-下一篇：[05 课程助教 Agent 的 OpenAI Agents SDK 架构案例](/ai/03-frameworks/01/04/06/)——把这些运行时原语重新装回课程助教这个真实系统。

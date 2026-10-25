@@ -94,7 +94,3 @@ TRL 就是在做这件事。
 
 - [18] https://github.com/huggingface/trl/blob/main/README.md — TRL README
 - [19] https://github.com/huggingface/trl/blob/main/docs/source/quickstart.md — TRL quickstart
-
-上一篇：[04 TRL](/ai/03-frameworks/03/04/01/)
-
-下一篇：[02 SFT、DPO、PPO、Reward Modeling 的统一视角](/ai/03-frameworks/03/04/03/)

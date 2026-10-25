@@ -40,6 +40,3 @@ sourceId: "3.10.4.6 Data Curation and Annotation/03 Doccano/README"
 ## 引用
 
 - 回到本组总览：[04.06 Data Curation and Annotation](/ai/04-tooling/06/06/)
-
-上一篇：[Argilla](/ai/04-tooling/06/02/01/)
-下一篇：[Cleanlab](/ai/04-tooling/06/04/01/)

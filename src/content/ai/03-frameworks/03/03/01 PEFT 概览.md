@@ -40,7 +40,3 @@ sourceId: "3.10.3.3 Training and Fine-tuning Frameworks/03 PEFT/README"
 4. [04 显存、导出、合并权重与工程边界](/ai/03-frameworks/03/03/05/)
 5. [05 课程助教 Agent 的 PEFT 架构案例](/ai/03-frameworks/03/03/06/)
 6. [06 PEFT 与 Unsloth、LLaMA-Factory、TRL、Axolotl 的深度对比](/ai/03-frameworks/03/03/07/)
-
-上一篇：[02 Unsloth](/ai/03-frameworks/03/02/01/)
-
-下一篇：[01 参数高效微调的设计哲学](/ai/03-frameworks/03/03/02/)

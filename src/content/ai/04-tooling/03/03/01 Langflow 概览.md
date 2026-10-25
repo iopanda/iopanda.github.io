@@ -64,7 +64,3 @@ sourceId: "3.10.4.3 Application Platforms and Workflows/03 Langflow/README"
 - [3] https://api.github.com/repos/langflow-ai/langflow — Langflow GitHub API
 - [4] https://www.langflow.org/ — Langflow homepage
 - [5] https://www.langflow.org/pricing — Langflow pricing
-
-上一篇：[02 n8n](/ai/04-tooling/03/02/01/)——上一产品代表自动化平台向 AI 扩展的路线；这一篇切到开发者可视化框架路线。
-
-下一篇：[01 产品定位、可视化框架心智与适用场景](/ai/04-tooling/03/03/02/)——先从框架定位与适用边界开始。

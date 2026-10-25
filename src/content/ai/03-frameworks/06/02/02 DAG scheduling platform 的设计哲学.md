@@ -89,7 +89,3 @@ README 明确强调：Airflow works best with workflows that are mostly static a
 
 - [11] https://github.com/apache/airflow/blob/main/README.md — Apache Airflow README
 - [12] https://github.com/apache/airflow/blob/main/INSTALLING.md — Apache Airflow installing guide
-
-上一篇：[03.06.02 Apache Airflow](/ai/03-frameworks/06/02/01/)
-
-下一篇：[02 DAG、operator、scheduler 与 executor](/ai/03-frameworks/06/02/03/)

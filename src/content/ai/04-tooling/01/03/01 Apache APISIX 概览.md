@@ -62,7 +62,3 @@ sourceId: "3.10.4.1 Model Gateways and Routing/03 Apache APISIX/README"
 - [2] https://api.github.com/repos/apache/apisix — Apache APISIX GitHub API
 - [3] https://apisix.apache.org/ai-gateway/ — APISIX AI Gateway landing page
 - [4] https://github.com/apache/apisix — Apache APISIX GitHub
-
-上一篇：[02 Envoy AI Gateway](/ai/04-tooling/01/02/01/)——上一产品代表 Envoy/Gateway API 平台路线；这一篇切到 API-native 网关路线。
-
-下一篇：[01 产品定位、插件体系与适用场景](/ai/04-tooling/01/03/02/)——先从产品定位、插件体系和适用边界开始。

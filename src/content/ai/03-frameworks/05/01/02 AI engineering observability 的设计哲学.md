@@ -95,7 +95,3 @@ Langfuse 的路线，就是把这些原本分裂的环节拉回同一平台主�
 
 - [25] https://github.com/langfuse/langfuse/blob/main/README.md — Langfuse README
 - [30] https://github.com/langfuse/langfuse/blob/main/packages/shared/src/server/instrumentation/README.md — Langfuse instrumentation README
-
-上一篇：[03.05.01 Langfuse](/ai/03-frameworks/05/01/01/)
-
-下一篇：[02 traces、scores、datasets 与 feedback loops](/ai/03-frameworks/05/01/03/)

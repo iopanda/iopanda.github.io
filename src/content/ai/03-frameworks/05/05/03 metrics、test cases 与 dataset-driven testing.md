@@ -90,7 +90,3 @@ DeepEval 明确支持：
 - [11] https://github.com/confident-ai/deepeval/blob/main/deepeval/metrics/README.md — DeepEval metrics README
 - [12] https://github.com/confident-ai/deepeval/blob/main/typescript/README.md — DeepEval TypeScript README
 - [13] https://github.com/confident-ai/deepeval/blob/main/typescript/src/evaluate/test-run/README.md — DeepEval test run README
-
-上一篇：[01 code-first LLM eval 的设计哲学](/ai/03-frameworks/05/05/02/)
-
-下一篇：[03 pytest-like workflow、CI 集成与 regression](/ai/03-frameworks/05/05/04/)

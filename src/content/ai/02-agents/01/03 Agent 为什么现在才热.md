@@ -79,10 +79,6 @@ Agent 不是 2023 年的发明。理解这一点的意义在于：每次"Agent �
 
 三个条件解释了时机，但没有解释结构。真正的工程问题从下一节开始：一个能运转的 Agent 内部由什么组成，每个部分失效时会发生什么。
 
-上一篇：[Agent 是什么：三条判据](/ai/02-agents/01/02/)
-
-下一节：[五个角色：模型、上下文、规划、工具、记忆](/ai/02-agents/01/04/)
-
 ## 延伸阅读
 
 - OpenAI (2023-06-13). *Function calling and other API updates.* https://openai.com/index/function-calling-and-other-api-updates

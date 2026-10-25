@@ -65,7 +65,3 @@ sourceId: "3.10.4.2 Observability and Evaluation/02 Phoenix/README"
 - [4] https://arize.com/docs/phoenix/learn/overview-phoenix/what-is-phoenix — What is Phoenix
 - [5] https://arize.com/docs/phoenix/tracing/llm-traces-1 — Phoenix tracing docs
 - [6] https://arize.com/docs/phoenix/evaluation/how-to-evals/running-pre-tested-evals — Phoenix evals docs
-
-上一篇：[01 Langfuse](/ai/04-tooling/02/01/01/)——上一产品代表更完整的工作台路线；这一篇切到更偏 tracing/diagnostics 的路线。
-
-下一篇：[01 产品定位、诊断视角与适用场景](/ai/04-tooling/02/02/02/)——先从定位、诊断视角与适用边界开始。

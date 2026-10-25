@@ -40,7 +40,3 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/04 LightRAG/README"
 4. [04 性能、复杂度与适用边界](/ai/03-frameworks/02/04/05/)
 5. [05 课程助教 Agent 的 LightRAG 架构案例](/ai/03-frameworks/02/04/06/)
 6. [06 LightRAG 与 LlamaIndex、Haystack、RAGFlow、Pathway 的深度对比](/ai/03-frameworks/02/04/07/)
-
-上一篇：[03 RAGFlow](/ai/03-frameworks/02/03/01/)
-
-下一篇：[01 LightRAG 的设计哲学：为什么是“轻量图检索”](/ai/03-frameworks/02/04/02/)

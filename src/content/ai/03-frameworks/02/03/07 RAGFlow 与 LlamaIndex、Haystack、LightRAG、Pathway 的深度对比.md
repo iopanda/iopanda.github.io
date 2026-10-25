@@ -93,7 +93,3 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/03 RAGFlow/06 RAGFlow 与 Llama
 - [42] https://github.com/deepset-ai/haystack — Haystack GitHub
 - [44] https://github.com/HKUDS/LightRAG — LightRAG GitHub
 - [45] https://github.com/pathwaycom/pathway — Pathway GitHub
-
-上一篇：[05 课程助教 Agent 的 RAGFlow 架构案例](/ai/03-frameworks/02/03/06/)
-
-下一篇：回到 [06 RAG Framework 选型矩阵](/ai/03-frameworks/02/06/01/)

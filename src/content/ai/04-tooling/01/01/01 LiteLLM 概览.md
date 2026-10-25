@@ -61,7 +61,3 @@ sourceId: "3.10.4.1 Model Gateways and Routing/01 LiteLLM/README"
 - [1] https://raw.githubusercontent.com/BerriAI/litellm/main/README.md — LiteLLM README
 - [2] https://api.github.com/repos/BerriAI/litellm — LiteLLM GitHub API
 - [3] https://www.litellm.ai/enterprise — LiteLLM Enterprise
-
-上一篇：[04.01 Model Gateways and Routing](/ai/04-tooling/01/05/)——先有这一组工具的地图，再进入第一个最典型的 AI-native gateway 产品。
-
-下一篇：[01 产品定位、能力地图与适用场景](/ai/04-tooling/01/01/02/)——先从定位、能力地图和适用边界开始。

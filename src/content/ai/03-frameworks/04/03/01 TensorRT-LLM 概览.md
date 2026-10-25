@@ -40,7 +40,3 @@ sourceId: "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.3 TensorRT-LLM/REA
 4. [04 性能、硬件依赖与工程边界](/ai/03-frameworks/04/03/05/)
 5. [05 企业推理服务的 TensorRT-LLM 架构案例](/ai/03-frameworks/04/03/06/)
 6. [06 TensorRT-LLM 与 vLLM、SGLang、llama.cpp、Triton 的深度对比](/ai/03-frameworks/04/03/07/)
-
-上一篇：[03.04.02 SGLang](/ai/03-frameworks/04/02/01/)
-
-下一篇：[01 NVIDIA 优化推理栈的设计哲学](/ai/03-frameworks/04/03/02/)

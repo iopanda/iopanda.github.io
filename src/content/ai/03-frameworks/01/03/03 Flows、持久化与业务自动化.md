@@ -194,7 +194,3 @@ Flow 就是把这些问题从“团队默契”变成“系统结构”的地方
 - [2] https://raw.githubusercontent.com/crewAIInc/crewAI/main/docs/v1.15.18/en/concepts/flows.mdx — CrewAI flows concepts
 - [3] https://docs.crewai.com — CrewAI docs
 - [4] https://raw.githubusercontent.com/crewAIInc/crewAI/main/docs/v1.15.18/en/concepts/agents.mdx — CrewAI agents concepts
-
-上一篇：[01 Crews、Tasks 与角色协作](/ai/03-frameworks/01/03/02/)——角色团队解释了“谁干活”；本篇补上“系统怎么管活”。
-
-下一篇：[03 AgentExecutor、Reasoning、Knowledge 与 Guardrails](/ai/03-frameworks/01/03/04/)——角色和流程之外，下一篇继续下钻单个业务角色本身为什么会变成一个厚执行单元。

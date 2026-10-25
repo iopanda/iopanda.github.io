@@ -74,7 +74,3 @@ sourceId: "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.5 Triton Inference
 - [7] https://github.com/sgl-project/sglang — SGLang GitHub
 - [8] https://github.com/NVIDIA/TensorRT-LLM — TensorRT-LLM GitHub
 - [9] https://github.com/ggml-org/llama.cpp — llama.cpp GitHub
-
-上一篇：[05 企业多模型平台的 Triton 架构案例](/ai/03-frameworks/04/05/06/)
-
-下一篇：回到 [03.04.06 Inference Framework 选型矩阵](/ai/03-frameworks/04/06/01/)

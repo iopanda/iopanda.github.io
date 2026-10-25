@@ -208,7 +208,3 @@ README 里“Built for context engineering”这句话特别关键。[54]
 - [44] https://github.com/HKUDS/LightRAG — LightRAG GitHub
 - [45] https://github.com/pathwaycom/pathway — Pathway GitHub
 - [41] https://github.com/run-llama/llama_index — LlamaIndex GitHub
-
-上一篇：[05 课程助教 Agent 的 Haystack 架构案例](/ai/03-frameworks/02/02/06/)——案例说明了它如何落回真实知识工作流；本篇则把它放回整个 retrieval framework 版图中判断。
-
-下一篇：回到 [06 RAG Framework 选型矩阵](/ai/03-frameworks/02/06/01/)，把 Haystack 放回 top5 全局版图中复核。

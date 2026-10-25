@@ -67,7 +67,3 @@ sourceId: "3.10.4.3 Application Platforms and Workflows/04 Open WebUI/README"
 - [6] https://openwebui.com/sovereign-ai — Open WebUI sovereign AI
 - [7] https://docs.openwebui.com/enterprise — Open WebUI enterprise
 - [8] https://docs.openwebui.com/features/ — Open WebUI features docs
-
-上一篇：[03 Langflow](/ai/04-tooling/03/03/01/)——上一产品代表开发者可视化构建框架路线；这一篇切到统一聊天前台与主权 AI 工作台路线。
-
-下一篇：[01 产品定位、前台工作台心智与适用场景](/ai/04-tooling/03/04/02/)——先从产品定位与适用边界开始。

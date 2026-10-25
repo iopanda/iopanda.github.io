@@ -66,7 +66,3 @@ sourceId: "3.10.4.2 Observability and Evaluation/04 DeepEval/README"
 - [5] https://deepeval.com/docs/metrics-introduction — DeepEval metrics intro
 - [6] https://deepeval.com/docs/red-teaming-introduction — DeepEval red teaming intro
 - [7] https://www.confident-ai.com/pricing — Confident AI pricing
-
-上一篇：[03 Promptfoo](/ai/04-tooling/02/03/01/)——上一产品代表配置驱动的测试/红队/门禁路线；这一篇切到代码优先的评测框架路线。
-
-下一篇：[01 产品定位、pytest 心智与适用场景](/ai/04-tooling/02/04/02/)——先从定位、pytest 心智和适用边界开始。

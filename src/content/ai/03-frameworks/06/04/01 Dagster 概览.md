@@ -40,7 +40,3 @@ sourceId: "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.4 Dagster/README"
 4. [04 资产治理、可观测性与工程边界](/ai/03-frameworks/06/04/05/)
 5. [05 课程助教系统的数据资产案例](/ai/03-frameworks/06/04/06/)
 6. [06 Dagster 与 Temporal、Airflow、Prefect、Kestra 的深度对比](/ai/03-frameworks/06/04/07/)
-
-上一篇：[03.06.03 Prefect](/ai/03-frameworks/06/03/01/)
-
-下一篇：[01 asset-first orchestration 的设计哲学](/ai/03-frameworks/06/04/02/)

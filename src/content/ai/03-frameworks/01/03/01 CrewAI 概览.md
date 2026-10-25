@@ -215,7 +215,3 @@ CrewAI 不是最底层的，也不是最学术的；它吸引人的地方恰恰�
 - [12] https://raw.githubusercontent.com/crewAIInc/crewAI/main/docs/v1.15.18/en/concepts/agents.mdx — CrewAI agents concepts
 - [13] https://raw.githubusercontent.com/crewAIInc/crewAI/main/docs/v1.15.18/en/concepts/crews.mdx — CrewAI crews concepts
 - [14] https://raw.githubusercontent.com/crewAIInc/crewAI/main/docs/v1.15.18/en/concepts/flows.mdx — CrewAI flows concepts
-
-上一篇：[02 AutoGen](/ai/03-frameworks/01/02/01/)——从多角色会话范式，进一步走向更业务化的角色团队与流程双抽象。
-
-下一篇：[04 OpenAI Agents SDK](/ai/03-frameworks/01/04/01/)——如果说 CrewAI 想把多 Agent 做成业务团队，那么 OpenAI Agents SDK 代表的是另一条路：把现代 Agent 原语打成一套轻量但完整的运行时。

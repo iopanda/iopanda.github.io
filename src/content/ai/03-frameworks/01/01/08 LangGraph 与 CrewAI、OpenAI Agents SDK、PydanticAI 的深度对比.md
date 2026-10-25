@@ -234,7 +234,3 @@ LangGraph 会更早逼你回答：
 - [15] https://openai.github.io/openai-agents-python — OpenAI Agents SDK docs
 - [19] https://pydantic.dev/docs/ai — Pydantic AI docs
 - [24] https://www.anthropic.com/research/building-effective-agents — Anthropic: Building effective agents
-
-上一篇：[06 课程助教 Agent 的 LangGraph 架构案例](/ai/03-frameworks/01/01/07/)——具体案例说明了 LangGraph 怎么落地；本篇反过来说明它为什么值得被选为主骨架。
-
-下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/07/)，把 LangGraph 放回整个 top5 框架版图中复核。

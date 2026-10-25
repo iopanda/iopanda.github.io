@@ -75,7 +75,3 @@ AI 系统并不总是一次 prompt 完成：
 - [5] https://github.com/temporalio/temporal/blob/main/README.md — Temporal README
 - [6] https://github.com/temporalio/temporal/blob/main/docs/architecture/workflow-lifecycle.md — Temporal workflow lifecycle doc
 - [8] https://github.com/temporalio/temporal/blob/main/docs/architecture/schedules.md — Temporal schedules architecture doc
-
-上一篇：[02 workflow state、activity、retry、timer 与 signal](/ai/03-frameworks/06/01/03/)
-
-下一篇：[04 可恢复性、幂等性、补偿与工程边界](/ai/03-frameworks/06/01/05/)

@@ -100,7 +100,3 @@ README 里的关键词很能说明它的定位：[25]
 
 - [19] https://github.com/Arize-ai/phoenix — Phoenix GitHub
 - [25] /private/tmp/eval-framework-research/phoenix/README.md — Phoenix README
-
-上一篇：[03.05.02 Phoenix](/ai/03-frameworks/05/02/01/)
-
-下一篇：[02 OTEL traces、spans 与诊断界面](/ai/03-frameworks/05/02/03/)

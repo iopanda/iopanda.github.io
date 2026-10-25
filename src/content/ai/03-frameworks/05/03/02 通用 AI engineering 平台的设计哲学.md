@@ -103,7 +103,3 @@ README 现在已经明显不只是讲 run/metrics/models，而是把这些和 tr
 
 - [31] https://github.com/mlflow/mlflow/blob/master/README.md — MLflow README
 - [35] https://github.com/mlflow/mlflow/blob/master/docker-compose/README.md — MLflow docker compose README
-
-上一篇：[03.05.03 MLflow](/ai/03-frameworks/05/03/01/)
-
-下一篇：[02 experiments、traces、evals 与 model lifecycle](/ai/03-frameworks/05/03/03/)

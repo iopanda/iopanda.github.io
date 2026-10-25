@@ -75,10 +75,6 @@ Agent 行为异常时，第一个要问的问题不是"模型怎么了"，而是
 
 下一节动手：写一个不依赖任何框架的最小 Agent，把循环、工具协议、终止条件全部手写一遍。你会亲眼看到这些边界在轨迹里的样子。
 
-下一篇：[亲手造一个最小 Agent](/ai/02-agents/01/08/)
-
-上一篇：[循环：Agent 的心跳](/ai/02-agents/01/06/)
-
 ## 延伸阅读
 
 - Xu, Z. et al. (2024). *Hallucination is Inevitable: An Innate Limitation of Large Language Models.* arXiv:2401.11817

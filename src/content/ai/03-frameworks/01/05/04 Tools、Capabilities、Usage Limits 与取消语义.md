@@ -214,7 +214,3 @@ OpenAI Agents SDK 也有：
 - [23] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/multi-agent-applications.md — Pydantic AI multi-agent applications doc
 - [34] https://github.com/pydantic/pydantic-ai/blob/main/docs/tools.md — Pydantic AI tools doc
 - [35] https://github.com/pydantic/pydantic-ai/blob/main/pydantic_ai_slim/pydantic_ai/_cancel.py — Pydantic AI cancellation source
-
-上一篇：[02 Graph、Durable Execution 与工程化升级](/ai/03-frameworks/01/05/03/)——图与 durable 路线解释了复杂度怎么升级；本篇继续下钻能力组合、预算与取消这些运行时纪律。
-
-下一篇：[04 Realtime、Examples、Evals 与多 Agent 形态](/ai/03-frameworks/01/05/05/)——运行纪律立住后，下一篇再看它如何覆盖 realtime、examples、评测与多 Agent 产品形态。

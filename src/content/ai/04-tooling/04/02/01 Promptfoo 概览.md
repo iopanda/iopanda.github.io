@@ -67,7 +67,3 @@ sourceId: "3.10.4.4 Prompt Management/02 Promptfoo/README"
 - [6] https://www.promptfoo.dev/docs/integrations/langfuse/ — Promptfoo Langfuse integration
 - [7] https://www.promptfoo.dev/pricing/ — Promptfoo pricing
 - [8] https://www.promptfoo.dev/blog/promptfoo-joining-openai/ — Promptfoo joining OpenAI
-
-上一篇：[01 Langfuse Prompts](/ai/04-tooling/04/01/01/)——上一产品代表 prompt 资产管理层；这一篇切到 prompt 测试与门禁层。
-
-下一篇：[01 产品定位、测试驱动Prompt管理与适用场景](/ai/04-tooling/04/02/02/)——先从产品定位与适用边界开始。

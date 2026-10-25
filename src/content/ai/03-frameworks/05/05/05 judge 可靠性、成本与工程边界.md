@@ -86,7 +86,3 @@ DeepEval 最自然的位置通常是：
 - [10] https://github.com/confident-ai/deepeval/blob/main/README.md — DeepEval README
 - [11] https://github.com/confident-ai/deepeval/blob/main/deepeval/metrics/README.md — DeepEval metrics README
 - [14] https://github.com/confident-ai/deepeval/blob/main/deepeval/red_teaming/README.md — DeepEval red teaming migration README
-
-上一篇：[03 pytest-like workflow、CI 集成与 regression](/ai/03-frameworks/05/05/04/)
-
-下一篇：[05 课程助教 Agent 的 DeepEval 架构案例](/ai/03-frameworks/05/05/06/)

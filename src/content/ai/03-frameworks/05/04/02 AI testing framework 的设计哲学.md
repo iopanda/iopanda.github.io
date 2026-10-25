@@ -100,7 +100,3 @@ README 和 CLI docs 很清楚地说明，它不只是 eval：[10][11]
 
 - [10] https://github.com/promptfoo/promptfoo/blob/main/README.md — promptfoo README
 - [11] https://github.com/promptfoo/promptfoo/blob/main/site/docs/usage/command-line.md — promptfoo command line docs
-
-上一篇：[03.05.04 promptfoo](/ai/03-frameworks/05/04/01/)
-
-下一篇：[02 declarative eval configs、providers 与 assertion model](/ai/03-frameworks/05/04/03/)

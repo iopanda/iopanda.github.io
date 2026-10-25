@@ -114,7 +114,3 @@ LocalAI 最强的地方，不是某个单点性能指标，而是：
 - [2] https://raw.githubusercontent.com/ollama/ollama/main/README.md — Ollama README
 - [3] https://raw.githubusercontent.com/vllm-project/vllm/main/README.md — vLLM README
 - [4] https://raw.githubusercontent.com/BerriAI/litellm/main/README.md — LiteLLM README
-
-上一篇：[03 质量、社区、价格与总拥有成本](/ai/04-tooling/01/04/04/)——成熟度判断之后，再把它放回竞品版图里。
-
-下一篇：[05 生态集成与公开实践：OpenCode、Claude Code、GitHub Actions、Flowise、AnythingLLM、Home Assistant](/ai/04-tooling/01/04/06/)——最后从生态集成与公开实践看，组织为什么会把它接进自己的产品里。

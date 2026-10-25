@@ -100,7 +100,3 @@ LLM serving 的成本主要不是来自“算不算得出来”，而是：
 
 - [13] https://github.com/vllm-project/vllm/blob/main/README.md — vLLM README
 - [14] https://github.com/vllm-project/vllm/blob/main/docs/serving/online_serving/openai_compatible_server.md — vLLM OpenAI-compatible server doc
-
-上一篇：[03.04.01 vLLM](/ai/03-frameworks/04/01/01/)
-
-下一篇：[02 continuous batching、paged attention 与 KV cache](/ai/03-frameworks/04/01/03/)

@@ -67,7 +67,3 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.5 DeepEval/
 - [10] https://github.com/confident-ai/deepeval/blob/main/README.md — DeepEval README
 - [11] https://github.com/confident-ai/deepeval/blob/main/deepeval/metrics/README.md — DeepEval metrics README
 - [12] https://github.com/confident-ai/deepeval/blob/main/typescript/README.md — DeepEval TypeScript README
-
-上一篇：[04 judge 可靠性、成本与工程边界](/ai/03-frameworks/05/05/05/)
-
-下一篇：[06 DeepEval 与 Langfuse、Phoenix、MLflow、promptfoo 的深度对比](/ai/03-frameworks/05/05/07/)

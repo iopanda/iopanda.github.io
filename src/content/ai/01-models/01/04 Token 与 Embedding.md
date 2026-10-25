@@ -177,7 +177,3 @@ sourceId: "3.10.1.1 Foundations/1.4 Token 与 Embedding"
 - [Hugging Face NLP Course:WordPiece tokenization](https://huggingface.co/learn/nlp-course/chapter6/6)
 - [OpenAI:Vector embeddings 官方文档](https://platform.openai.com/docs/guides/embeddings)
 - [Microsoft Learn:了解 Azure OpenAI 中的嵌入](https://learn.microsoft.com/zh-cn/azure/ai-services/openai/concepts/understand-embeddings)
-
-上一篇:[神经网络](/ai/01-models/01/03/)——模型学会了从数据里归纳函数;本章补上第一公里:文字怎么变成它能吃的数字。
-
-下一篇:[注意力机制](/ai/01-models/01/05/)——嵌入只给了每个 token 孤立的坐标,词与词之间的关系由注意力机制来建立。

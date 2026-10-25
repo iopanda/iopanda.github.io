@@ -40,7 +40,3 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/05 Pathway/README"
 4. [04 生产系统中的吞吐、延迟与治理](/ai/03-frameworks/02/05/05/)
 5. [05 课程助教 Agent 的 Pathway 架构案例](/ai/03-frameworks/02/05/06/)
 6. [06 Pathway 与 LlamaIndex、Haystack、RAGFlow、LightRAG 的深度对比](/ai/03-frameworks/02/05/07/)
-
-上一篇：[04 LightRAG](/ai/03-frameworks/02/04/01/)
-
-下一篇：[01 Real-time RAG 的设计哲学](/ai/03-frameworks/02/05/02/)

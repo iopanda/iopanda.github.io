@@ -79,7 +79,3 @@ Dagster 把资产直接建模成一等对象：`@dg.asset` 装饰的函数「com
 
 - [14] https://github.com/dagster-io/dagster — Dagster GitHub / README
 - [25] https://docs.dagster.io/guides/build/assets/defining-assets — Dagster defining assets guide
-
-上一篇：[03.06.04 Dagster](/ai/03-frameworks/06/04/01/)
-
-下一篇：[02 assets、jobs、ops、resources 与 lineage](/ai/03-frameworks/06/04/03/)

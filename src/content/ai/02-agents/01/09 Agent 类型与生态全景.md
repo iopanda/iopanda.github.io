@@ -89,10 +89,6 @@ sourceId: "3.10.2.1 Foundations/06 Agent 类型与生态全景"
 
 下一章转向循环内部最关键的一件事：上下文。循环的每一步都要读写上下文，而上下文的质量决定了第 20 步还能不能正常工作。
 
-下一篇：[提示与上下文工程](/ai/02-agents/02/01/)
-
-上一篇：[亲手造一个最小 Agent](/ai/02-agents/01/08/)
-
 ## 延伸阅读
 
 - Anthropic (2024). *Building effective agents.* https://www.anthropic.com/research/building-effective-agents

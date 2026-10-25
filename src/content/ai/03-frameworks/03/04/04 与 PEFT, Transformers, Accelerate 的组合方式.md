@@ -82,7 +82,3 @@ PEFT integration 文档非常明确：[25]
 - [21] https://github.com/huggingface/trl/blob/main/docs/source/dpo_trainer.md — TRL DPOTrainer doc
 - [23] https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md — TRL GRPOTrainer doc
 - [25] https://github.com/huggingface/trl/blob/main/docs/source/peft_integration.md — TRL PEFT integration doc
-
-上一篇：[02 SFT、DPO、PPO、Reward Modeling 的统一视角](/ai/03-frameworks/03/04/03/)
-
-下一篇：[04 训练稳定性、评测与工程边界](/ai/03-frameworks/03/04/05/)

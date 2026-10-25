@@ -77,7 +77,3 @@ Kestra 的 flow 用 YAML 声明式定义，但不止一种编辑方式：「the 
 
 - [15] https://github.com/kestra-io/kestra — Kestra GitHub / README
 - [38] https://kestra.io/docs/why-kestra — Kestra "Why Kestra" positioning doc
-
-上一篇：[03.06.05 Kestra](/ai/03-frameworks/06/05/01/)
-
-下一篇：[02 flows、triggers、tasks 与 declarative workflow](/ai/03-frameworks/06/05/03/)

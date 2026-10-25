@@ -82,7 +82,3 @@ Kestra 用 `Pause` 任务类型（`io.kestra.plugin.core.flow.Pause`）把人工
 - [15] https://github.com/kestra-io/kestra — Kestra GitHub / README
 - [34] https://kestra.io/docs/workflow-components/triggers — Kestra triggers concept doc
 - [37] https://kestra.io/docs/use-cases/approval-processes — Kestra approval processes use case doc
-
-上一篇：[02 flows、triggers、tasks 与 declarative workflow](/ai/03-frameworks/06/05/03/)
-
-下一篇：[04 运营、扩展性与工程边界](/ai/03-frameworks/06/05/05/)

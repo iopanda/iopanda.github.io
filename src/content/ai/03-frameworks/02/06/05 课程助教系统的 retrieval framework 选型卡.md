@@ -95,7 +95,3 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/06 RAG Framework 选型矩阵/0
 - [43] https://github.com/infiniflow/ragflow — RAGFlow GitHub
 - [44] https://github.com/HKUDS/LightRAG — LightRAG GitHub
 - [45] https://github.com/pathwaycom/pathway — Pathway GitHub
-
-上一篇：[03 典型业务场景对比](/ai/03-frameworks/02/06/04/)
-
-下一篇：暂无——`03.02 RAG and Retrieval Frameworks` 模块至此完整收官（LlamaIndex/Haystack/RAGFlow/LightRAG/Pathway 五个框架 + 本选型矩阵均已完成）。

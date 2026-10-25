@@ -62,7 +62,3 @@ sourceId: "3.10.4.1 Model Gateways and Routing/02 Envoy AI Gateway/README"
 - [2] https://raw.githubusercontent.com/envoyproxy/ai-gateway/main/site/docs/index.md — Envoy AI Gateway Overview
 - [3] https://raw.githubusercontent.com/envoyproxy/ai-gateway/main/site/docs/concepts/resources.md — Envoy AI Gateway Resources
 - [4] https://api.github.com/repos/envoyproxy/ai-gateway — Envoy AI Gateway GitHub API
-
-上一篇：[01 LiteLLM](/ai/04-tooling/01/01/01/)——上一产品代表 AI-native 的统一接入路线；这一篇切到平台网关路线。
-
-下一篇：[01 产品定位、两层网关与适用场景](/ai/04-tooling/01/02/02/)——先从定位、两层网关架构与适用边界开始。

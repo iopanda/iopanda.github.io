@@ -142,7 +142,3 @@ curl http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/jso
 - [vLLM:OpenAI 兼容服务器](https://docs.vllm.ai/en/latest/serving/openai_compatible_server/)
 - [PagedAttention 论文:SOSP 2023](https://arxiv.org/abs/2309.06180)
 - [OpenAI Chat Completions API 参考](https://platform.openai.com/docs/api-reference/chat)
-
-上一篇:[模型量化](/ai/01-models/04/03/)——已选定「装得下、跑得动」的数值精度,本章把它变成可并发访问的服务。
-
-下一篇:[构建推理 API](/ai/01-models/04/05/)——vLLM 是通用服务,本章在其前加上自己的业务输入边界。

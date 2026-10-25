@@ -179,7 +179,3 @@ AutoGen 的 programming model 设计文档说得非常明白：它本质上是 p
 - [2] https://raw.githubusercontent.com/microsoft/autogen/main/docs/design/01%20-%20Programming%20Model.md — AutoGen programming model
 - [3] https://arxiv.org/abs/2308.08155 — AutoGen paper
 - [4] https://github.com/microsoft/autogen — AutoGen GitHub
-
-上一篇：[02 AutoGen](/ai/03-frameworks/01/02/01/)——总览篇先讲它在生态史上的位置；本篇开始拆它真正的协作模型。
-
-下一篇：[02 维护模式、迁移与遗留系统治理](/ai/03-frameworks/01/02/03/)——理解完协作范式后，必须面对 2026 年的现实问题：为什么新项目要谨慎，旧项目该怎么迁。

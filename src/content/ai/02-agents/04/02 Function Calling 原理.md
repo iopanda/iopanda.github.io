@@ -122,10 +122,8 @@ TOOLS = [
 
 COURSE_INDEX = {"02.04": "Tool Use and Protocols:Agent 的手;6 章,从 function calling 讲到权限边界。"}
 
-
 def search_course(module_id: str) -> str:  # 应用侧真实执行:查本地目录
     return COURSE_INDEX.get(module_id, "未收录该模块")
-
 
 def run_once(user_text: str, max_steps: int = 3) -> str:
     messages = [{"role": "user", "content": user_text}]
@@ -141,7 +139,6 @@ def run_once(user_text: str, max_steps: int = 3) -> str:
             messages.append({"role": "tool", "tool_call_id": call.id,
                              "content": search_course(module_id)})  # 凭编号回填
     return "已达最大轮次,停止"
-
 
 if __name__ == "__main__":
     print(run_once("02.04 这门课讲什么?有几章?"))
@@ -200,7 +197,3 @@ if __name__ == "__main__":
 - [OpenAI:Function calling guide(工具定义与调用循环)](https://developers.openai.com/api/docs/guides/function-calling)
 - [OpenAI:Structured Outputs(strict 模式与 schema 强约束)](https://developers.openai.com/api/docs/guides/structured-outputs)
 - [Anthropic:Tool use(函数调用)文档](https://platform.claude.com/docs/en/tools)
-
-上一篇:02.03 Planning and Reasoning 的末篇「06 规划评测与预算」——评测告诉你规划值不值,而任何规划都要靠执行兑现;从本章起,课程助教长出了「手」。
-
-下一篇:[工具定义与校验](/ai/02-agents/04/03/)——模型会递调用单了,单子上的工具怎么写才能让模型选得准、应用接得住?下一章定义课程助教的工具与校验层。

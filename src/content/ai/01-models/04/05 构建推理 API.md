@@ -162,7 +162,3 @@ async def ask(body: Ask):
 
 - [FastAPI:入门与自动文档](https://fastapi.tiangolo.com/tutorial/first-steps/)
 - [MDN:HTTP 响应状态码](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Status)
-
-上一篇:[本地推理与 vLLM](/ai/01-models/04/04/)——vLLM 把模型变成 OpenAI 兼容的标准服务,本章在其上立起业务边界层。
-
-下一篇:[压测与容量规划](/ai/01-models/04/06/)——在真实请求形状下测量这层 API 的承载能力与失败边界。

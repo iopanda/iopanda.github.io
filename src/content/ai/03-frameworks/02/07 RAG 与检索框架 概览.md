@@ -151,7 +151,3 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/README"
 - [43] https://github.com/infiniflow/ragflow — RAGFlow GitHub
 - [44] https://github.com/HKUDS/LightRAG — LightRAG GitHub
 - [45] https://github.com/pathwaycom/pathway — Pathway GitHub
-
-上一篇：[Agent 框架选型矩阵](/ai/03-frameworks/01/07/)——Agent 系统的承载层已经讲完；下一模块开始处理“上下文从哪里来、怎样被检索出来”这件更底层的系统问题。
-
-下一篇：[01 LlamaIndex](/ai/03-frameworks/02/01/01/)——先从文档与索引优先的路线开始：为什么 LlamaIndex 会把数据接入、索引与查询对象做成第一语言。

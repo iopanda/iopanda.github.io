@@ -40,7 +40,3 @@ sourceId: "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.2 SGLang/README"
 4. [04 性能优化、部署方式与工程边界](/ai/03-frameworks/04/02/05/)
 5. [05 课程助教 Agent 的 SGLang 架构案例](/ai/03-frameworks/04/02/06/)
 6. [06 SGLang 与 vLLM、TensorRT-LLM、llama.cpp、Triton 的深度对比](/ai/03-frameworks/04/02/07/)
-
-上一篇：[03.04.01 vLLM](/ai/03-frameworks/04/01/01/)
-
-下一篇：[01 structured generation runtime 的设计哲学](/ai/03-frameworks/04/02/02/)

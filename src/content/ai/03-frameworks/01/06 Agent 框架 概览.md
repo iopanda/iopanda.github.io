@@ -124,7 +124,3 @@ sourceId: "3.10.3.1 Agent Frameworks/README"
 - [15] https://openai.github.io/openai-agents-python — OpenAI Agents SDK docs
 - [19] https://pydantic.dev/docs/ai — Pydantic AI docs
 - [21] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/graph.md — Pydantic AI graph doc
-
-上一篇：[发布评审与收官](/ai/02-agents/08/07/)——上一模块把 Agent 应用真正组装起来并做了发布评审；本模块开始回答「这些应用该由什么框架来承载」。
-
-下一篇：[01 LangGraph](/ai/03-frameworks/01/01/01/)——先从最偏“运行时”和“状态机”的那一类开始：为什么 LangGraph 会把 Agent 写成图。

@@ -40,6 +40,3 @@ sourceId: "3.10.4.7 Local Models and Development/05 SGLang/README"
 ## 引用
 
 - 回到本组总览：[04.07 Local Models and Development](/ai/04-tooling/07/06/)
-
-上一篇：[vLLM](/ai/04-tooling/07/04/01/)
-下一篇：本产品是本组最后一项；后续可回到本组总览，对比同类工具。

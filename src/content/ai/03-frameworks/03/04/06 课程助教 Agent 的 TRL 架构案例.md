@@ -63,7 +63,3 @@ sourceId: "3.10.3.3 Training and Fine-tuning Frameworks/04 TRL/05 课程助教 A
 - [21] https://github.com/huggingface/trl/blob/main/docs/source/dpo_trainer.md — TRL DPOTrainer doc
 - [23] https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md — TRL GRPOTrainer doc
 - [24] https://github.com/huggingface/trl/blob/main/docs/source/reward_trainer.md — TRL RewardTrainer doc
-
-上一篇：[04 训练稳定性、评测与工程边界](/ai/03-frameworks/03/04/05/)
-
-下一篇：[06 TRL 与 PEFT、LLaMA-Factory、Unsloth、Axolotl 的深度对比](/ai/03-frameworks/03/04/07/)

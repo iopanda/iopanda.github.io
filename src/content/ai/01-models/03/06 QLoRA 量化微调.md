@@ -139,7 +139,3 @@ peft = LoraConfig(r=8, lora_alpha=16, lora_dropout=0.05,
 
 - [Transformers:bitsandbytes 量化](https://huggingface.co/docs/transformers/main/en/quantization/bitsandbytes)
 - [QLoRA 论文](https://arxiv.org/abs/2305.14314)
-
-上一篇:[LoRA 低秩适配](/ai/01-models/03/05/)——LoRA 先降「可训练参数」;本章再把「冻结的基座权重」压到 4-bit。
-
-下一篇:[偏好优化与对齐](/ai/01-models/03/07/)——在可靠的 SFT 之后,学习如何用偏好对改变回答选择。

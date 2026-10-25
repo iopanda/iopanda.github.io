@@ -54,7 +54,3 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/06 RAG Framework 选型矩阵/R
 - [54] https://github.com/deepset-ai/haystack/blob/main/README.md — Haystack README
 - [62] https://github.com/infiniflow/ragflow/blob/main/README.md — RAGFlow README
 - [68] https://github.com/pathwaycom/pathway/blob/main/README.md — Pathway README
-
-上一篇：[05 Pathway](/ai/03-frameworks/02/05/01/)——最后一条实时知识流路线已经讲完；本模块把五条 retrieval framework 路线收口成真正可用的选型方法。
-
-下一篇：[01 Retrieval Framework 选型方法论](/ai/03-frameworks/02/06/02/)

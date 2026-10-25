@@ -159,7 +159,3 @@ tokenizer.save_pretrained("finetune/runs/sft-v1/best-adapter")
 
 - [TRL:SFTTrainer](https://huggingface.co/docs/trl/main/en/sft_trainer)
 - [Transformers:训练](https://huggingface.co/docs/transformers/main/en/training)
-
-上一篇:[Hugging Face 训练栈](/ai/01-models/03/03/)——训练数据与模板已通过检查,训练管线已接通。
-
-下一篇:[LoRA 低秩适配](/ai/01-models/03/05/)——理解并可控地配置刚才使用的 adapter。

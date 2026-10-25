@@ -40,7 +40,3 @@ sourceId: "3.10.3.3 Training and Fine-tuning Frameworks/05 Axolotl/README"
 4. [04 分布式、导出、调参与工程边界](/ai/03-frameworks/03/05/05/)
 5. [05 课程助教 Agent 的 Axolotl 架构案例](/ai/03-frameworks/03/05/06/)
 6. [06 Axolotl 与 LLaMA-Factory、Unsloth、PEFT、TRL 的深度对比](/ai/03-frameworks/03/05/07/)
-
-上一篇：[04 TRL](/ai/03-frameworks/03/04/01/)
-
-下一篇：[01 配置即训练 recipe 的设计哲学](/ai/03-frameworks/03/05/02/)

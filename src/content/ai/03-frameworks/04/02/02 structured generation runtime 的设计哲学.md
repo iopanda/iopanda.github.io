@@ -110,7 +110,3 @@ SGLang 真正独特的地方是：
 - [7] https://github.com/sgl-project/sglang/blob/main/README.md — SGLang README
 - [11] https://github.com/sgl-project/sglang/blob/main/sgl-model-gateway/README.md — SGLang model gateway README
 - [12] https://github.com/sgl-project/sglang/blob/main/sgl-model-gateway/bindings/golang/examples/oai_server/README.md — SGLang Go OpenAI router README
-
-上一篇：[03.04.02 SGLang](/ai/03-frameworks/04/02/01/)
-
-下一篇：[02 serving、program execution 与结构化输出](/ai/03-frameworks/04/02/03/)

@@ -89,7 +89,3 @@ sourceId: "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.6 Workflow Framew
 - [13] https://github.com/PrefectHQ/prefect — Prefect GitHub
 - [14] https://github.com/dagster-io/dagster — Dagster GitHub
 - [15] https://github.com/kestra-io/kestra — Kestra GitHub
-
-上一篇：[03 典型业务场景对比](/ai/03-frameworks/06/06/04/)
-
-下一篇：暂无——`03.06 Workflow Orchestration Frameworks` 模块至此完整收官（Temporal/Airflow/Prefect/Dagster/Kestra 五个框架 + 本选型矩阵均已完成）；`03 Frameworks` 的下一个子模块尚未规划。

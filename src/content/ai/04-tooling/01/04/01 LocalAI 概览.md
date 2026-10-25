@@ -61,7 +61,3 @@ sourceId: "3.10.4.1 Model Gateways and Routing/04 LocalAI/README"
 - [1] https://github.com/mudler/LocalAI — LocalAI GitHub
 - [2] https://raw.githubusercontent.com/mudler/LocalAI/master/README.md — LocalAI README
 - [3] https://api.github.com/repos/mudler/LocalAI — LocalAI GitHub API
-
-上一篇：[03 Apache APISIX](/ai/04-tooling/01/03/01/)——上一产品代表 API-native 网关路线；这一篇切到本地自托管统一模型入口路线。
-
-下一篇：[01 产品定位、统一接口与适用场景](/ai/04-tooling/01/04/02/)——先从产品定位、价值主张与适用边界开始。

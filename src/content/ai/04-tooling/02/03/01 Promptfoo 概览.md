@@ -69,7 +69,3 @@ sourceId: "3.10.4.2 Observability and Evaluation/03 Promptfoo/README"
 - [8] https://www.promptfoo.dev/pricing/ — Promptfoo pricing
 - [9] https://www.promptfoo.dev/docs/integrations/ci-cd/ — Promptfoo CI/CD
 - [10] https://www.promptfoo.dev/docs/code-scanning/ — Promptfoo code scanning
-
-上一篇：[02 Phoenix](/ai/04-tooling/02/02/01/)——上一产品代表 tracing/diagnostics 路线；这一篇切到配置驱动的 eval/红队/门禁路线。
-
-下一篇：[01 产品定位、配置驱动与适用场景](/ai/04-tooling/02/03/02/)——先从定位、配置驱动思维与适用边界开始。

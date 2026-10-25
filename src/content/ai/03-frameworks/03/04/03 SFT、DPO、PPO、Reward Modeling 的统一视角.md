@@ -94,7 +94,3 @@ PPOTrainer 和 GRPOTrainer 把系统带进另一个阶段：[22][23]
 - [22] https://github.com/huggingface/trl/blob/main/docs/source/ppo_trainer.md — TRL PPOTrainer doc
 - [23] https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md — TRL GRPOTrainer doc
 - [24] https://github.com/huggingface/trl/blob/main/docs/source/reward_trainer.md — TRL RewardTrainer doc
-
-上一篇：[01 Alignment framework 的设计哲学](/ai/03-frameworks/03/04/02/)
-
-下一篇：[03 与 PEFT / Transformers / Accelerate 的组合方式](/ai/03-frameworks/03/04/04/)

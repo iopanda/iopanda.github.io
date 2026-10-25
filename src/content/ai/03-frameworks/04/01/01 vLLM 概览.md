@@ -40,7 +40,3 @@ sourceId: "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.1 vLLM/README"
 4. [04 吞吐、延迟、可观测性与工程边界](/ai/03-frameworks/04/01/05/)
 5. [05 课程助教 Agent 的 vLLM 架构案例](/ai/03-frameworks/04/01/06/)
 6. [06 vLLM 与 SGLang、TensorRT-LLM、llama.cpp、Triton 的深度对比](/ai/03-frameworks/04/01/07/)
-
-上一篇：[03.04 Inference and Serving Frameworks](/ai/03-frameworks/04/07/)
-
-下一篇：[01 serving engine 的设计哲学](/ai/03-frameworks/04/01/02/)

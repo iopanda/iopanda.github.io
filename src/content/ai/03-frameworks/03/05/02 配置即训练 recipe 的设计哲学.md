@@ -101,7 +101,3 @@ README 明说，一份 YAML 可以跨 preprocessing、training、evaluation、qu
 
 - [13] https://github.com/axolotl-ai-cloud/axolotl/blob/main/README.md — Axolotl README
 - [14] https://github.com/axolotl-ai-cloud/axolotl/blob/main/AGENTS.md — Axolotl AGENTS overview
-
-上一篇：[05 Axolotl](/ai/03-frameworks/03/05/01/)
-
-下一篇：[02 Dataset、Template、YAML 与实验管理](/ai/03-frameworks/03/05/03/)

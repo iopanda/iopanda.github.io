@@ -206,7 +206,3 @@ LlamaIndex 虽然在这个模块里我们先把它当 retrieval framework 看，
 - [46] https://github.com/run-llama/llama_index/blob/main/README.md — LlamaIndex README
 - [51] https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/query_engine/router_query_engine.py — LlamaIndex router query engine source
 - [52] https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/query_engine/sub_question_query_engine.py — LlamaIndex sub question query engine source
-
-上一篇：[03 Retriever、Query Engine、Rerank 与 Router](/ai/03-frameworks/02/01/04/)——查询对象族已经出现；本篇继续看它如何扩展到多索引、多数据源与更 agentic 的 retrieval。
-
-下一篇：[05 课程助教 Agent 的 LlamaIndex 架构案例](/ai/03-frameworks/02/01/06/)——对象层、ingestion、query chain 和多索引都讲完后，下一篇把它们组装回课程助教这个真实系统。

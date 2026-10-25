@@ -198,5 +198,3 @@ sourceId: "3.10.2.8 Applications and Case Studies/01 Agent 应用形态全景"
 - [VS Code Blog:Introducing GitHub Copilot agent mode(2025-02-24,自主度在真实产品里的形态)](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode)
 
 上一篇(纯文本衔接 02.07 末篇):06 回归评测与开发循环——评测与回归让课程助教「改得起、敢迭代」;本章起进入 02.08 Applications and Case Studies,回答「做成什么形态才敢放权」;02.07 全貌见其 README。
-
-下一篇:[代码 Agent 深度案例](/ai/02-agents/08/03/)——全景图里工具权限最高、护栏最要紧的一档,下一章拆解它的闭环架构与真实产品形态。

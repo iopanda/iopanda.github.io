@@ -190,7 +190,3 @@ AutoGen 一个很容易被误读的地方是：很多人第一次见到它，是
 - [7] https://microsoft.github.io/autogen/stable — AutoGen stable docs
 - [37] https://github.com/microsoft/autogen/blob/main/python/packages/autogen-core/src/autogen_core/_routed_agent.py — AutoGen routed agent source
 - [38] https://github.com/microsoft/autogen/tree/main/python/packages/autogen-agentchat/src/autogen_agentchat — AutoGen AgentChat source tree
-
-上一篇：[02 维护模式、迁移与遗留系统治理](/ai/03-frameworks/01/02/03/)——维护现实讲完后，本篇回到技术骨架，拆 AutoGen 到底是怎样运转的。
-
-下一篇：[04 Agent Worker、Services 与分布式运行时](/ai/03-frameworks/01/02/05/)——协议层立住后，下一篇继续看它如何向 worker、service、gateway 和分布式 runtime 扩展。

@@ -69,7 +69,3 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/05 Pathway/03 Real-time Retriev
 ## 引用
 
 - [68] https://github.com/pathwaycom/pathway/blob/main/README.md — Pathway README
-
-上一篇：[02 Streaming ETL、Incremental Index 与 Update Semantics](/ai/03-frameworks/02/05/03/)
-
-下一篇：[04 生产系统中的吞吐、延迟与治理](/ai/03-frameworks/02/05/05/)

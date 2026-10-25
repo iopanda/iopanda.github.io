@@ -75,7 +75,3 @@ sourceId: "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.3 Prefect/06 Pref
 - [13] https://github.com/PrefectHQ/prefect/blob/main/README.md — Prefect README
 - [14] https://github.com/dagster-io/dagster — Dagster GitHub
 - [15] https://github.com/kestra-io/kestra — Kestra GitHub
-
-上一篇：[05 课程助教 Agent 的 Prefect 架构案例](/ai/03-frameworks/06/03/06/)
-
-下一篇：回到 [03.06.06 Workflow Framework 选型矩阵](/ai/03-frameworks/06/06/01/)

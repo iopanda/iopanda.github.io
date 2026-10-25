@@ -272,7 +272,3 @@ Anthropic 的建议很明确：能写死成 workflow 的，就不要先上 fully
 - [20] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/agent.md — Pydantic AI agent doc
 - [23] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/multi-agent-applications.md — Pydantic AI multi-agent applications doc
 - [24] https://www.anthropic.com/research/building-effective-agents — Anthropic: Building effective agents
-
-上一篇：[05 PydanticAI](/ai/03-frameworks/01/05/01/)——上一章把框架视角压到 Python 工程契约；本章把前五篇收口成真正可用于做架构决策的选型矩阵。
-
-下一篇：回到 [03.01 Agent Frameworks](/ai/03-frameworks/01/06/) 总览，开始为你的系统写 `framework-selection-card.md`。

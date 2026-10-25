@@ -193,7 +193,3 @@ OpenAI Agents SDK 把 sessions 作为 core concepts 之一。[2] 这很重要，
 - [2] https://openai.github.io/openai-agents-python — OpenAI Agents SDK docs
 - [3] https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/guardrails.md — OpenAI Agents guardrails doc
 - [4] https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/handoffs.md — OpenAI Agents handoffs doc
-
-上一篇：[01 核心原语与运行时设计](/ai/03-frameworks/01/04/02/)——先解释它怎样收口现代 Agent 原语；本篇继续看它为什么特别适合产品化落地。
-
-下一篇：[03 Handoffs、Agent-as-Tool 与 MCP 工具生态](/ai/03-frameworks/01/04/04/)——产品化边界立住后，下一篇继续看它怎样组织多 Agent 委托和标准化工具生态。

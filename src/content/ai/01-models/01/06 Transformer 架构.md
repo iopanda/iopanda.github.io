@@ -152,7 +152,3 @@ PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))
 - [Google AI Blog:Transformer: A Novel Neural Network Architecture for Language Understanding(官方发布,2017)](https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html)
 - [Hugging Face NLP Course:How do Transformers work?](https://huggingface.co/learn/nlp-course/chapter1/4)
 - [Jay Alammar:The Illustrated Transformer(配图详解)](https://jalammar.github.io/illustrated-transformer/)
-
-上一篇:[注意力机制](/ai/01-models/01/05/)——注意力解决了「token 之间如何互相参考」,本章把它升级为完整的网络架构 Transformer。
-
-下一篇:[语言建模](/ai/01-models/01/07/)——有了 Transformer 这张万能骨架,下一章看它如何靠「预测下一个词」学出语言能力。

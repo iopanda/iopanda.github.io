@@ -40,7 +40,3 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.2 Phoenix/R
 4. [04 线上诊断、根因分析与工程边界](/ai/03-frameworks/05/02/05/)
 5. [05 课程助教 Agent 的 Phoenix 架构案例](/ai/03-frameworks/05/02/06/)
 6. [06 Phoenix 与 Langfuse、MLflow、promptfoo、DeepEval 的深度对比](/ai/03-frameworks/05/02/07/)
-
-上一篇：[03.05.01 Langfuse](/ai/03-frameworks/05/01/01/)
-
-下一篇：[01 open-source observability workbench 的设计哲学](/ai/03-frameworks/05/02/02/)

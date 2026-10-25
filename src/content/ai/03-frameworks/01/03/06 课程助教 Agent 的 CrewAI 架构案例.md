@@ -215,7 +215,3 @@ CrewAI 在这里的关键价值，是让这些任务和角色之间的关系显�
 - [31] https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/src/crewai/flow/flow.py — CrewAI flow source
 - [32] https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/src/crewai/flow/human_feedback.py — CrewAI human feedback source
 - [33] https://github.com/crewAIInc/crewAI/tree/main/lib/crewai/src/crewai/flow/persistence — CrewAI flow persistence source tree
-
-上一篇：[04 Human Feedback、Checkpoint 与可恢复业务流程](/ai/03-frameworks/01/03/05/)——人审与恢复机制立住后，本篇把它们落回一个真实教学系统。
-
-下一篇：[06 CrewAI 与 LangGraph、OpenAI Agents SDK、PydanticAI 的深度对比](/ai/03-frameworks/01/03/07/)——具体案例落地后，再回头看 CrewAI 为什么更像业务组织框架。

@@ -244,7 +244,3 @@ sourceId: "3.10.3.1 Agent Frameworks/05 PydanticAI/05 课程助教 Agent 的 Pyd
 - [23] https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/multi-agent-applications.md — Pydantic AI multi-agent applications doc
 - [34] https://github.com/pydantic/pydantic-ai/blob/main/docs/tools.md — Pydantic AI tools doc
 - [35] https://github.com/pydantic/pydantic-ai/blob/main/pydantic_ai_slim/pydantic_ai/_cancel.py — Pydantic AI cancellation source
-
-上一篇：[04 Realtime、Examples、Evals 与多 Agent 形态](/ai/03-frameworks/01/05/05/)——丰富应用形态说明它不只是后端小工具；本篇则把这些能力重新落回课程助教这个真实系统。
-
-下一篇：[06 PydanticAI 与 LangGraph、CrewAI、OpenAI Agents SDK 的深度对比](/ai/03-frameworks/01/05/07/)——具体案例落地后，再回头看 PydanticAI 在整个框架版图里的独特位置。

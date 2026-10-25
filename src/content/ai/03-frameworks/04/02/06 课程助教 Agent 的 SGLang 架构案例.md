@@ -70,7 +70,3 @@ sourceId: "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.2 SGLang/05 课程
 - [7] https://github.com/sgl-project/sglang/blob/main/README.md — SGLang README
 - [10] https://github.com/sgl-project/sglang/blob/main/experimental/sgl-router/README.md — SGLang router README
 - [11] https://github.com/sgl-project/sglang/blob/main/sgl-model-gateway/README.md — SGLang model gateway README
-
-上一篇：[04 性能优化、部署方式与工程边界](/ai/03-frameworks/04/02/05/)
-
-下一篇：[06 SGLang 与 vLLM、TensorRT-LLM、llama.cpp、Triton 的深度对比](/ai/03-frameworks/04/02/07/)

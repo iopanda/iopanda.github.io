@@ -227,7 +227,3 @@ OpenAI Agents SDK 很值得重视的一点，是它没有停在文本 Agent 上�
 - [16] https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/agents.md — OpenAI Agents core agents doc
 - [17] https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/handoffs.md — OpenAI Agents handoffs doc
 - [18] https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/guardrails.md — OpenAI Agents guardrails doc
-
-上一篇：[03 CrewAI](/ai/03-frameworks/01/03/01/)——上一章把多 Agent 放进业务团队与流程语义；本章转向一体化现代 Agent 原语。
-
-下一篇：[05 PydanticAI](/ai/03-frameworks/01/05/01/)——如果说 OpenAI Agents SDK 想帮你把原语凑齐，那么 PydanticAI 要解决的是另一件事：这些能力怎样在 Python 工程里变得类型安全、可测试、可维护。

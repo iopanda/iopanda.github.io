@@ -172,7 +172,3 @@ CrewAI 的角色语义很强，所以它有几个天然优势：
 - [2] https://raw.githubusercontent.com/crewAIInc/crewAI/main/docs/v1.15.18/en/concepts/agents.mdx — CrewAI agents concepts
 - [3] https://raw.githubusercontent.com/crewAIInc/crewAI/main/docs/v1.15.18/en/concepts/crews.mdx — CrewAI crews concepts
 - [4] https://docs.crewai.com — CrewAI docs
-
-上一篇：[03 CrewAI](/ai/03-frameworks/01/03/01/)——总览篇先说明双抽象；本篇专门拆角色、任务与团队协作。
-
-下一篇：[02 Flows、持久化与业务自动化](/ai/03-frameworks/01/03/03/)——角色团队只是前半套抽象，下一篇看 CrewAI 为什么还要再造一层 Flow。

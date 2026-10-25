@@ -211,7 +211,3 @@ OpenAI Agents SDK 不只支持本地函数工具，还在 docs/examples 中大�
 - [1] https://openai.github.io/openai-agents-python — OpenAI Agents SDK docs
 - [2] https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/handoffs.md — OpenAI Agents handoffs doc
 - [4] https://github.com/openai/openai-agents-python — OpenAI Agents SDK GitHub
-
-上一篇：[02 Sandbox、Guardrails、Sessions 与产品化](/ai/03-frameworks/01/04/03/)——产品化底座讲完后，本篇继续拆它的多 Agent 与工具生态观。
-
-下一篇：[04 Tracing、Testing、Realtime 与 Voice 的应用形态](/ai/03-frameworks/01/04/05/)——协作和工具拓扑立住后，下一篇看它如何覆盖现代 Agent 的多终端、多模态与测试观测场景。

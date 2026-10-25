@@ -75,7 +75,3 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.4 promptfoo
 - [19] https://github.com/Arize-ai/phoenix — Phoenix GitHub
 - [20] https://github.com/mlflow/mlflow — MLflow GitHub
 - [22] https://github.com/confident-ai/deepeval — DeepEval GitHub
-
-上一篇：[05 课程助教 Agent 的 promptfoo 架构案例](/ai/03-frameworks/05/04/06/)
-
-下一篇：回到 [03.05.06 Evaluation Framework 选型矩阵](/ai/03-frameworks/05/06/01/)

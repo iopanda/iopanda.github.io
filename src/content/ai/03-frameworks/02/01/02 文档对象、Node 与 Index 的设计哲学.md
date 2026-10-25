@@ -186,7 +186,3 @@ README 里有一句很关键：
 - [46] https://github.com/run-llama/llama_index/blob/main/README.md — LlamaIndex README
 - [47] https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/schema.py — LlamaIndex schema source
 - [48] https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py — LlamaIndex vector store index source
-
-上一篇：[01 LlamaIndex](/ai/03-frameworks/02/01/01/)——总览篇先说它走的是“文档与索引对象优先”路线；本篇开始拆它的第一语言。
-
-下一篇：[02 Ingestion Pipeline、Chunking 与 Metadata](/ai/03-frameworks/02/01/03/)——对象层立住后，下一步看文档怎样真正进入系统。

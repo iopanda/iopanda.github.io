@@ -74,7 +74,3 @@ sourceId: "3.10.3.3 Training and Fine-tuning Frameworks/02 Unsloth/06 Unsloth �
 - [78] https://github.com/huggingface/trl — TRL GitHub
 - [79] https://github.com/hiyouga/LLaMA-Factory — LLaMA-Factory GitHub
 - [80] https://github.com/axolotl-ai-cloud/axolotl — Axolotl GitHub
-
-上一篇：[05 课程助教 Agent 的 Unsloth 架构案例](/ai/03-frameworks/03/02/06/)
-
-下一篇：回到 [06 Training Framework 选型矩阵](/ai/03-frameworks/03/06/01/)

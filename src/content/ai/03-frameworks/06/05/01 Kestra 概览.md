@@ -40,7 +40,3 @@ sourceId: "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.5 Kestra/README"
 4. [04 运营、扩展性与工程边界](/ai/03-frameworks/06/05/05/)
 5. [05 课程助教与运营自动化的 Kestra 架构案例](/ai/03-frameworks/06/05/06/)
 6. [06 Kestra 与 Temporal、Airflow、Prefect、Dagster 的深度对比](/ai/03-frameworks/06/05/07/)
-
-上一篇：[03.06.04 Dagster](/ai/03-frameworks/06/04/01/)
-
-下一篇：[01 event-driven orchestration 的设计哲学](/ai/03-frameworks/06/05/02/)

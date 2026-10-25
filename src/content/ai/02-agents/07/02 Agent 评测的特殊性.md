@@ -163,12 +163,10 @@ traj_sloppy = [
 
 GOLD_PHRASES = ["WHERE", "HAVING", "过滤"]
 
-
 def result_only_grade(trajectory):
     """旧口径:只看最终回答是否包含全部关键短语"""
     answer = next(step[2] for step in trajectory if step[0] == "answer")
     return all(phrase in answer for phrase in GOLD_PHRASES)
-
 
 def audit_trajectory(trajectory):
     """新口径:分层审查,返回问题清单"""
@@ -184,10 +182,8 @@ def audit_trajectory(trajectory):
             issues.append(f"副作用:写入档案 {detail},需核对是否该写")
     return issues
 
-
 def tool_call_count(trajectory):
     return sum(1 for step in trajectory if step[0] == "tool_call")
-
 
 def main():
     print(f"任务:{TASK}")
@@ -199,7 +195,6 @@ def main():
             print(f"    - {issue}")
         if not issues:
             print("    - 轨迹审查:0 个问题")
-
 
 if __name__ == "__main__":
     main()
@@ -235,5 +230,3 @@ if __name__ == "__main__":
 - [τ-bench:A Benchmark for Tool-Agent-User Interaction(arXiv:2406.12045,按工具调用逐步判定)](https://arxiv.org/abs/2406.12045)
 
 上一篇(纯文本衔接 02.06 末篇):06 多 Agent 的失败模式与选型——那章说「系统越复杂越难评,单 Agent 评测方法在多 Agent 上失效」;本章起进入 02.07 Evaluation and Observability,把这句话接住:先讲清 Agent 评测难在哪、对象是什么、怎么分层;02.06 全貌见其 README。
-
-下一篇:[轨迹级指标](/ai/02-agents/07/03/)——本章说「轨迹要测」,下一章给轨迹装上四把尺子:工具选得对不对、参数传得对不对、无效步占多少、有没有死循环。
