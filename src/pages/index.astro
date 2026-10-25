@@ -4,7 +4,6 @@ import { getColumnsWithStats } from '../data/columns';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const aboutHref = `${base}/about/`;
-const githubHref = 'https://github.com/iopanda';
 const columns = await getColumnsWithStats();
 
 function columnHref(href: string): string {
@@ -20,31 +19,19 @@ const statusLabels = {
 
 <BaseLayout
   title="首页"
-  description="iopanda 的个人站点：关于代码、工具与日常的安静角落。"
+  description="Jason Sun（iopanda）的公开笔记库：系统架构、AI 工程与按体系整理的专栏。"
 >
-  <section class="hero">
+  <section class="home-hero">
     <p class="eyebrow">
       <span class="eyebrow-dot" aria-hidden="true"></span>
-      Personal site · 2026
+      Jason Sun · iopanda
     </p>
-    <h1>写代码，<br /><span class="accent">也写点别的。</span></h1>
-    <p class="lede">
-      我是 iopanda。这里是我的数字角落，用来存放做过的项目、顺手写下的笔记，
-      以及那些还没来得及整理成文章的想法。
+    <h1>你好，我是 Jason Sun。</h1>
+    <p class="home-hero-sub">系统架构师 / AI 工程师 —— 这个站是我的公开笔记库。</p>
+    <p class="home-hero-body">
+      我把平时研究的东西按体系整理成专栏：AI 这一栏从模型原理一路写到 Agent
+      工程和推理服务，写得比较细，每一节尽量能独立看懂。
     </p>
-    <div class="hero-actions">
-      <a class="button button--primary" href={aboutHref}>
-        认识我 <span aria-hidden="true">→</span>
-      </a>
-      <a
-        class="button button--ghost"
-        href={githubHref}
-        target="_blank"
-        rel="noreferrer"
-      >
-        GitHub <span aria-hidden="true">↗</span>
-      </a>
-    </div>
   </section>
 
   <section class="section columns-section" aria-labelledby="columns-title">
@@ -83,38 +70,22 @@ const statusLabels = {
           </div>
         </a>
       ))}
+
+      <div class="column-placeholder" aria-disabled="true">
+        <span class="column-placeholder-mark" aria-hidden="true">+</span>
+        <p>更多专栏，正在整理</p>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="now-title">
-    <div class="section-heading">
-      <h2 id="now-title">最近在做</h2>
-      <span>Now</span>
-    </div>
-
-    <div class="card-grid">
-      <article class="card">
-        <p class="card-index" aria-hidden="true">01</p>
-        <h3>重建这个站点</h3>
-        <p>从 Hexo 迁移到 Astro，去掉多余的依赖，把注意力留给内容本身。</p>
-      </article>
-
-      <article class="card">
-        <p class="card-index" aria-hidden="true">02</p>
-        <h3>整理旧笔记</h3>
-        <p>把散落在各处的想法收拢起来，慢慢补上那些迟到的说明文档。</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section section--compact">
-    <div class="note">
-      <span class="note-label">近况</span>
-      <p>
-        正在学习如何把复杂的事情说简单。如果你也有同样的兴趣，欢迎到
-        <a href={githubHref} target="_blank" rel="noreferrer">GitHub</a>
-        找我。
-      </p>
-    </div>
+  <section class="section" aria-labelledby="about-entry-title">
+    <a class="about-entry" href={aboutHref}>
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 id="about-entry-title">关于我</h2>
+        <p>12 年分布式系统架构，现在把一半时间花在 AI 工程上。</p>
+      </div>
+      <span class="about-entry-arrow" aria-hidden="true">→</span>
+    </a>
   </section>
 </BaseLayout>
