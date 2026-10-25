@@ -165,6 +165,29 @@ function nodeId(key: string): string {
                           </li>
                         );
                       })}
+
+                      {section.directArticles.map((article) => (
+                        <li
+                          class:list={[
+                            'tree-item',
+                            'tree-item--article',
+                            'tree-item--direct',
+                            article.url === activeArticle && 'is-current-path',
+                          ]}
+                        >
+                          <div class="tree-row">
+                            <span class="tree-spacer" aria-hidden="true"></span>
+                            <a
+                              class="tree-link tree-link--article"
+                              href={article.url}
+                              aria-current={article.url === activeArticle ? 'page' : undefined}
+                            >
+                              <span class="tree-number">{article.slug}</span>
+                              <span class="tree-title">{article.title}</span>
+                            </a>
+                          </div>
+                        </li>
+                      ))}
                     </ul>
                   </li>
                 );

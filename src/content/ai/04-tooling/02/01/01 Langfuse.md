@@ -68,6 +68,6 @@ sourceId: "3.10.4.2 Observability and Evaluation/01 Langfuse/README"
 - [7] https://langfuse.com/docs/prompt-management/get-started — Langfuse prompt management
 - [8] https://langfuse.com/docs/evaluation/dataset-runs/datasets — Langfuse datasets
 
-上一篇：[04.02 Observability and Evaluation](/ai/04-tooling/02/00/01/)——这一组先讲工具地图，再进入第一个最像“统一工作台”的产品。
+上一篇：[04.02 Observability and Evaluation](/ai/04-tooling/02/06/)——这一组先讲工具地图，再进入第一个最像“统一工作台”的产品。
 
 下一篇：[01 产品定位、能力地图与适用场景](/ai/04-tooling/02/01/02/)——先从定位、能力地图和适用边界开始。

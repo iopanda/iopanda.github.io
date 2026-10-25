@@ -41,6 +41,6 @@ sourceId: "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.1 Temporal/README
 5. [05 课程助教 Agent 的 Temporal 架构案例](/ai/03-frameworks/06/01/06/)
 6. [06 Temporal 与 Airflow、Prefect、Dagster、Kestra 的深度对比](/ai/03-frameworks/06/01/07/)
 
-上一篇：[03.06 Workflow Orchestration Frameworks](/ai/03-frameworks/06/00/01/)
+上一篇：[03.06 Workflow Orchestration Frameworks](/ai/03-frameworks/06/07/)
 
 下一篇：[01 durable workflow engine 的设计哲学](/ai/03-frameworks/06/01/02/)

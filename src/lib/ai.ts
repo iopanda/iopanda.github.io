@@ -6,7 +6,10 @@ export interface AiArticle {
   entry: AiEntry;
   chapterDir: string;
   sectionDir: string;
+  /** 嵌套文章所属小节目录；直挂文章为空字符串 */
   subsectionDir: string;
+  /** 是否直接挂在节下（路径为 <章>/<节>/<篇>.md） */
+  direct: boolean;
   /** 文章 URL 的最后一段，取自 frontmatter number 的最后一段 */
   slug: string;
   number: string;
@@ -28,9 +31,9 @@ export interface AiSection {
   number: number;
   title: string;
   subsections: AiSubsection[];
-  /** 该节下的全部文章（含各小节） */
+  /** 该节下的全部文章：先按小节顺序，再接直挂文章 */
   articles: AiArticle[];
-  /** 直接挂在节下的文章，即小节 00 */
+  /** 直接挂在节下的文章（不在任何小节目录里） */
   directArticles: AiArticle[];
   articleCount: number;
   subsectionCount: number;
@@ -69,14 +72,17 @@ function pad(value: number): string {
 }
 
 /**
- * glob loader 的 filePath 形如
- * `src/content/ai/03-frameworks/02/05/01 标题.md`。
+ * glob loader 的 filePath 有两种深度：
+ * `src/content/ai/05-trending-projects/01/09 unsloth.md`      → 直挂文章
+ * `src/content/ai/02-agents/09/03/04 记忆系统.md`             → 嵌套文章
+ *
  * 章 / 节 / 小节目录分别取前三段；文章 URL 段取 frontmatter number 的最后一段。
  */
 function locate(entry: AiEntry): {
   chapterDir: string;
   sectionDir: string;
   subsectionDir: string;
+  direct: boolean;
   slug: string;
 } {
   const filePath = (entry.filePath ?? '').replaceAll('\\', '/');
@@ -84,25 +90,34 @@ function locate(entry: AiEntry): {
   const relative = markerIndex >= 0 ? filePath.slice(markerIndex + CONTENT_MARKER.length) : entry.id;
   const segments = relative.split('/').filter(Boolean);
 
+  const hasPath = segments.length >= 3;
+  const direct = hasPath ? segments.length < 4 : typeof entry.data.subsection !== 'number';
+
   return {
     chapterDir: segments[0] ?? pad(entry.data.chapter),
     sectionDir: segments[1] ?? pad(entry.data.section),
-    subsectionDir: segments[2] ?? pad(entry.data.subsection),
+    subsectionDir: direct ? '' : (segments[2] ?? pad(entry.data.subsection ?? 0)),
+    direct,
     slug: entry.data.number.split('.').at(-1) ?? '',
   };
 }
 
 function buildArticle(entry: AiEntry, dirs: ReturnType<typeof locate>): AiArticle {
-  const { chapterDir, sectionDir, subsectionDir, slug } = dirs;
+  const { chapterDir, sectionDir, subsectionDir, direct, slug } = dirs;
+  const url = direct
+    ? `/ai/${chapterDir}/${sectionDir}/${slug}/`
+    : `/ai/${chapterDir}/${sectionDir}/${subsectionDir}/${slug}/`;
+
   return {
     entry,
     chapterDir,
     sectionDir,
     subsectionDir,
+    direct,
     slug,
     number: entry.data.number,
     title: entry.data.title,
-    url: `/ai/${chapterDir}/${sectionDir}/${subsectionDir}/${slug}/`,
+    url,
   };
 }
 
@@ -132,30 +147,35 @@ async function buildTree(): Promise<AiChapter[]> {
     const sections: AiSection[] = [];
 
     for (const [sectionDir, sectionEntries] of sectionMap) {
-      const sortedEntries = [...sectionEntries].sort((a, b) =>
-        compareNumbers(a.data.number, b.data.number)
-      );
-      const subsectionMap = new Map<string, AiEntry[]>();
+      const located = sectionEntries
+        .map((entry) => ({ entry, dirs: locate(entry) }))
+        .sort((a, b) => compareNumbers(a.entry.data.number, b.entry.data.number));
 
-      for (const entry of sortedEntries) {
-        const { subsectionDir } = locate(entry);
-        const bucket = subsectionMap.get(subsectionDir) ?? [];
-        bucket.push(entry);
-        subsectionMap.set(subsectionDir, bucket);
+      const subsectionMap = new Map<string, typeof located>();
+      const directLocated: typeof located = [];
+
+      for (const item of located) {
+        if (item.dirs.direct) {
+          directLocated.push(item);
+          continue;
+        }
+        const bucket = subsectionMap.get(item.dirs.subsectionDir) ?? [];
+        bucket.push(item);
+        subsectionMap.set(item.dirs.subsectionDir, bucket);
       }
 
       const subsections: AiSubsection[] = [];
 
       for (const [subsectionDir, subsectionEntries] of subsectionMap) {
         const sorted = [...subsectionEntries].sort((a, b) =>
-          compareNumbers(a.data.number, b.data.number)
+          compareNumbers(a.entry.data.number, b.entry.data.number)
         );
-        const articles = sorted.map((entry) => buildArticle(entry, locate(entry)));
+        const articles = sorted.map(({ entry, dirs }) => buildArticle(entry, dirs));
 
         subsections.push({
           dir: subsectionDir,
-          number: sorted[0].data.subsection,
-          title: sorted[0].data.subsectionTitle,
+          number: sorted[0].entry.data.subsection ?? 0,
+          title: sorted[0].entry.data.subsectionTitle ?? '',
           articles,
           articleCount: articles.length,
           url: `/ai/${chapterDir}/${sectionDir}/${subsectionDir}/`,
@@ -164,14 +184,17 @@ async function buildTree(): Promise<AiChapter[]> {
 
       subsections.sort((a, b) => a.number - b.number);
 
-      const articles = subsections.flatMap((subsection) => subsection.articles);
-      const directArticles = subsections.find((subsection) => subsection.dir === '00')?.articles ?? [];
-      const first = sortedEntries[0];
+      // 小节在前，直挂文章按篇号排在后面。
+      const directArticles = directLocated
+        .sort((a, b) => compareNumbers(a.entry.data.number, b.entry.data.number))
+        .map(({ entry, dirs }) => buildArticle(entry, dirs));
+      const articles = [...subsections.flatMap((subsection) => subsection.articles), ...directArticles];
+      const first = located[0];
 
       sections.push({
         dir: sectionDir,
-        number: first.data.section,
-        title: first.data.sectionTitle,
+        number: first.entry.data.section,
+        title: first.entry.data.sectionTitle,
         subsections,
         articles,
         directArticles,

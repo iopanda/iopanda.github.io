@@ -41,6 +41,6 @@ sourceId: "3.10.3.3 Training and Fine-tuning Frameworks/01 LLaMA-Factory/README"
 5. [05 课程助教 Agent 的 LLaMA-Factory 架构案例](/ai/03-frameworks/03/01/06/)
 6. [06 LLaMA-Factory 与 PEFT、TRL、Unsloth、Axolotl 的深度对比](/ai/03-frameworks/03/01/07/)
 
-上一篇：[03.03 Training and Fine-tuning Frameworks](/ai/03-frameworks/03/00/01/)
+上一篇：[03.03 Training and Fine-tuning Frameworks](/ai/03-frameworks/03/07/)
 
 下一篇：[01 统一训练工厂的设计哲学](/ai/03-frameworks/03/01/02/)

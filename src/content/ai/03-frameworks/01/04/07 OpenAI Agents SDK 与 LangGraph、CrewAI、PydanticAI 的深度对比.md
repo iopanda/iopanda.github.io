@@ -232,4 +232,4 @@ OpenAI Agents SDK 更先问：
 
 上一篇：[05 课程助教 Agent 的 OpenAI Agents SDK 架构案例](/ai/03-frameworks/01/04/06/)——案例说明了 runtime 原语怎样落地；本篇则反过来说明它在整个版图中的位置。
 
-下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/00/02/)，把 OpenAI Agents SDK 放回 top5 全局版图中复核。
+下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/07/)，把 OpenAI Agents SDK 放回 top5 全局版图中复核。

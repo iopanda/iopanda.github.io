@@ -39,7 +39,7 @@ sourceId: "3.10.4.6 Data Curation and Annotation/05 FiftyOne/README"
 
 ## 引用
 
-- 回到本组总览：[04.06 Data Curation and Annotation](/ai/04-tooling/06/00/01/)
+- 回到本组总览：[04.06 Data Curation and Annotation](/ai/04-tooling/06/06/)
 
 上一篇：[Cleanlab](/ai/04-tooling/06/04/01/)
 下一篇：本产品是本组最后一项；后续可回到本组总览，对比同类工具。

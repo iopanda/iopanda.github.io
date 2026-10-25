@@ -4,11 +4,12 @@ import { getAiChapters, type AiArticle } from './ai';
 
 /**
  * 构建期把 510 篇 AI 笔记正文里的站内链接抽成一张有向图。
- * 只保留文章级链接（`/ai/<章>/<节>/<小节>/<文章>/`），节级链接直接忽略。
+ * 保留文章级链接：嵌套文章 `/ai/<章>/<节>/<小节>/<文章>/`，
+ * 直挂文章 `/ai/<章>/<节>/<文章>/`；节级链接直接忽略。
  */
 
 export interface AiGraphNode {
-  /** 去掉 `/ai/` 前缀与末尾斜杠的文章路径，例如 `03-frameworks/02/01/05` */
+  /** 去掉 `/ai/` 前缀与末尾斜杠的文章路径，例如 `03-frameworks/02/01/05` 或 `05-trending-projects/01/09` */
   id: string;
   /** 文章编号，例如 `03.02.01.05` */
   n: string;
@@ -55,9 +56,10 @@ export interface AiGraphData {
   stats: AiGraphStats;
 }
 
-const ARTICLE_PATH = /^\/ai\/([^/]+)\/([^/]+)\/([^/]+)\/([^/]+)\/?$/;
+/** 直挂文章三段、嵌套文章四段（不含 `/ai/` 前缀）。 */
+const ARTICLE_PATH = /^\/ai\/([^/]+)\/([^/]+)\/([^/]+)(?:\/([^/]+))?\/?$/;
 
-/** 去掉 hash / query、解码百分号，并校验是不是四段文章路径。 */
+/** 去掉 hash / query、解码百分号，并校验是不是文章路径。 */
 function canonicalArticlePath(raw: string): string | null {
   let value = raw.split('#')[0].split('?')[0];
   try {
@@ -67,7 +69,9 @@ function canonicalArticlePath(raw: string): string | null {
   }
   const match = ARTICLE_PATH.exec(value);
   if (!match) return null;
-  return `/ai/${match[1]}/${match[2]}/${match[3]}/${match[4]}/`;
+  return match[4]
+    ? `/ai/${match[1]}/${match[2]}/${match[3]}/${match[4]}/`
+    : `/ai/${match[1]}/${match[2]}/${match[3]}/`;
 }
 
 /** 代码块里的示例链接不应该算作双链。 */
@@ -125,7 +129,7 @@ async function buildGraph(): Promise<AiGraphData> {
       t: article.title,
       c: chapterNumber,
       s: article.entry.data.section,
-      sub: article.entry.data.subsection,
+      sub: article.entry.data.subsection ?? 0,
       href: article.url,
       deg: 0,
     };
@@ -133,6 +137,15 @@ async function buildGraph(): Promise<AiGraphData> {
 
   const indexByHref = new Map<string, number>();
   nodes.forEach((node, index) => indexByHref.set(node.href, index));
+
+  // 三段的节 URL 会被正文链接规则匹配到，但它们不是文章，单独归类。
+  const nonArticleHrefs = new Set<string>();
+  for (const chapter of chapters) {
+    for (const section of chapter.sections) {
+      nonArticleHrefs.add(section.url);
+      for (const subsection of section.subsections) nonArticleHrefs.add(subsection.url);
+    }
+  }
 
   const edgeKeys = new Set<string>();
   const edges: Array<[number, number]> = [];
@@ -151,7 +164,8 @@ async function buildGraph(): Promise<AiGraphData> {
     for (const href of extracted.articleLinks) {
       const targetIndex = indexByHref.get(href);
       if (targetIndex === undefined) {
-        unresolvedLinks += 1;
+        if (nonArticleHrefs.has(href)) nonArticleLinks += 1;
+        else unresolvedLinks += 1;
         continue;
       }
       if (targetIndex === sourceIndex) continue;

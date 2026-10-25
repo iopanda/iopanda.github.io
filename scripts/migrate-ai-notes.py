@@ -5,15 +5,20 @@ The input tree is read-only.  Running this script repeatedly rebuilds
 ``src/content/ai`` and ``public/ai/images`` from scratch, so the result is
 deterministic and safe to re-run.
 
-The output uses the original directory hierarchy with four numbering levels::
+The output keeps the original directory hierarchy but has no placeholder
+subsection layer:
 
-    chapter.section.subsection.article
-    ``3.10.3 Frameworks/3.10.3.1 Agent Frameworks/01 LangGraph/01 ....md``
-    -> ``src/content/ai/03-frameworks/01/01/02 ....md``
+* an article inside a subsection directory is numbered four levels
+  (``chapter.section.subsection.article``) and written to
+  ``src/content/ai/<chapter>/<section>/<subsection>/<article> ...md``;
+* an article directly inside a section directory is numbered three levels
+  (``chapter.section.article``) and written to
+  ``src/content/ai/<chapter>/<section>/<article> ...md``.  Its article number
+  starts after the subsection count ``K`` (``K + 1``), so it never collides
+  with a subsection index.
 
-Chapter-root notes form section ``00`` (章导览).  Notes placed directly inside
-a section directory form subsection ``00`` (本节文章).  A README directly
-inside a subsection directory is its first article.
+Chapter-root notes form section ``00`` (章导览).  A README directly inside a
+section or subsection directory is its first article.
 
 Usage (from anywhere)::
 
@@ -68,7 +73,7 @@ MARKDOWN_LINK_RE = re.compile(r"!?\[[^\]]*\]\((/ai/[^)\s]+)\)")
 # Old knowledge-base numbering in prose: 3.10.C, 3.10.C.S or 3.10.C.S.T.
 # The trailing title is deliberately left untouched.
 PROSE_NUMBER_RE = re.compile(r"3\.10\.(\d+)(?:\.(\d+))?(?:\.(\d+))?")
-NUMBER_RE = re.compile(r"^\d{2}\.\d{2}\.\d{2}\.\d{2}$")
+NUMBER_RE = re.compile(r"^\d{2}\.\d{2}\.\d{2}(?:\.\d{2})?$")
 # A standalone image block: an Obsidian embed (![[...]]) or a Markdown
 # image (![alt](...)).  Used only to drop hero images at the top of a note.
 LEADING_IMAGE_LINE_RE = re.compile(
@@ -176,8 +181,9 @@ class Article:
     chapter_title: str
     section: int
     section_title: str
-    subsection: int
-    subsection_title: str
+    # ``None`` means the article is attached directly to its section.
+    subsection: int | None
+    subsection_title: str | None
     group: str
     title: str
     file_key: tuple[int, ...]
@@ -224,10 +230,12 @@ class SectionPlan:
     title: str
     directory: str  # POSIX path relative to the input root
     subsections: list[SubsectionPlan] = field(default_factory=list)
+    direct_articles: list[Article] = field(default_factory=list)
 
     @property
     def articles(self) -> list[Article]:
-        return [article for subsection in self.subsections for article in subsection.articles]
+        nested = [article for subsection in self.subsections for article in subsection.articles]
+        return nested + self.direct_articles
 
     @property
     def url(self) -> str:
@@ -241,7 +249,7 @@ class DirNode:
     directory: str  # POSIX path relative to the input root
     chapter: int
     section: int
-    subsection: int
+    subsection: int | None  # ``None`` for chapter/section directories
     url: str
     label: str
 
@@ -294,9 +302,7 @@ class Migrator:
             if not chapter_dir.is_dir():
                 raise SystemExit(f"missing chapter directory: {chapter_dir}")
 
-            # Chapter-root files form section 00 (章导览); their notes are
-            # placed in subsection 00 because they sit directly in the
-            # section directory.
+            # Chapter-root files form section 00 (章导览) as direct articles.
             root_files = sorted(
                 (p for p in chapter_dir.iterdir() if p.is_file() and p.suffix.lower() == ".md"),
                 key=lambda p: natural_dir_key(p.name),
@@ -310,14 +316,9 @@ class Migrator:
                     title="章导览",
                     directory=dirname,
                 )
-                self._add_subsection(
-                    section,
-                    subsection=0,
-                    title="本节文章",
-                    directory=dirname,
-                    source_name="",
-                    paths=root_files,
-                )
+                section.direct_articles = [
+                    self._make_article(path, section, None) for path in root_files
+                ]
                 self._finalise_section(section)
 
             section_dirs = []
@@ -338,7 +339,8 @@ class Migrator:
                     directory=f"{dirname}/{section_dir.name}",
                 )
 
-                # Notes directly inside the section directory -> subsection 00.
+                # Notes directly inside the section directory stay there; they
+                # are numbered after the subsection indices (K + 1, K + 2, …).
                 direct_files = sorted(
                     (
                         p
@@ -347,15 +349,9 @@ class Migrator:
                     ),
                     key=lambda p: natural_dir_key(p.name),
                 )
-                if direct_files:
-                    self._add_subsection(
-                        section,
-                        subsection=0,
-                        title="本节文章",
-                        directory=section.directory,
-                        source_name="",
-                        paths=direct_files,
-                    )
+                section.direct_articles = [
+                    self._make_article(path, section, None) for path in direct_files
+                ]
 
                 # First-level child directories are the real subsections.
                 subsection_dirs = [
@@ -414,17 +410,21 @@ class Migrator:
         section.subsections.append(plan)
 
     def _make_article(
-        self, path: Path, section: SectionPlan, subsection: SubsectionPlan
+        self,
+        path: Path,
+        section: SectionPlan,
+        subsection: SubsectionPlan | None,
     ) -> Article:
         source_rel = path.relative_to(self.input_root).as_posix()
-        rel = path.relative_to(self.input_root / subsection.directory).as_posix()
+        base_directory = subsection.directory if subsection is not None else section.directory
+        rel = path.relative_to(self.input_root / base_directory).as_posix()
         parts = rel.split("/")
 
         is_readme = posixpath.basename(parts[-1]).lower() == "readme.md" and len(parts) == 1
         if is_readme:
-            # A README inside a subsection is titled after its directory;
-            # a README at the section root keeps the section title.
-            title = subsection.title if subsection.subsection > 0 else section.title
+            # A README is titled after the directory it describes: the
+            # subsection for four-level articles, the section for direct ones.
+            title = subsection.title if subsection is not None else section.title
             file_key: tuple[int, ...] = ()
         else:
             # Some source titles contained "/" and were exported as a
@@ -441,8 +441,6 @@ class Migrator:
             order_key += split_prefix(part)[0]
         order_key += split_prefix(strip_md(parts[-1]))[0]
 
-        group = subsection.source_name if subsection.subsection > 0 else ""
-
         return Article(
             source_rel=source_rel,
             chapter=section.chapter,
@@ -450,9 +448,9 @@ class Migrator:
             chapter_title=section.chapter_title,
             section=section.section,
             section_title=section.title,
-            subsection=subsection.subsection,
-            subsection_title=subsection.title,
-            group=group,
+            subsection=subsection.subsection if subsection is not None else None,
+            subsection_title=subsection.title if subsection is not None else None,
+            group=subsection.source_name if subsection is not None else "",
             title=title,
             file_key=file_key,
             order_key=order_key,
@@ -461,24 +459,46 @@ class Migrator:
 
     def _finalise_section(self, section: SectionPlan) -> None:
         section.subsections.sort(key=lambda subsection: subsection.subsection)
+        chapter_prefix = f"{section.chapter:02d}-{section.chapter_slug}"
+
         for subsection in section.subsections:
             ordered = sorted(subsection.articles, key=self._article_sort_key)
             for index, article in enumerate(ordered, start=1):
                 article.number = (
-                    f"{article.chapter:02d}.{article.section:02d}."
-                    f"{article.subsection:02d}.{index:02d}"
+                    f"{section.chapter:02d}.{section.section:02d}."
+                    f"{subsection.subsection:02d}.{index:02d}"
                 )
                 filename = f"{index:02d} {sanitise_filename(article.title)}.md"
                 article.out_rel = (
-                    f"src/content/ai/{article.chapter:02d}-{article.chapter_slug}/"
-                    f"{article.section:02d}/{article.subsection:02d}/{filename}"
+                    f"src/content/ai/{chapter_prefix}/"
+                    f"{section.section:02d}/{subsection.subsection:02d}/{filename}"
                 )
                 article.url = (
-                    f"{BASE_URL}/ai/{article.chapter:02d}-{article.chapter_slug}/"
-                    f"{article.section:02d}/{article.subsection:02d}/{index:02d}/"
+                    f"{BASE_URL}/ai/{chapter_prefix}/"
+                    f"{section.section:02d}/{subsection.subsection:02d}/{index:02d}/"
                 )
             subsection.articles = ordered
             self.articles.extend(ordered)
+
+        # Direct articles live one level up, so their article index starts
+        # after the last subsection index to keep both sequences collision-free.
+        direct = sorted(section.direct_articles, key=self._article_sort_key)
+        first_index = len(section.subsections) + 1
+        for offset, article in enumerate(direct):
+            index = first_index + offset
+            article.number = (
+                f"{section.chapter:02d}.{section.section:02d}.{index:02d}"
+            )
+            filename = f"{index:02d} {sanitise_filename(article.title)}.md"
+            article.out_rel = (
+                f"src/content/ai/{chapter_prefix}/{section.section:02d}/{filename}"
+            )
+            article.url = (
+                f"{BASE_URL}/ai/{chapter_prefix}/{section.section:02d}/{index:02d}/"
+            )
+        section.direct_articles = direct
+        self.articles.extend(direct)
+
         self.sections.append(section)
 
     @staticmethod
@@ -502,7 +522,7 @@ class Migrator:
                     directory=dirname,
                     chapter=chapter,
                     section=0,
-                    subsection=0,
+                    subsection=None,
                     url=f"{BASE_URL}/ai/{chapter:02d}-{slug}/",
                     label=title,
                 )
@@ -514,15 +534,12 @@ class Migrator:
                     directory=section.directory,
                     chapter=section.chapter,
                     section=section.section,
-                    subsection=0,
+                    subsection=None,
                     url=section.url,
                     label=section.title,
                 )
             )
             for subsection in section.subsections:
-                if subsection.subsection == 0:
-                    # Subsection 00 shares the section directory.
-                    continue
                 self._register_dir(
                     DirNode(
                         directory=subsection.directory,
@@ -548,8 +565,6 @@ class Migrator:
                     continue
                 owner: SubsectionPlan | None = None
                 for subsection in section.subsections:
-                    if subsection.subsection == 0:
-                        continue
                     if rel == subsection.directory or rel.startswith(subsection.directory + "/"):
                         if owner is None or len(subsection.directory) > len(owner.directory):
                             owner = subsection
@@ -570,7 +585,7 @@ class Migrator:
                             directory=rel,
                             chapter=section.chapter,
                             section=section.section,
-                            subsection=0,
+                            subsection=None,
                             url=section.url,
                             label=section.title,
                         )
@@ -844,16 +859,27 @@ class Migrator:
             f"chapterTitle: {yaml_scalar(article.chapter_title)}",
             f"section: {article.section}",
             f"sectionTitle: {yaml_scalar(article.section_title)}",
-            f"subsection: {article.subsection}",
-            f"subsectionTitle: {yaml_scalar(article.subsection_title)}",
-            f"group: {yaml_scalar(article.group)}",
-            f"created: {created}",
-            f"author: {yaml_scalar(author)}",
-            f"tags: {json.dumps(tags, ensure_ascii=False)}",
-            f"sourceId: {yaml_scalar(article.source_id)}",
-            "---",
-            "",
         ]
+        # Direct articles have no subsection, so those two fields are omitted
+        # rather than pointing at a placeholder bucket.
+        if article.subsection is not None:
+            lines.extend(
+                [
+                    f"subsection: {article.subsection}",
+                    f"subsectionTitle: {yaml_scalar(article.subsection_title or '')}",
+                ]
+            )
+        lines.extend(
+            [
+                f"group: {yaml_scalar(article.group)}",
+                f"created: {created}",
+                f"author: {yaml_scalar(author)}",
+                f"tags: {json.dumps(tags, ensure_ascii=False)}",
+                f"sourceId: {yaml_scalar(article.source_id)}",
+                "---",
+                "",
+            ]
+        )
         return "\n".join(lines) + rendered_body
 
     # ------------------------------------------------------------------
@@ -895,6 +921,10 @@ class Migrator:
                     "articleCount": sum(len(s.articles) for s in sections),
                     "sectionCount": len(sections),
                     "subsectionCount": sum(len(s.subsections) for s in sections),
+                    "directArticleCount": sum(len(s.direct_articles) for s in sections),
+                    "nestedArticleCount": sum(
+                        len(s.articles) - len(s.direct_articles) for s in sections
+                    ),
                     "sections": [
                         {
                             "section": section.section,
@@ -902,6 +932,8 @@ class Migrator:
                             "title": section.title,
                             "url": section.url,
                             "articleCount": len(section.articles),
+                            "directArticleCount": len(section.direct_articles),
+                            "nestedArticleCount": len(section.articles) - len(section.direct_articles),
                             "subsections": [
                                 {
                                     "subsection": subsection.subsection,
@@ -922,6 +954,17 @@ class Migrator:
                                     ],
                                 }
                                 for subsection in section.subsections
+                            ],
+                            "directArticles": [
+                                {
+                                    "number": article.number,
+                                    "title": article.title,
+                                    "group": article.group,
+                                    "path": article.out_rel,
+                                    "url": article.url,
+                                    "sourceId": article.source_id,
+                                }
+                                for article in section.direct_articles
                             ],
                             "articles": [
                                 {
@@ -947,6 +990,11 @@ class Migrator:
             "totalArticles": len(self.articles),
             "totalSections": len(self.sections),
             "totalSubsections": sum(len(section.subsections) for section in self.sections),
+            "totalDirectArticles": sum(len(section.direct_articles) for section in self.sections),
+            "totalNestedArticles": sum(
+                len(section.articles) - len(section.direct_articles)
+                for section in self.sections
+            ),
             "chapters": chapters,
             "images": [
                 {
@@ -970,7 +1018,7 @@ class Migrator:
     def verify(self, source_digest_before: str) -> bool:
         checks: list[tuple[str, bool, str]] = []
 
-        # 1. Article count.
+        # 1. Article and section counts.
         expected_chapters = {1: 53, 2: 79, 3: 231, 4: 137, 5: 10}
         chapter_counts = {
             chapter: sum(1 for article in self.articles if article.chapter == chapter)
@@ -981,26 +1029,24 @@ class Migrator:
             len(self.articles) == 510
             and chapter_counts == expected_chapters
             and len(on_disk) == 510
+            and len(self.sections) == 33
         )
         checks.append(
             (
-                "1. articles 510 with chapter counts 53/79/231/137/10",
+                "1. articles 510 (53/79/231/137/10), sections 33",
                 check1,
-                f"total={len(self.articles)}, onDisk={len(on_disk)}, chapters={chapter_counts}",
+                f"total={len(self.articles)}, onDisk={len(on_disk)}, "
+                f"sections={len(self.sections)}, chapters={chapter_counts}",
             )
         )
 
-        # 2. Section count.
-        check2 = len(self.sections) == 33
-        checks.append(("2. sections 33 (31 + 2 chapter guides)", check2, f"actual={len(self.sections)}"))
-
-        # 3. Subsection total = direct subsection dirs + 00 for sections with
-        #    notes directly inside the section directory.
+        # 2. Subsection total must equal the number of real subsection
+        #    directories in the source tree (no placeholder buckets).
         expected_subsections = 0
-        for dirname, chapter, _, _ in CHAPTER_DEFS:
+        for dirname, _chapter, _slug, _title in CHAPTER_DEFS:
             chapter_dir = self.input_root / dirname
-            if any(p.is_file() and p.suffix.lower() == ".md" for p in chapter_dir.iterdir()):
-                expected_subsections += 1  # chapter guide section 00
+            if not chapter_dir.is_dir():
+                continue
             section_dirs = [
                 p
                 for p in chapter_dir.iterdir()
@@ -1008,11 +1054,6 @@ class Migrator:
                 and any(c.is_file() and c.suffix.lower() == ".md" for c in p.rglob("*"))
             ]
             for section_dir in section_dirs:
-                if any(
-                    p.is_file() and p.suffix.lower() == ".md"
-                    for p in section_dir.iterdir()
-                ):
-                    expected_subsections += 1
                 expected_subsections += sum(
                     1
                     for p in section_dir.iterdir()
@@ -1020,21 +1061,74 @@ class Migrator:
                     and any(c.is_file() and c.suffix.lower() == ".md" for c in p.rglob("*"))
                 )
         actual_subsections = sum(len(section.subsections) for section in self.sections)
-        check3 = actual_subsections == expected_subsections
+        no_zero_dirs = not any(
+            subsection.subsection == 0
+            for section in self.sections
+            for subsection in section.subsections
+        )
+        check2 = actual_subsections == expected_subsections and no_zero_dirs
         checks.append(
             (
-                "3. subsections = subsection dirs + section-00 buckets",
-                check3,
-                f"expected={expected_subsections}, actual={actual_subsections}",
+                "2. subsections = real subsection directories",
+                check2,
+                f"expected={expected_subsections}, actual={actual_subsections}, "
+                f"noZero={no_zero_dirs}",
             )
         )
 
-        # 4. No residual "[[" and no broken internal links.
+        # 3. Every article is either three-part (direct) or four-part
+        #    (nested), and every direct index comes after the section's K.
+        sections_by_key = {(s.chapter, s.section): s for s in self.sections}
+        direct_count = 0
+        nested_count = 0
+        bad_direct_numbers: list[str] = []
+        for article in self.articles:
+            parts = article.number.split(".")
+            if len(parts) == 3:
+                direct_count += 1
+                section = sections_by_key[(article.chapter, article.section)]
+                if article.subsection is not None or int(parts[2]) <= len(section.subsections):
+                    bad_direct_numbers.append(article.out_rel)
+            elif len(parts) == 4:
+                nested_count += 1
+                if article.subsection is None:
+                    bad_direct_numbers.append(article.out_rel)
+            else:
+                bad_direct_numbers.append(article.out_rel)
+        check3 = (
+            direct_count + nested_count == 510
+            and not bad_direct_numbers
+            and direct_count == sum(len(section.direct_articles) for section in self.sections)
+        )
+        checks.append(
+            (
+                "3. 3-part direct + 4-part nested = 510, direct index > K",
+                check3,
+                f"direct={direct_count}, nested={nested_count}, "
+                f"bad={len(bad_direct_numbers)}",
+            )
+        )
+
+        # 4. The placeholder label must be gone from every generated file.
+        placeholder_hits: list[str] = []
+        for path in [*on_disk, self.manifest_path]:
+            if "本节文章" in path.read_text(encoding="utf-8"):
+                placeholder_hits.append(str(path.relative_to(self.repo_root)))
+        check4 = not placeholder_hits
+        checks.append(
+            (
+                "4. no '本节文章' anywhere",
+                check4,
+                f"files={len(placeholder_hits)}",
+            )
+        )
+
+        # 5. No residual "[[" and no broken internal links.
         files_with_brackets: list[str] = []
         broken_links: list[tuple[str, str]] = []
         article_urls = {article.url for article in self.articles}
         dir_urls: dict[str, str] = {}
-        for dirname, chapter, slug, _ in CHAPTER_DEFS:
+        for _dirname, chapter, slug, _title in CHAPTER_DEFS:
             dir_urls[f"{BASE_URL}/ai/{chapter:02d}-{slug}/"] = f"src/content/ai/{chapter:02d}-{slug}"
         for section in self.sections:
             dir_urls[section.url] = (
@@ -1053,6 +1147,7 @@ class Migrator:
                 files_with_brackets.append(str(path.relative_to(self.repo_root)))
             _, body = split_frontmatter(text)
             for match in MARKDOWN_LINK_RE.finditer(body):
+                # Mirrors the browser's decodeURIComponent look-up.
                 url = unquote(match.group(1)).split("#", 1)[0].split("?", 1)[0]
                 if url.startswith("/ai/images/"):
                     if not (self.repo_root / "public" / url.lstrip("/")).is_file():
@@ -1065,41 +1160,55 @@ class Migrator:
                     continue
                 broken_links.append((str(path.relative_to(self.repo_root)), url))
 
-        check4 = not files_with_brackets and not broken_links
-        detail4 = (
+        check5 = not files_with_brackets and not broken_links
+        detail5 = (
             f"'[[' files={len(files_with_brackets)}, broken internal links={len(broken_links)}"
         )
         if broken_links:
-            detail4 += "; first=" + ", ".join(f"{source} -> {url}" for source, url in broken_links[:5])
-        checks.append(("4. no '[[' and no broken internal links", check4, detail4))
+            detail5 += "; first=" + ", ".join(f"{source} -> {url}" for source, url in broken_links[:5])
+        checks.append(("5. no '[[' and no broken internal links", check5, detail5))
 
-        # 5. Frontmatter parses; numbers are four-part and contiguous.
+        # 6. Frontmatter parses; numbers match the article level and are
+        #    unique inside their section.
         bad_frontmatter: list[str] = []
         bad_numbers: list[str] = []
-        sections_by_chapter: dict[int, set[int]] = defaultdict(set)
-        subsections_by_section: dict[tuple[int, int], set[int]] = defaultdict(set)
-        articles_by_subsection: dict[tuple[int, int, int], set[int]] = defaultdict(set)
+        duplicate_numbers: list[str] = []
+        seen_numbers: dict[tuple[int, int], set[str]] = defaultdict(set)
+        required_common = {
+            "title", "number", "chapter", "chapterTitle", "section",
+            "sectionTitle", "group", "created", "author", "tags", "sourceId",
+        }
 
         for article in self.articles:
             path = self.repo_root / article.out_rel
             text = path.read_text(encoding="utf-8")
             frontmatter, _ = split_frontmatter(text)
             data: dict = {}
+            parsed = False
             if frontmatter is not None:
                 try:
                     if yaml is not None:
                         loaded = yaml.safe_load(frontmatter)
                         data = loaded if isinstance(loaded, dict) else {}
+                        parsed = isinstance(loaded, dict)
                     else:  # pragma: no cover - PyYAML is available in this repo.
                         data = parse_frontmatter(frontmatter)
+                        parsed = bool(data)
                 except Exception:
-                    data = {}
-            required = {
-                "title", "number", "chapter", "chapterTitle", "section",
-                "sectionTitle", "subsection", "subsectionTitle", "group",
-                "created", "author", "tags", "sourceId",
-            }
-            if not required.issubset(data):
+                    parsed = False
+            if not parsed or not required_common.issubset(data):
+                bad_frontmatter.append(article.out_rel)
+                continue
+
+            if article.subsection is None:
+                # Direct articles must not carry placeholder subsection fields.
+                if data.get("subsection") is not None or data.get("subsectionTitle") is not None:
+                    bad_frontmatter.append(article.out_rel)
+                    continue
+            elif (
+                data.get("subsection") != article.subsection
+                or data.get("subsectionTitle") != (article.subsection_title or "")
+            ):
                 bad_frontmatter.append(article.out_rel)
                 continue
 
@@ -1108,77 +1217,63 @@ class Migrator:
                 bad_numbers.append(article.out_rel)
                 continue
             parts = [int(part) for part in number.split(".")]
-            expected_parts = [
-                article.chapter,
-                article.section,
-                article.subsection,
-                int(number.split(".")[3]),
-            ]
             path_parts = article.out_rel.split("/")
+            if article.subsection is None:
+                expected_parts = [article.chapter, article.section, parts[2]]
+                expected_len = 6
+            else:
+                expected_parts = [
+                    article.chapter,
+                    article.section,
+                    article.subsection,
+                    parts[3],
+                ]
+                expected_len = 7
+
             path_chapter = path_parts[3]
             path_section = int(path_parts[4])
-            path_subsection = int(path_parts[5])
-            filename_index = int(path_parts[6].split(" ", 1)[0])
+            filename_index = int(path_parts[-1].split(" ", 1)[0])
+            expected_index = parts[-1]
             if (
-                parts != expected_parts
+                len(path_parts) != expected_len
+                or parts != expected_parts
                 or path_section != parts[1]
-                or path_subsection != parts[2]
-                or filename_index != parts[3]
+                or filename_index != expected_index
                 or not path_chapter.startswith(f"{parts[0]:02d}-")
+                or (article.subsection is not None and int(path_parts[5]) != article.subsection)
             ):
                 bad_numbers.append(article.out_rel)
                 continue
 
-            sections_by_chapter[article.chapter].add(article.section)
-            subsections_by_section[(article.chapter, article.section)].add(article.subsection)
-            articles_by_subsection[(article.chapter, article.section, article.subsection)].add(parts[3])
+            section_key = (article.chapter, article.section)
+            if number in seen_numbers[section_key]:
+                duplicate_numbers.append(article.out_rel)
+            seen_numbers[section_key].add(number)
 
-        # "Contiguous" means no gaps.  A chapter without chapter-root notes
-        # starts at section 01, while sections/subsections that do have direct
-        # notes start at 00; both are valid.
-        contiguous = True
-        for values in sections_by_chapter.values():
-            if sorted(values) != list(range(min(values), max(values) + 1)):
-                contiguous = False
-        for values in subsections_by_section.values():
-            if sorted(values) != list(range(min(values), max(values) + 1)):
-                contiguous = False
-        for values in articles_by_subsection.values():
-            if sorted(values) != list(range(min(values), max(values) + 1)):
-                contiguous = False
-
-        check5 = not bad_frontmatter and not bad_numbers and contiguous
+        check6 = not bad_frontmatter and not bad_numbers and not duplicate_numbers
         checks.append(
             (
-                "5. frontmatter parses, number 4-part and contiguous",
-                check5,
+                "6. frontmatter parses, numbers match level, unique per section",
+                check6,
                 f"badFrontmatter={len(bad_frontmatter)}, badNumbers={len(bad_numbers)}, "
-                f"contiguous={contiguous}",
+                f"duplicates={len(duplicate_numbers)}",
             )
         )
 
-        # 6. No "3.10." left in article bodies.
+        # 7. No old "3.10." numbering in bodies; input tree unchanged.
         prose_leftovers: list[str] = []
         for path in on_disk:
             _, body = split_frontmatter(path.read_text(encoding="utf-8"))
             if "3.10." in body:
                 prose_leftovers.append(str(path.relative_to(self.repo_root)))
-        check6 = not prose_leftovers
-        checks.append(
-            (
-                "6. no '3.10.' left in bodies",
-                check6,
-                f"files={len(prose_leftovers)}",
-            )
-        )
-
-        # 7. Input tree unchanged (hash taken before planning/writing).
         digest_after = tree_digest(self.input_root)
-        check7 = digest_after == source_digest_before
+        input_unchanged = digest_after == source_digest_before
+        check7 = not prose_leftovers and input_unchanged
         checks.append(
             (
-                "7. import/ai-notes unchanged",
+                "7. no '3.10.' in bodies, import/ai-notes unchanged",
                 check7,
+                f"proseFiles={len(prose_leftovers)}, inputUnchanged={input_unchanged}, "
                 f"sha256={digest_after[:16]}…",
             )
         )

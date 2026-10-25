@@ -39,7 +39,7 @@ sourceId: "3.10.4.8 Safety Guardrails and Moderation/03 Presidio/README"
 
 ## 引用
 
-- 回到本组总览：[04.08 Safety Guardrails and Moderation](/ai/04-tooling/08/00/01/)
+- 回到本组总览：[04.08 Safety Guardrails and Moderation](/ai/04-tooling/08/06/)
 
 上一篇：[Guardrails AI](/ai/04-tooling/08/02/01/)
 下一篇：[OpenAI Guardrails](/ai/04-tooling/08/04/01/)

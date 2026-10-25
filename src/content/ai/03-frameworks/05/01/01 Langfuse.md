@@ -41,6 +41,6 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.1 Langfuse/
 5. [05 课程助教 Agent 的 Langfuse 架构案例](/ai/03-frameworks/05/01/06/)
 6. [06 Langfuse 与 Phoenix、MLflow、promptfoo、DeepEval 的深度对比](/ai/03-frameworks/05/01/07/)
 
-上一篇：[03.05 Evaluation and Observability Frameworks](/ai/03-frameworks/05/00/01/)
+上一篇：[03.05 Evaluation and Observability Frameworks](/ai/03-frameworks/05/07/)
 
 下一篇：[01 AI engineering observability 的设计哲学](/ai/03-frameworks/05/01/02/)

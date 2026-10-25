@@ -65,6 +65,6 @@ sourceId: "3.10.4.4 Prompt Management/01 Langfuse Prompts/README"
 - [4] https://langfuse.com/docs/prompt-management/get-started — Langfuse prompt management docs
 - [5] https://langfuse.com/pricing — Langfuse pricing
 
-上一篇：[04.04 Prompt Management](/ai/04-tooling/04/00/01/)——先看整组地图，再进入第一个最像团队协作工作台的 prompt 管理方案。
+上一篇：[04.04 Prompt Management](/ai/04-tooling/04/06/)——先看整组地图，再进入第一个最像团队协作工作台的 prompt 管理方案。
 
 下一篇：[01 产品定位、Prompt资产化与适用场景](/ai/04-tooling/04/01/02/)——先从产品定位与适用边界开始。

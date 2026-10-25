@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import AiSidebar from '../../../../../components/AiSidebar.astro';
+import Breadcrumbs from '../../../../../components/Breadcrumbs.astro';
+import ArticleView from '../../../../../components/ArticleView.astro';
+import { getAiChapters } from '../../../../../lib/ai';
+
+/**
+ * 同一层级的二义路由：
+ *   `<nn>` 是小节号 → 小节索引页
+ *   `<nn>` 是直挂篇号 → 直挂文章页
+ * 直挂文章的篇号从「小节数 + 1」开始，两者不会撞车。
+ */
+export async function getStaticPaths() {
+  const chapters = await getAiChapters();
+  return chapters.flatMap((chapter) =>
+    chapter.sections.flatMap((section) => [
+      ...section.subsections.map((subsection) => ({
+        params: {
+          chapter: chapter.dir,
+          section: section.dir,
+          leaf: subsection.dir,
+        },
+      })),
+      ...section.directArticles.map((article) => ({
+        params: {
+          chapter: chapter.dir,
+          section: section.dir,
+          leaf: article.slug,
+        },
+      })),
+    ])
+  );
+}
+
+const chapters = await getAiChapters();
+const chapter = chapters.find((item) => item.dir === Astro.params.chapter);
+const section = chapter?.sections.find((item) => item.dir === Astro.params.section);
+const leaf = Astro.params.leaf;
+const subsection = section?.subsections.find((item) => item.dir === leaf);
+const directArticle = section?.directArticles.find((item) => item.slug === leaf);
+
+if (!chapter || !section || (!subsection && !directArticle)) {
+  throw new Error(`AI leaf not found: ${Astro.url.pathname}`);
+}
+
+const description = subsection
+  ? `${chapter.title} / ${section.title} / ${subsection.title}：${subsection.articleCount} 篇文章。`
+  : `${directArticle!.number} ${directArticle!.title} · ${chapter.title} / ${section.title}，AI 专栏文章。`;
+---
+
+{subsection ? (
+  <BaseLayout
+    title={`${subsection.title} · ${section.title}`}
+    description={description}
+    wide
+  >
+    <div class="ai-layout" data-ai-layout data-sidebar-collapsed="false">
+      <AiSidebar
+        chapters={chapters}
+        activeChapter={chapter.dir}
+        activeSection={section.dir}
+        activeSubsection={subsection.dir}
+      />
+
+      <div class="ai-main">
+        <Breadcrumbs
+          items={[
+            { label: 'AI', href: '/ai/' },
+            { label: chapter.title, href: chapter.url },
+            { label: section.title, href: section.url },
+            { label: subsection.title },
+          ]}
+        />
+
+        <header class="ai-index-header">
+          <p class="eyebrow">
+            {String(chapter.number).padStart(2, '0')}.{section.dir}.{subsection.dir}
+          </p>
+          <h1>{subsection.title}</h1>
+          <p class="lede">{subsection.articleCount} 篇文章，按编号排序。</p>
+        </header>
+
+        <ol class="ai-article-list">
+          {subsection.articles.map((article) => (
+            <li>
+              <a href={article.url}>
+                <span class="num">{article.number}</span>
+                <span>{article.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </BaseLayout>
+) : (
+  <ArticleView
+    chapters={chapters}
+    chapter={chapter}
+    section={section}
+    article={directArticle!}
+  />
+)}

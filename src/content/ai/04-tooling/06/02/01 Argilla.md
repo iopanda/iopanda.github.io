@@ -39,7 +39,7 @@ sourceId: "3.10.4.6 Data Curation and Annotation/02 Argilla/README"
 
 ## 引用
 
-- 回到本组总览：[04.06 Data Curation and Annotation](/ai/04-tooling/06/00/01/)
+- 回到本组总览：[04.06 Data Curation and Annotation](/ai/04-tooling/06/06/)
 
 上一篇：[Label Studio](/ai/04-tooling/06/01/01/)
 下一篇：[Doccano](/ai/04-tooling/06/03/01/)

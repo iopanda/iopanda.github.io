@@ -39,7 +39,7 @@ sourceId: "3.10.4.6 Data Curation and Annotation/01 Label Studio/README"
 
 ## 引用
 
-- 回到本组总览：[04.06 Data Curation and Annotation](/ai/04-tooling/06/00/01/)
+- 回到本组总览：[04.06 Data Curation and Annotation](/ai/04-tooling/06/06/)
 
-上一篇：[04.06 Data Curation and Annotation](/ai/04-tooling/06/00/01/)
+上一篇：[04.06 Data Curation and Annotation](/ai/04-tooling/06/06/)
 下一篇：[Argilla](/ai/04-tooling/06/02/01/)

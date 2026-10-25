@@ -295,4 +295,4 @@ Axolotl 的价值在于：
 
 上一篇：[05 Axolotl](/ai/03-frameworks/03/05/01/)——最后一条 recipe 编排路线立住后，本篇把五条路线压成可用的架构判断。
 
-下一篇：回到 [03.03 Training and Fine-tuning Frameworks](/ai/03-frameworks/03/00/01/)，从模块入口反向检查阅读顺序与选型逻辑是否顺滑。
+下一篇：回到 [03.03 Training and Fine-tuning Frameworks](/ai/03-frameworks/03/07/)，从模块入口反向检查阅读顺序与选型逻辑是否顺滑。

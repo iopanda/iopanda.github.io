@@ -39,7 +39,7 @@ sourceId: "3.10.4.7 Local Models and Development/04 vLLM/README"
 
 ## 引用
 
-- 回到本组总览：[04.07 Local Models and Development](/ai/04-tooling/07/00/01/)
+- 回到本组总览：[04.07 Local Models and Development](/ai/04-tooling/07/06/)
 
 上一篇：[LocalAI](/ai/04-tooling/07/03/01/)
 下一篇：[SGLang](/ai/04-tooling/07/05/01/)

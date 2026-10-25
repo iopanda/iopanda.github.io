@@ -267,4 +267,4 @@ sourceId: "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.6 Inference Framew
 
 上一篇：[03.04.05 Triton Inference Server](/ai/03-frameworks/04/05/01/)——最后一条通用平台路线立住后，本篇把五条 serving 路线压成可用的架构判断。
 
-下一篇：回到 [03.04 Inference and Serving Frameworks](/ai/03-frameworks/04/00/01/)，从模块入口反向检查阅读顺序与选型逻辑是否顺滑。
+下一篇：回到 [03.04 Inference and Serving Frameworks](/ai/03-frameworks/04/07/)，从模块入口反向检查阅读顺序与选型逻辑是否顺滑。

@@ -237,4 +237,4 @@ LangGraph 会更早逼你回答：
 
 上一篇：[06 课程助教 Agent 的 LangGraph 架构案例](/ai/03-frameworks/01/01/07/)——具体案例说明了 LangGraph 怎么落地；本篇反过来说明它为什么值得被选为主骨架。
 
-下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/00/02/)，把 LangGraph 放回整个 top5 框架版图中复核。
+下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/07/)，把 LangGraph 放回整个 top5 框架版图中复核。

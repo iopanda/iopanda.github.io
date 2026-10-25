@@ -39,7 +39,7 @@ sourceId: "3.10.4.5 Vector Databases and Retrieval/01 Qdrant/README"
 
 ## 引用
 
-- 回到本组总览：[04.05 Vector Databases and Retrieval](/ai/04-tooling/05/00/01/)
+- 回到本组总览：[04.05 Vector Databases and Retrieval](/ai/04-tooling/05/06/)
 
-上一篇：[04.05 Vector Databases and Retrieval](/ai/04-tooling/05/00/01/)
+上一篇：[04.05 Vector Databases and Retrieval](/ai/04-tooling/05/06/)
 下一篇：[Weaviate](/ai/04-tooling/05/02/01/)

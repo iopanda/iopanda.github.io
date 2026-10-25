@@ -47,7 +47,7 @@ const description = `${chapter.title} / ${section.title}：${section.articleCoun
         </p>
         <h1>{section.title}</h1>
         <p class="lede">
-          {section.subsectionCount} 个小节 · {section.articleCount} 篇文章，按编号排序。
+          {section.subsectionCount} 个小节 · {section.directArticles.length} 篇直挂文章 · {section.articleCount} 篇文章，按编号排序。
         </p>
       </header>
 
@@ -73,7 +73,7 @@ const description = `${chapter.title} / ${section.title}：${section.articleCoun
       {section.directArticles.length > 0 && (
         <section class="ai-direct-articles" aria-labelledby="ai-direct-title">
           <div class="section-heading section-heading--tight">
-            <h2 id="ai-direct-title">本节文章</h2>
+            <h2 id="ai-direct-title">直挂文章</h2>
             <span>Direct</span>
           </div>
 

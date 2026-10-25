@@ -266,4 +266,4 @@ sourceId: "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.6 Evaluatio
 
 上一篇：[03.05.05 DeepEval](/ai/03-frameworks/05/05/01/)——最后一条 code-first eval 路线立住后，本篇把五条质量路线压成可用的架构判断。
 
-下一篇：回到 [03.05 Evaluation and Observability Frameworks](/ai/03-frameworks/05/00/01/)，从模块入口反向检查阅读顺序与选型逻辑是否顺滑。
+下一篇：回到 [03.05 Evaluation and Observability Frameworks](/ai/03-frameworks/05/07/)，从模块入口反向检查阅读顺序与选型逻辑是否顺滑。

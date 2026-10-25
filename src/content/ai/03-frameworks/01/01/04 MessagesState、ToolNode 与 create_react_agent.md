@@ -99,7 +99,7 @@ sourceId: "3.10.3.1 Agent Frameworks/01 LangGraph/03 MessagesState、ToolNode �
 2. 工具前后状态可以被 tracing / checkpoint / interrupt 看见；
 3. 工具失败、校验、重试更容易接到图边界上。
 
-这与 [02.04 Tool Use and Protocols](/ai/02-agents/04/00/01/) 的结论完全一致：工具不是聊天附属功能，而是 Agent 触达外部世界的边界。LangGraph 的做法是把这个边界显式化。
+这与 [02.04 Tool Use and Protocols](/ai/02-agents/04/01/) 的结论完全一致：工具不是聊天附属功能，而是 Agent 触达外部世界的边界。LangGraph 的做法是把这个边界显式化。
 
 ## 5. `ValidationNode`：为什么工具参数校验不该全靠模型自觉
 
@@ -110,7 +110,7 @@ sourceId: "3.10.3.1 Agent Frameworks/01 LangGraph/03 MessagesState、ToolNode �
 - 但差不多不等于系统可以接受；
 - 参数校验必须落在图运行时或应用层，而不是落在模型承诺层。
 
-这与 [提示注入与工具安全](/ai/01-models/07/00/03/) 是同一个原则：真正的边界在代码，不在提示词。
+这与 [提示注入与工具安全](/ai/01-models/07/03/) 是同一个原则：真正的边界在代码，不在提示词。
 
 ## 6. `create_react_agent`：为什么它值钱，但不是万用答案
 

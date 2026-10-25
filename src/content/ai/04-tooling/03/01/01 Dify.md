@@ -66,6 +66,6 @@ sourceId: "3.10.4.3 Application Platforms and Workflows/01 Dify/README"
 - [5] https://dify.ai/pricing — Dify pricing
 - [8] https://docs.dify.ai/getting-started/install-self-hosted — Dify self-host docs
 
-上一篇：[04.03 Application Platforms and Workflows](/ai/04-tooling/03/00/01/)——先看整组地图，再进入第一个最像完整业务平台的产品。
+上一篇：[04.03 Application Platforms and Workflows](/ai/04-tooling/03/06/)——先看整组地图，再进入第一个最像完整业务平台的产品。
 
 下一篇：[01 产品定位、平台心智与适用场景](/ai/04-tooling/03/01/02/)——先从平台定位与适用边界开始。

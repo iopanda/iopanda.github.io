@@ -236,4 +236,4 @@ CrewAI 则是把 Agent 变成 organization-inspired business role。
 
 上一篇：[05 课程助教 Agent 的 CrewAI 架构案例](/ai/03-frameworks/01/03/06/)——真实案例说明了 CrewAI 怎样落回业务系统；本篇再回头说它为什么更像业务组织框架。
 
-下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/00/02/)，把 CrewAI 放回整个 top5 框架版图中复核。
+下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/07/)，把 CrewAI 放回整个 top5 框架版图中复核。

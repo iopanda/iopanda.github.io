@@ -41,6 +41,6 @@ sourceId: "3.10.3.2 RAG and Retrieval Frameworks/01 LlamaIndex/README"
 5. [05 课程助教 Agent 的 LlamaIndex 架构案例](/ai/03-frameworks/02/01/06/)
 6. [06 LlamaIndex 与 Haystack、RAGFlow、LightRAG、Pathway 的深度对比](/ai/03-frameworks/02/01/07/)
 
-上一篇：[03.02 RAG and Retrieval Frameworks](/ai/03-frameworks/02/00/01/)
+上一篇：[03.02 RAG and Retrieval Frameworks](/ai/03-frameworks/02/07/)
 
 下一篇：[01 文档对象、Node 与 Index 的设计哲学](/ai/03-frameworks/02/01/02/)

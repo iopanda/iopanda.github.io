@@ -207,4 +207,4 @@ AutoGen 的中心则是：
 
 上一篇：[05 课程助教 Agent 的 AutoGen 架构案例](/ai/03-frameworks/01/02/06/)——真实案例让它的优点与风险都更清楚；本篇则把它重新放回整个框架版图中判断。
 
-下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/00/02/)，从全局再次复核 AutoGen 在 top5 中应占什么位置。
+下一篇：回到 [06 Agent Framework 选型矩阵](/ai/03-frameworks/01/07/)，从全局再次复核 AutoGen 在 top5 中应占什么位置。
