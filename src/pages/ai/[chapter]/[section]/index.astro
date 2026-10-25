@@ -42,19 +42,19 @@ const description = `${chapter.title} / ${section.title}：${section.articleCoun
       />
 
       <header class="ai-index-header">
-        <p class="eyebrow">
-          Chapter {String(chapter.number).padStart(2, '0')} · Section {section.dir}
-        </p>
+        <p class="eyebrow">{chapter.title}</p>
         <h1>{section.title}</h1>
         <p class="lede">
-          {section.subsectionCount} 个小节 · {section.directArticles.length} 篇直挂文章 · {section.articleCount} 篇文章，按编号排序。
+          {section.subsectionCount > 0
+            ? `${section.subsectionCount} 个小节，共 ${section.articleCount} 篇文章。`
+            : `共 ${section.articleCount} 篇文章。`}
         </p>
       </header>
 
+      {section.subsectionCount > 0 && (
       <section aria-labelledby="ai-subsections-title">
         <div class="section-heading section-heading--tight">
           <h2 id="ai-subsections-title">小节</h2>
-          <span>Subsections</span>
         </div>
 
         <ol class="ai-subsection-list">
@@ -69,12 +69,12 @@ const description = `${chapter.title} / ${section.title}：${section.articleCoun
           ))}
         </ol>
       </section>
+      )}
 
       {section.directArticles.length > 0 && (
         <section class="ai-direct-articles" aria-labelledby="ai-direct-title">
           <div class="section-heading section-heading--tight">
-            <h2 id="ai-direct-title">直挂文章</h2>
-            <span>Direct</span>
+            <h2 id="ai-direct-title">文章</h2>
           </div>
 
           <ol class="ai-article-list">

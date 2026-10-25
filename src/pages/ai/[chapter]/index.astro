@@ -32,10 +32,12 @@ const description = `AI 专栏 ${chapter.title} 章：共 ${chapter.sectionCount
       />
 
       <header class="ai-index-header">
-        <p class="eyebrow">Chapter {String(chapter.number).padStart(2, '0')}</p>
+        <p class="eyebrow">第 {String(chapter.number).padStart(2, '0')} 章</p>
         <h1>{chapter.title}</h1>
         <p class="lede">
-          {chapter.sectionCount} 节 · {chapter.subsectionCount} 个小节 · {chapter.articleCount} 篇文章
+          {chapter.subsectionCount > 0
+            ? `${chapter.sectionCount} 节、${chapter.subsectionCount} 个小节，共 ${chapter.articleCount} 篇文章。`
+            : `${chapter.sectionCount} 节，共 ${chapter.articleCount} 篇文章。`}
         </p>
       </header>
 
