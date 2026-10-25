@@ -2,9 +2,9 @@
 title: "RAG 在 Agent 中的角色"
 number: "02.05.06"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 5
-sectionTitle: "Memory and Retrieval"
+sectionTitle: "记忆与检索"
 group: ""
 created: 2026-09-03 04:20
 author: "iopanda"

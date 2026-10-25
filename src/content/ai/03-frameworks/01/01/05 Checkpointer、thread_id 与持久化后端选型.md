@@ -2,9 +2,9 @@
 title: "Checkpointer、thread_id 与持久化后端选型"
 number: "03.01.01.05"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 1
 subsectionTitle: "LangGraph"
 group: "01 LangGraph"

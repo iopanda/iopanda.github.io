@@ -2,9 +2,9 @@
 title: "多 Agent 框架实践"
 number: "02.06.06"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 6
-sectionTitle: "Multi-Agent Systems"
+sectionTitle: "多 Agent 系统"
 group: ""
 created: 2026-09-03 05:20
 author: "iopanda"

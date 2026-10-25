@@ -2,9 +2,9 @@
 title: "Alignment framework 的设计哲学"
 number: "03.03.04.02"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 3
-sectionTitle: "Training and Fine-tuning Frameworks"
+sectionTitle: "训练与微调框架"
 subsection: 4
 subsectionTitle: "TRL"
 group: "04 TRL"

@@ -2,9 +2,9 @@
 title: "vLLM 与 SGLang、TensorRT-LLM、llama.cpp、Triton 的深度对比"
 number: "03.04.01.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 4
-sectionTitle: "Inference and Serving Frameworks"
+sectionTitle: "推理与服务框架"
 subsection: 1
 subsectionTitle: "vLLM"
 group: "3.10.3.4.1 vLLM"

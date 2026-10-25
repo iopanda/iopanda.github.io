@@ -11,7 +11,7 @@
       "chapter": 1,
       "number": "01",
       "slug": "models",
-      "title": "Models",
+      "title": "模型",
       "articleCount": 53,
       "sectionCount": 8,
       "subsectionCount": 0,
@@ -30,9 +30,9 @@
           "directArticles": [
             {
               "number": "01.00.01",
-              "title": "Learning Path",
+              "title": "学习路径",
               "group": "",
-              "path": "src/content/ai/01-models/00/01 Learning Path.md",
+              "path": "src/content/ai/01-models/00/01 学习路径.md",
               "url": "/ai/01-models/00/01/",
               "sourceId": "00 Learning Path"
             }
@@ -40,10 +40,10 @@
           "articles": [
             {
               "number": "01.00.01",
-              "title": "Learning Path",
+              "title": "学习路径",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/01-models/00/01 Learning Path.md",
+              "path": "src/content/ai/01-models/00/01 学习路径.md",
               "url": "/ai/01-models/00/01/",
               "sourceId": "00 Learning Path"
             }
@@ -52,7 +52,7 @@
         {
           "section": 1,
           "number": "01",
-          "title": "Foundations",
+          "title": "基础",
           "url": "/ai/01-models/01/",
           "articleCount": 10,
           "directArticleCount": 10,
@@ -236,7 +236,7 @@
         {
           "section": 2,
           "number": "02",
-          "title": "Pretraining and Training",
+          "title": "预训练与训练",
           "url": "/ai/01-models/02/",
           "articleCount": 10,
           "directArticleCount": 10,
@@ -420,7 +420,7 @@
         {
           "section": 3,
           "number": "03",
-          "title": "Fine-tuning and Alignment",
+          "title": "微调与对齐",
           "url": "/ai/01-models/03/",
           "articleCount": 8,
           "directArticleCount": 8,
@@ -570,7 +570,7 @@
         {
           "section": 4,
           "number": "04",
-          "title": "Inference and Deployment",
+          "title": "推理与部署",
           "url": "/ai/01-models/04/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -703,7 +703,7 @@
         {
           "section": 5,
           "number": "05",
-          "title": "Multimodal Models",
+          "title": "多模态模型",
           "url": "/ai/01-models/05/",
           "articleCount": 5,
           "directArticleCount": 5,
@@ -802,7 +802,7 @@
         {
           "section": 6,
           "number": "06",
-          "title": "Evaluation and Benchmarks",
+          "title": "评测与基准",
           "url": "/ai/01-models/06/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -935,7 +935,7 @@
         {
           "section": 7,
           "number": "07",
-          "title": "Safety and Governance",
+          "title": "安全与治理",
           "url": "/ai/01-models/07/",
           "articleCount": 5,
           "directArticleCount": 5,
@@ -1037,7 +1037,7 @@
       "chapter": 2,
       "number": "02",
       "slug": "agents",
-      "title": "Agents",
+      "title": "智能体",
       "articleCount": 79,
       "sectionCount": 10,
       "subsectionCount": 6,
@@ -1056,9 +1056,9 @@
           "directArticles": [
             {
               "number": "02.00.01",
-              "title": "Learning Path",
+              "title": "学习路径",
               "group": "",
-              "path": "src/content/ai/02-agents/00/01 Learning Path.md",
+              "path": "src/content/ai/02-agents/00/01 学习路径.md",
               "url": "/ai/02-agents/00/01/",
               "sourceId": "00 Learning Path"
             }
@@ -1066,10 +1066,10 @@
           "articles": [
             {
               "number": "02.00.01",
-              "title": "Learning Path",
+              "title": "学习路径",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/00/01 Learning Path.md",
+              "path": "src/content/ai/02-agents/00/01 学习路径.md",
               "url": "/ai/02-agents/00/01/",
               "sourceId": "00 Learning Path"
             }
@@ -1078,7 +1078,7 @@
         {
           "section": 1,
           "number": "01",
-          "title": "Foundations",
+          "title": "基础",
           "url": "/ai/02-agents/01/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -1087,9 +1087,9 @@
           "directArticles": [
             {
               "number": "02.01.01",
-              "title": "Foundations",
+              "title": "基础 概览",
               "group": "",
-              "path": "src/content/ai/02-agents/01/01 Foundations.md",
+              "path": "src/content/ai/02-agents/01/01 基础 概览.md",
               "url": "/ai/02-agents/01/01/",
               "sourceId": "3.10.2.1 Foundations/README"
             },
@@ -1145,10 +1145,10 @@
           "articles": [
             {
               "number": "02.01.01",
-              "title": "Foundations",
+              "title": "基础 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/01/01 Foundations.md",
+              "path": "src/content/ai/02-agents/01/01 基础 概览.md",
               "url": "/ai/02-agents/01/01/",
               "sourceId": "3.10.2.1 Foundations/README"
             },
@@ -1211,7 +1211,7 @@
         {
           "section": 2,
           "number": "02",
-          "title": "Prompt and Context Engineering",
+          "title": "提示与上下文工程",
           "url": "/ai/02-agents/02/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -1220,9 +1220,9 @@
           "directArticles": [
             {
               "number": "02.02.01",
-              "title": "Prompt and Context Engineering",
+              "title": "提示与上下文工程 概览",
               "group": "",
-              "path": "src/content/ai/02-agents/02/01 Prompt and Context Engineering.md",
+              "path": "src/content/ai/02-agents/02/01 提示与上下文工程 概览.md",
               "url": "/ai/02-agents/02/01/",
               "sourceId": "3.10.2.2 Prompt and Context Engineering/README"
             },
@@ -1278,10 +1278,10 @@
           "articles": [
             {
               "number": "02.02.01",
-              "title": "Prompt and Context Engineering",
+              "title": "提示与上下文工程 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/02/01 Prompt and Context Engineering.md",
+              "path": "src/content/ai/02-agents/02/01 提示与上下文工程 概览.md",
               "url": "/ai/02-agents/02/01/",
               "sourceId": "3.10.2.2 Prompt and Context Engineering/README"
             },
@@ -1344,7 +1344,7 @@
         {
           "section": 3,
           "number": "03",
-          "title": "Planning and Reasoning",
+          "title": "规划与推理",
           "url": "/ai/02-agents/03/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -1353,9 +1353,9 @@
           "directArticles": [
             {
               "number": "02.03.01",
-              "title": "Planning and Reasoning",
+              "title": "规划与推理 概览",
               "group": "",
-              "path": "src/content/ai/02-agents/03/01 Planning and Reasoning.md",
+              "path": "src/content/ai/02-agents/03/01 规划与推理 概览.md",
               "url": "/ai/02-agents/03/01/",
               "sourceId": "3.10.2.3 Planning and Reasoning/README"
             },
@@ -1411,10 +1411,10 @@
           "articles": [
             {
               "number": "02.03.01",
-              "title": "Planning and Reasoning",
+              "title": "规划与推理 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/03/01 Planning and Reasoning.md",
+              "path": "src/content/ai/02-agents/03/01 规划与推理 概览.md",
               "url": "/ai/02-agents/03/01/",
               "sourceId": "3.10.2.3 Planning and Reasoning/README"
             },
@@ -1477,7 +1477,7 @@
         {
           "section": 4,
           "number": "04",
-          "title": "Tool Use and Protocols",
+          "title": "工具调用与协议",
           "url": "/ai/02-agents/04/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -1486,9 +1486,9 @@
           "directArticles": [
             {
               "number": "02.04.01",
-              "title": "Tool Use and Protocols",
+              "title": "工具调用与协议 概览",
               "group": "",
-              "path": "src/content/ai/02-agents/04/01 Tool Use and Protocols.md",
+              "path": "src/content/ai/02-agents/04/01 工具调用与协议 概览.md",
               "url": "/ai/02-agents/04/01/",
               "sourceId": "3.10.2.4 Tool Use and Protocols/README"
             },
@@ -1544,10 +1544,10 @@
           "articles": [
             {
               "number": "02.04.01",
-              "title": "Tool Use and Protocols",
+              "title": "工具调用与协议 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/04/01 Tool Use and Protocols.md",
+              "path": "src/content/ai/02-agents/04/01 工具调用与协议 概览.md",
               "url": "/ai/02-agents/04/01/",
               "sourceId": "3.10.2.4 Tool Use and Protocols/README"
             },
@@ -1610,7 +1610,7 @@
         {
           "section": 5,
           "number": "05",
-          "title": "Memory and Retrieval",
+          "title": "记忆与检索",
           "url": "/ai/02-agents/05/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -1619,9 +1619,9 @@
           "directArticles": [
             {
               "number": "02.05.01",
-              "title": "Memory and Retrieval",
+              "title": "记忆与检索 概览",
               "group": "",
-              "path": "src/content/ai/02-agents/05/01 Memory and Retrieval.md",
+              "path": "src/content/ai/02-agents/05/01 记忆与检索 概览.md",
               "url": "/ai/02-agents/05/01/",
               "sourceId": "3.10.2.5 Memory and Retrieval/README"
             },
@@ -1677,10 +1677,10 @@
           "articles": [
             {
               "number": "02.05.01",
-              "title": "Memory and Retrieval",
+              "title": "记忆与检索 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/05/01 Memory and Retrieval.md",
+              "path": "src/content/ai/02-agents/05/01 记忆与检索 概览.md",
               "url": "/ai/02-agents/05/01/",
               "sourceId": "3.10.2.5 Memory and Retrieval/README"
             },
@@ -1743,7 +1743,7 @@
         {
           "section": 6,
           "number": "06",
-          "title": "Multi-Agent Systems",
+          "title": "多 Agent 系统",
           "url": "/ai/02-agents/06/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -1752,9 +1752,9 @@
           "directArticles": [
             {
               "number": "02.06.01",
-              "title": "Multi-Agent Systems",
+              "title": "多 Agent 系统 概览",
               "group": "",
-              "path": "src/content/ai/02-agents/06/01 Multi-Agent Systems.md",
+              "path": "src/content/ai/02-agents/06/01 多 Agent 系统 概览.md",
               "url": "/ai/02-agents/06/01/",
               "sourceId": "3.10.2.6 Multi-Agent Systems/README"
             },
@@ -1810,10 +1810,10 @@
           "articles": [
             {
               "number": "02.06.01",
-              "title": "Multi-Agent Systems",
+              "title": "多 Agent 系统 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/06/01 Multi-Agent Systems.md",
+              "path": "src/content/ai/02-agents/06/01 多 Agent 系统 概览.md",
               "url": "/ai/02-agents/06/01/",
               "sourceId": "3.10.2.6 Multi-Agent Systems/README"
             },
@@ -1876,7 +1876,7 @@
         {
           "section": 7,
           "number": "07",
-          "title": "Evaluation and Observability",
+          "title": "评估与可观测性",
           "url": "/ai/02-agents/07/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -1885,9 +1885,9 @@
           "directArticles": [
             {
               "number": "02.07.01",
-              "title": "Evaluation and Observability",
+              "title": "评估与可观测性 概览",
               "group": "",
-              "path": "src/content/ai/02-agents/07/01 Evaluation and Observability.md",
+              "path": "src/content/ai/02-agents/07/01 评估与可观测性 概览.md",
               "url": "/ai/02-agents/07/01/",
               "sourceId": "3.10.2.7 Evaluation and Observability/README"
             },
@@ -1943,10 +1943,10 @@
           "articles": [
             {
               "number": "02.07.01",
-              "title": "Evaluation and Observability",
+              "title": "评估与可观测性 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/07/01 Evaluation and Observability.md",
+              "path": "src/content/ai/02-agents/07/01 评估与可观测性 概览.md",
               "url": "/ai/02-agents/07/01/",
               "sourceId": "3.10.2.7 Evaluation and Observability/README"
             },
@@ -2009,7 +2009,7 @@
         {
           "section": 8,
           "number": "08",
-          "title": "Applications and Case Studies",
+          "title": "应用与案例研究",
           "url": "/ai/02-agents/08/",
           "articleCount": 7,
           "directArticleCount": 7,
@@ -2018,9 +2018,9 @@
           "directArticles": [
             {
               "number": "02.08.01",
-              "title": "Applications and Case Studies",
+              "title": "应用与案例研究 概览",
               "group": "",
-              "path": "src/content/ai/02-agents/08/01 Applications and Case Studies.md",
+              "path": "src/content/ai/02-agents/08/01 应用与案例研究 概览.md",
               "url": "/ai/02-agents/08/01/",
               "sourceId": "3.10.2.8 Applications and Case Studies/README"
             },
@@ -2076,10 +2076,10 @@
           "articles": [
             {
               "number": "02.08.01",
-              "title": "Applications and Case Studies",
+              "title": "应用与案例研究 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/08/01 Applications and Case Studies.md",
+              "path": "src/content/ai/02-agents/08/01 应用与案例研究 概览.md",
               "url": "/ai/02-agents/08/01/",
               "sourceId": "3.10.2.8 Applications and Case Studies/README"
             },
@@ -2142,7 +2142,7 @@
         {
           "section": 9,
           "number": "09",
-          "title": "Agent Implementations",
+          "title": "Agent 实现",
           "url": "/ai/02-agents/09/",
           "articleCount": 22,
           "directArticleCount": 1,
@@ -2157,9 +2157,9 @@
               "articles": [
                 {
                   "number": "02.09.01.01",
-                  "title": "Claude Code",
+                  "title": "Claude Code 概览",
                   "group": "01 Claude Code",
-                  "path": "src/content/ai/02-agents/09/01/01 Claude Code.md",
+                  "path": "src/content/ai/02-agents/09/01/01 Claude Code 概览.md",
                   "url": "/ai/02-agents/09/01/01/",
                   "sourceId": "3.10.2.9 Agent Implementations/01 Claude Code/README"
                 }
@@ -2174,9 +2174,9 @@
               "articles": [
                 {
                   "number": "02.09.02.01",
-                  "title": "OpenAI Codex",
+                  "title": "OpenAI Codex 概览",
                   "group": "02 OpenAI Codex",
-                  "path": "src/content/ai/02-agents/09/02/01 OpenAI Codex.md",
+                  "path": "src/content/ai/02-agents/09/02/01 OpenAI Codex 概览.md",
                   "url": "/ai/02-agents/09/02/01/",
                   "sourceId": "3.10.2.9 Agent Implementations/02 OpenAI Codex/README"
                 },
@@ -2231,9 +2231,9 @@
               "articles": [
                 {
                   "number": "02.09.03.01",
-                  "title": "Hermes Agent",
+                  "title": "Hermes Agent 概览",
                   "group": "03 Hermes Agent",
-                  "path": "src/content/ai/02-agents/09/03/01 Hermes Agent.md",
+                  "path": "src/content/ai/02-agents/09/03/01 Hermes Agent 概览.md",
                   "url": "/ai/02-agents/09/03/01/",
                   "sourceId": "3.10.2.9 Agent Implementations/03 Hermes Agent/README"
                 },
@@ -2288,9 +2288,9 @@
               "articles": [
                 {
                   "number": "02.09.04.01",
-                  "title": "OpenCode",
+                  "title": "OpenCode 概览",
                   "group": "04 OpenCode",
-                  "path": "src/content/ai/02-agents/09/04/01 OpenCode.md",
+                  "path": "src/content/ai/02-agents/09/04/01 OpenCode 概览.md",
                   "url": "/ai/02-agents/09/04/01/",
                   "sourceId": "3.10.2.9 Agent Implementations/04 OpenCode/README"
                 }
@@ -2305,9 +2305,9 @@
               "articles": [
                 {
                   "number": "02.09.05.01",
-                  "title": "Pi Coding Agent",
+                  "title": "Pi Coding Agent 概览",
                   "group": "05 Pi Coding Agent",
-                  "path": "src/content/ai/02-agents/09/05/01 Pi Coding Agent.md",
+                  "path": "src/content/ai/02-agents/09/05/01 Pi Coding Agent 概览.md",
                   "url": "/ai/02-agents/09/05/01/",
                   "sourceId": "3.10.2.9 Agent Implementations/05 Pi Coding Agent/README"
                 },
@@ -2362,9 +2362,9 @@
               "articles": [
                 {
                   "number": "02.09.06.01",
-                  "title": "GitHub Copilot",
+                  "title": "GitHub Copilot 概览",
                   "group": "06 GitHub Copilot",
-                  "path": "src/content/ai/02-agents/09/06/01 GitHub Copilot.md",
+                  "path": "src/content/ai/02-agents/09/06/01 GitHub Copilot 概览.md",
                   "url": "/ai/02-agents/09/06/01/",
                   "sourceId": "3.10.2.9 Agent Implementations/06 GitHub Copilot/README"
                 }
@@ -2374,9 +2374,9 @@
           "directArticles": [
             {
               "number": "02.09.07",
-              "title": "Learning Path",
+              "title": "学习路径",
               "group": "",
-              "path": "src/content/ai/02-agents/09/07 Learning Path.md",
+              "path": "src/content/ai/02-agents/09/07 学习路径.md",
               "url": "/ai/02-agents/09/07/",
               "sourceId": "3.10.2.9 Agent Implementations/00 Learning Path"
             }
@@ -2384,19 +2384,19 @@
           "articles": [
             {
               "number": "02.09.01.01",
-              "title": "Claude Code",
+              "title": "Claude Code 概览",
               "subsection": 1,
               "group": "01 Claude Code",
-              "path": "src/content/ai/02-agents/09/01/01 Claude Code.md",
+              "path": "src/content/ai/02-agents/09/01/01 Claude Code 概览.md",
               "url": "/ai/02-agents/09/01/01/",
               "sourceId": "3.10.2.9 Agent Implementations/01 Claude Code/README"
             },
             {
               "number": "02.09.02.01",
-              "title": "OpenAI Codex",
+              "title": "OpenAI Codex 概览",
               "subsection": 2,
               "group": "02 OpenAI Codex",
-              "path": "src/content/ai/02-agents/09/02/01 OpenAI Codex.md",
+              "path": "src/content/ai/02-agents/09/02/01 OpenAI Codex 概览.md",
               "url": "/ai/02-agents/09/02/01/",
               "sourceId": "3.10.2.9 Agent Implementations/02 OpenAI Codex/README"
             },
@@ -2447,10 +2447,10 @@
             },
             {
               "number": "02.09.03.01",
-              "title": "Hermes Agent",
+              "title": "Hermes Agent 概览",
               "subsection": 3,
               "group": "03 Hermes Agent",
-              "path": "src/content/ai/02-agents/09/03/01 Hermes Agent.md",
+              "path": "src/content/ai/02-agents/09/03/01 Hermes Agent 概览.md",
               "url": "/ai/02-agents/09/03/01/",
               "sourceId": "3.10.2.9 Agent Implementations/03 Hermes Agent/README"
             },
@@ -2501,19 +2501,19 @@
             },
             {
               "number": "02.09.04.01",
-              "title": "OpenCode",
+              "title": "OpenCode 概览",
               "subsection": 4,
               "group": "04 OpenCode",
-              "path": "src/content/ai/02-agents/09/04/01 OpenCode.md",
+              "path": "src/content/ai/02-agents/09/04/01 OpenCode 概览.md",
               "url": "/ai/02-agents/09/04/01/",
               "sourceId": "3.10.2.9 Agent Implementations/04 OpenCode/README"
             },
             {
               "number": "02.09.05.01",
-              "title": "Pi Coding Agent",
+              "title": "Pi Coding Agent 概览",
               "subsection": 5,
               "group": "05 Pi Coding Agent",
-              "path": "src/content/ai/02-agents/09/05/01 Pi Coding Agent.md",
+              "path": "src/content/ai/02-agents/09/05/01 Pi Coding Agent 概览.md",
               "url": "/ai/02-agents/09/05/01/",
               "sourceId": "3.10.2.9 Agent Implementations/05 Pi Coding Agent/README"
             },
@@ -2564,19 +2564,19 @@
             },
             {
               "number": "02.09.06.01",
-              "title": "GitHub Copilot",
+              "title": "GitHub Copilot 概览",
               "subsection": 6,
               "group": "06 GitHub Copilot",
-              "path": "src/content/ai/02-agents/09/06/01 GitHub Copilot.md",
+              "path": "src/content/ai/02-agents/09/06/01 GitHub Copilot 概览.md",
               "url": "/ai/02-agents/09/06/01/",
               "sourceId": "3.10.2.9 Agent Implementations/06 GitHub Copilot/README"
             },
             {
               "number": "02.09.07",
-              "title": "Learning Path",
+              "title": "学习路径",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/02-agents/09/07 Learning Path.md",
+              "path": "src/content/ai/02-agents/09/07 学习路径.md",
               "url": "/ai/02-agents/09/07/",
               "sourceId": "3.10.2.9 Agent Implementations/00 Learning Path"
             }
@@ -2588,7 +2588,7 @@
       "chapter": 3,
       "number": "03",
       "slug": "frameworks",
-      "title": "Frameworks",
+      "title": "框架",
       "articleCount": 231,
       "sectionCount": 6,
       "subsectionCount": 35,
@@ -2598,7 +2598,7 @@
         {
           "section": 1,
           "number": "01",
-          "title": "Agent Frameworks",
+          "title": "Agent 框架",
           "url": "/ai/03-frameworks/01/",
           "articleCount": 38,
           "directArticleCount": 2,
@@ -2613,9 +2613,9 @@
               "articles": [
                 {
                   "number": "03.01.01.01",
-                  "title": "LangGraph",
+                  "title": "LangGraph 概览",
                   "group": "01 LangGraph",
-                  "path": "src/content/ai/03-frameworks/01/01/01 LangGraph.md",
+                  "path": "src/content/ai/03-frameworks/01/01/01 LangGraph 概览.md",
                   "url": "/ai/03-frameworks/01/01/01/",
                   "sourceId": "3.10.3.1 Agent Frameworks/01 LangGraph/README"
                 },
@@ -2686,9 +2686,9 @@
               "articles": [
                 {
                   "number": "03.01.02.01",
-                  "title": "AutoGen",
+                  "title": "AutoGen 概览",
                   "group": "02 AutoGen",
-                  "path": "src/content/ai/03-frameworks/01/02/01 AutoGen.md",
+                  "path": "src/content/ai/03-frameworks/01/02/01 AutoGen 概览.md",
                   "url": "/ai/03-frameworks/01/02/01/",
                   "sourceId": "3.10.3.1 Agent Frameworks/02 AutoGen/README"
                 },
@@ -2751,9 +2751,9 @@
               "articles": [
                 {
                   "number": "03.01.03.01",
-                  "title": "CrewAI",
+                  "title": "CrewAI 概览",
                   "group": "03 CrewAI",
-                  "path": "src/content/ai/03-frameworks/01/03/01 CrewAI.md",
+                  "path": "src/content/ai/03-frameworks/01/03/01 CrewAI 概览.md",
                   "url": "/ai/03-frameworks/01/03/01/",
                   "sourceId": "3.10.3.1 Agent Frameworks/03 CrewAI/README"
                 },
@@ -2816,9 +2816,9 @@
               "articles": [
                 {
                   "number": "03.01.04.01",
-                  "title": "OpenAI Agents SDK",
+                  "title": "OpenAI Agents SDK 概览",
                   "group": "04 OpenAI Agents SDK",
-                  "path": "src/content/ai/03-frameworks/01/04/01 OpenAI Agents SDK.md",
+                  "path": "src/content/ai/03-frameworks/01/04/01 OpenAI Agents SDK 概览.md",
                   "url": "/ai/03-frameworks/01/04/01/",
                   "sourceId": "3.10.3.1 Agent Frameworks/04 OpenAI Agents SDK/README"
                 },
@@ -2881,9 +2881,9 @@
               "articles": [
                 {
                   "number": "03.01.05.01",
-                  "title": "PydanticAI",
+                  "title": "PydanticAI 概览",
                   "group": "05 PydanticAI",
-                  "path": "src/content/ai/03-frameworks/01/05/01 PydanticAI.md",
+                  "path": "src/content/ai/03-frameworks/01/05/01 PydanticAI 概览.md",
                   "url": "/ai/03-frameworks/01/05/01/",
                   "sourceId": "3.10.3.1 Agent Frameworks/05 PydanticAI/README"
                 },
@@ -2941,17 +2941,17 @@
           "directArticles": [
             {
               "number": "03.01.06",
-              "title": "Agent Frameworks",
+              "title": "Agent 框架 概览",
               "group": "",
-              "path": "src/content/ai/03-frameworks/01/06 Agent Frameworks.md",
+              "path": "src/content/ai/03-frameworks/01/06 Agent 框架 概览.md",
               "url": "/ai/03-frameworks/01/06/",
               "sourceId": "3.10.3.1 Agent Frameworks/README"
             },
             {
               "number": "03.01.07",
-              "title": "Agent Framework 选型矩阵",
+              "title": "Agent 框架选型矩阵",
               "group": "",
-              "path": "src/content/ai/03-frameworks/01/07 Agent Framework 选型矩阵.md",
+              "path": "src/content/ai/03-frameworks/01/07 Agent 框架选型矩阵.md",
               "url": "/ai/03-frameworks/01/07/",
               "sourceId": "3.10.3.1 Agent Frameworks/06 Agent Framework 选型矩阵"
             }
@@ -2959,10 +2959,10 @@
           "articles": [
             {
               "number": "03.01.01.01",
-              "title": "LangGraph",
+              "title": "LangGraph 概览",
               "subsection": 1,
               "group": "01 LangGraph",
-              "path": "src/content/ai/03-frameworks/01/01/01 LangGraph.md",
+              "path": "src/content/ai/03-frameworks/01/01/01 LangGraph 概览.md",
               "url": "/ai/03-frameworks/01/01/01/",
               "sourceId": "3.10.3.1 Agent Frameworks/01 LangGraph/README"
             },
@@ -3031,10 +3031,10 @@
             },
             {
               "number": "03.01.02.01",
-              "title": "AutoGen",
+              "title": "AutoGen 概览",
               "subsection": 2,
               "group": "02 AutoGen",
-              "path": "src/content/ai/03-frameworks/01/02/01 AutoGen.md",
+              "path": "src/content/ai/03-frameworks/01/02/01 AutoGen 概览.md",
               "url": "/ai/03-frameworks/01/02/01/",
               "sourceId": "3.10.3.1 Agent Frameworks/02 AutoGen/README"
             },
@@ -3094,10 +3094,10 @@
             },
             {
               "number": "03.01.03.01",
-              "title": "CrewAI",
+              "title": "CrewAI 概览",
               "subsection": 3,
               "group": "03 CrewAI",
-              "path": "src/content/ai/03-frameworks/01/03/01 CrewAI.md",
+              "path": "src/content/ai/03-frameworks/01/03/01 CrewAI 概览.md",
               "url": "/ai/03-frameworks/01/03/01/",
               "sourceId": "3.10.3.1 Agent Frameworks/03 CrewAI/README"
             },
@@ -3157,10 +3157,10 @@
             },
             {
               "number": "03.01.04.01",
-              "title": "OpenAI Agents SDK",
+              "title": "OpenAI Agents SDK 概览",
               "subsection": 4,
               "group": "04 OpenAI Agents SDK",
-              "path": "src/content/ai/03-frameworks/01/04/01 OpenAI Agents SDK.md",
+              "path": "src/content/ai/03-frameworks/01/04/01 OpenAI Agents SDK 概览.md",
               "url": "/ai/03-frameworks/01/04/01/",
               "sourceId": "3.10.3.1 Agent Frameworks/04 OpenAI Agents SDK/README"
             },
@@ -3220,10 +3220,10 @@
             },
             {
               "number": "03.01.05.01",
-              "title": "PydanticAI",
+              "title": "PydanticAI 概览",
               "subsection": 5,
               "group": "05 PydanticAI",
-              "path": "src/content/ai/03-frameworks/01/05/01 PydanticAI.md",
+              "path": "src/content/ai/03-frameworks/01/05/01 PydanticAI 概览.md",
               "url": "/ai/03-frameworks/01/05/01/",
               "sourceId": "3.10.3.1 Agent Frameworks/05 PydanticAI/README"
             },
@@ -3283,19 +3283,19 @@
             },
             {
               "number": "03.01.06",
-              "title": "Agent Frameworks",
+              "title": "Agent 框架 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/03-frameworks/01/06 Agent Frameworks.md",
+              "path": "src/content/ai/03-frameworks/01/06 Agent 框架 概览.md",
               "url": "/ai/03-frameworks/01/06/",
               "sourceId": "3.10.3.1 Agent Frameworks/README"
             },
             {
               "number": "03.01.07",
-              "title": "Agent Framework 选型矩阵",
+              "title": "Agent 框架选型矩阵",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/03-frameworks/01/07 Agent Framework 选型矩阵.md",
+              "path": "src/content/ai/03-frameworks/01/07 Agent 框架选型矩阵.md",
               "url": "/ai/03-frameworks/01/07/",
               "sourceId": "3.10.3.1 Agent Frameworks/06 Agent Framework 选型矩阵"
             }
@@ -3304,7 +3304,7 @@
         {
           "section": 2,
           "number": "02",
-          "title": "RAG and Retrieval Frameworks",
+          "title": "RAG 与检索框架",
           "url": "/ai/03-frameworks/02/",
           "articleCount": 41,
           "directArticleCount": 1,
@@ -3319,9 +3319,9 @@
               "articles": [
                 {
                   "number": "03.02.01.01",
-                  "title": "LlamaIndex",
+                  "title": "LlamaIndex 概览",
                   "group": "01 LlamaIndex",
-                  "path": "src/content/ai/03-frameworks/02/01/01 LlamaIndex.md",
+                  "path": "src/content/ai/03-frameworks/02/01/01 LlamaIndex 概览.md",
                   "url": "/ai/03-frameworks/02/01/01/",
                   "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/01 LlamaIndex/README"
                 },
@@ -3384,9 +3384,9 @@
               "articles": [
                 {
                   "number": "03.02.02.01",
-                  "title": "Haystack",
+                  "title": "Haystack 概览",
                   "group": "02 Haystack",
-                  "path": "src/content/ai/03-frameworks/02/02/01 Haystack.md",
+                  "path": "src/content/ai/03-frameworks/02/02/01 Haystack 概览.md",
                   "url": "/ai/03-frameworks/02/02/01/",
                   "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/02 Haystack/README"
                 },
@@ -3400,9 +3400,9 @@
                 },
                 {
                   "number": "03.02.02.03",
-                  "title": "Document Store、Retriever、Ranker、Generator",
+                  "title": "文档存储、检索器、排序器与生成器",
                   "group": "02 Haystack",
-                  "path": "src/content/ai/03-frameworks/02/02/03 Document Store、Retriever、Ranker、Generator.md",
+                  "path": "src/content/ai/03-frameworks/02/02/03 文档存储、检索器、排序器与生成器.md",
                   "url": "/ai/03-frameworks/02/02/03/",
                   "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/02 Haystack/02 Document Store、Retriever、Ranker、Generator"
                 },
@@ -3449,9 +3449,9 @@
               "articles": [
                 {
                   "number": "03.02.03.01",
-                  "title": "RAGFlow",
+                  "title": "RAGFlow 概览",
                   "group": "03 RAGFlow",
-                  "path": "src/content/ai/03-frameworks/02/03/01 RAGFlow.md",
+                  "path": "src/content/ai/03-frameworks/02/03/01 RAGFlow 概览.md",
                   "url": "/ai/03-frameworks/02/03/01/",
                   "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/03 RAGFlow/README"
                 },
@@ -3514,9 +3514,9 @@
               "articles": [
                 {
                   "number": "03.02.04.01",
-                  "title": "LightRAG",
+                  "title": "LightRAG 概览",
                   "group": "04 LightRAG",
-                  "path": "src/content/ai/03-frameworks/02/04/01 LightRAG.md",
+                  "path": "src/content/ai/03-frameworks/02/04/01 LightRAG 概览.md",
                   "url": "/ai/03-frameworks/02/04/01/",
                   "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/04 LightRAG/README"
                 },
@@ -3538,9 +3538,9 @@
                 },
                 {
                   "number": "03.02.04.04",
-                  "title": "Vector RAG vs Graph RAG vs Hybrid RAG",
+                  "title": "向量 RAG、Graph RAG 与混合 RAG 的对比",
                   "group": "04 LightRAG",
-                  "path": "src/content/ai/03-frameworks/02/04/04 Vector RAG vs Graph RAG vs Hybrid RAG.md",
+                  "path": "src/content/ai/03-frameworks/02/04/04 向量 RAG、Graph RAG 与混合 RAG 的对比.md",
                   "url": "/ai/03-frameworks/02/04/04/",
                   "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/04 LightRAG/03 Vector RAG vs Graph RAG vs Hybrid RAG"
                 },
@@ -3579,9 +3579,9 @@
               "articles": [
                 {
                   "number": "03.02.05.01",
-                  "title": "Pathway",
+                  "title": "Pathway 概览",
                   "group": "05 Pathway",
-                  "path": "src/content/ai/03-frameworks/02/05/01 Pathway.md",
+                  "path": "src/content/ai/03-frameworks/02/05/01 Pathway 概览.md",
                   "url": "/ai/03-frameworks/02/05/01/",
                   "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/05 Pathway/README"
                 },
@@ -3638,15 +3638,15 @@
             {
               "subsection": 6,
               "number": "06",
-              "title": "RAG Framework 选型矩阵",
+              "title": "RAG 框架选型矩阵",
               "url": "/ai/03-frameworks/02/06/",
               "articleCount": 5,
               "articles": [
                 {
                   "number": "03.02.06.01",
-                  "title": "RAG Framework 选型矩阵",
+                  "title": "RAG 框架选型矩阵 概览",
                   "group": "06 RAG Framework 选型矩阵",
-                  "path": "src/content/ai/03-frameworks/02/06/01 RAG Framework 选型矩阵.md",
+                  "path": "src/content/ai/03-frameworks/02/06/01 RAG 框架选型矩阵 概览.md",
                   "url": "/ai/03-frameworks/02/06/01/",
                   "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/06 RAG Framework 选型矩阵/README"
                 },
@@ -3688,9 +3688,9 @@
           "directArticles": [
             {
               "number": "03.02.07",
-              "title": "RAG and Retrieval Frameworks",
+              "title": "RAG 与检索框架 概览",
               "group": "",
-              "path": "src/content/ai/03-frameworks/02/07 RAG and Retrieval Frameworks.md",
+              "path": "src/content/ai/03-frameworks/02/07 RAG 与检索框架 概览.md",
               "url": "/ai/03-frameworks/02/07/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/README"
             }
@@ -3698,10 +3698,10 @@
           "articles": [
             {
               "number": "03.02.01.01",
-              "title": "LlamaIndex",
+              "title": "LlamaIndex 概览",
               "subsection": 1,
               "group": "01 LlamaIndex",
-              "path": "src/content/ai/03-frameworks/02/01/01 LlamaIndex.md",
+              "path": "src/content/ai/03-frameworks/02/01/01 LlamaIndex 概览.md",
               "url": "/ai/03-frameworks/02/01/01/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/01 LlamaIndex/README"
             },
@@ -3761,10 +3761,10 @@
             },
             {
               "number": "03.02.02.01",
-              "title": "Haystack",
+              "title": "Haystack 概览",
               "subsection": 2,
               "group": "02 Haystack",
-              "path": "src/content/ai/03-frameworks/02/02/01 Haystack.md",
+              "path": "src/content/ai/03-frameworks/02/02/01 Haystack 概览.md",
               "url": "/ai/03-frameworks/02/02/01/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/02 Haystack/README"
             },
@@ -3779,10 +3779,10 @@
             },
             {
               "number": "03.02.02.03",
-              "title": "Document Store、Retriever、Ranker、Generator",
+              "title": "文档存储、检索器、排序器与生成器",
               "subsection": 2,
               "group": "02 Haystack",
-              "path": "src/content/ai/03-frameworks/02/02/03 Document Store、Retriever、Ranker、Generator.md",
+              "path": "src/content/ai/03-frameworks/02/02/03 文档存储、检索器、排序器与生成器.md",
               "url": "/ai/03-frameworks/02/02/03/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/02 Haystack/02 Document Store、Retriever、Ranker、Generator"
             },
@@ -3824,10 +3824,10 @@
             },
             {
               "number": "03.02.03.01",
-              "title": "RAGFlow",
+              "title": "RAGFlow 概览",
               "subsection": 3,
               "group": "03 RAGFlow",
-              "path": "src/content/ai/03-frameworks/02/03/01 RAGFlow.md",
+              "path": "src/content/ai/03-frameworks/02/03/01 RAGFlow 概览.md",
               "url": "/ai/03-frameworks/02/03/01/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/03 RAGFlow/README"
             },
@@ -3887,10 +3887,10 @@
             },
             {
               "number": "03.02.04.01",
-              "title": "LightRAG",
+              "title": "LightRAG 概览",
               "subsection": 4,
               "group": "04 LightRAG",
-              "path": "src/content/ai/03-frameworks/02/04/01 LightRAG.md",
+              "path": "src/content/ai/03-frameworks/02/04/01 LightRAG 概览.md",
               "url": "/ai/03-frameworks/02/04/01/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/04 LightRAG/README"
             },
@@ -3914,10 +3914,10 @@
             },
             {
               "number": "03.02.04.04",
-              "title": "Vector RAG vs Graph RAG vs Hybrid RAG",
+              "title": "向量 RAG、Graph RAG 与混合 RAG 的对比",
               "subsection": 4,
               "group": "04 LightRAG",
-              "path": "src/content/ai/03-frameworks/02/04/04 Vector RAG vs Graph RAG vs Hybrid RAG.md",
+              "path": "src/content/ai/03-frameworks/02/04/04 向量 RAG、Graph RAG 与混合 RAG 的对比.md",
               "url": "/ai/03-frameworks/02/04/04/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/04 LightRAG/03 Vector RAG vs Graph RAG vs Hybrid RAG"
             },
@@ -3950,10 +3950,10 @@
             },
             {
               "number": "03.02.05.01",
-              "title": "Pathway",
+              "title": "Pathway 概览",
               "subsection": 5,
               "group": "05 Pathway",
-              "path": "src/content/ai/03-frameworks/02/05/01 Pathway.md",
+              "path": "src/content/ai/03-frameworks/02/05/01 Pathway 概览.md",
               "url": "/ai/03-frameworks/02/05/01/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/05 Pathway/README"
             },
@@ -4013,10 +4013,10 @@
             },
             {
               "number": "03.02.06.01",
-              "title": "RAG Framework 选型矩阵",
+              "title": "RAG 框架选型矩阵 概览",
               "subsection": 6,
               "group": "06 RAG Framework 选型矩阵",
-              "path": "src/content/ai/03-frameworks/02/06/01 RAG Framework 选型矩阵.md",
+              "path": "src/content/ai/03-frameworks/02/06/01 RAG 框架选型矩阵 概览.md",
               "url": "/ai/03-frameworks/02/06/01/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/06 RAG Framework 选型矩阵/README"
             },
@@ -4058,10 +4058,10 @@
             },
             {
               "number": "03.02.07",
-              "title": "RAG and Retrieval Frameworks",
+              "title": "RAG 与检索框架 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/03-frameworks/02/07 RAG and Retrieval Frameworks.md",
+              "path": "src/content/ai/03-frameworks/02/07 RAG 与检索框架 概览.md",
               "url": "/ai/03-frameworks/02/07/",
               "sourceId": "3.10.3.2 RAG and Retrieval Frameworks/README"
             }
@@ -4070,7 +4070,7 @@
         {
           "section": 3,
           "number": "03",
-          "title": "Training and Fine-tuning Frameworks",
+          "title": "训练与微调框架",
           "url": "/ai/03-frameworks/03/",
           "articleCount": 37,
           "directArticleCount": 1,
@@ -4085,9 +4085,9 @@
               "articles": [
                 {
                   "number": "03.03.01.01",
-                  "title": "LLaMA-Factory",
+                  "title": "LLaMA-Factory 概览",
                   "group": "01 LLaMA-Factory",
-                  "path": "src/content/ai/03-frameworks/03/01/01 LLaMA-Factory.md",
+                  "path": "src/content/ai/03-frameworks/03/01/01 LLaMA-Factory 概览.md",
                   "url": "/ai/03-frameworks/03/01/01/",
                   "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/01 LLaMA-Factory/README"
                 },
@@ -4150,9 +4150,9 @@
               "articles": [
                 {
                   "number": "03.03.02.01",
-                  "title": "Unsloth",
+                  "title": "Unsloth 概览",
                   "group": "02 Unsloth",
-                  "path": "src/content/ai/03-frameworks/03/02/01 Unsloth.md",
+                  "path": "src/content/ai/03-frameworks/03/02/01 Unsloth 概览.md",
                   "url": "/ai/03-frameworks/03/02/01/",
                   "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/02 Unsloth/README"
                 },
@@ -4215,9 +4215,9 @@
               "articles": [
                 {
                   "number": "03.03.03.01",
-                  "title": "PEFT",
+                  "title": "PEFT 概览",
                   "group": "03 PEFT",
-                  "path": "src/content/ai/03-frameworks/03/03/01 PEFT.md",
+                  "path": "src/content/ai/03-frameworks/03/03/01 PEFT 概览.md",
                   "url": "/ai/03-frameworks/03/03/01/",
                   "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/03 PEFT/README"
                 },
@@ -4280,9 +4280,9 @@
               "articles": [
                 {
                   "number": "03.03.04.01",
-                  "title": "TRL",
+                  "title": "TRL 概览",
                   "group": "04 TRL",
-                  "path": "src/content/ai/03-frameworks/03/04/01 TRL.md",
+                  "path": "src/content/ai/03-frameworks/03/04/01 TRL 概览.md",
                   "url": "/ai/03-frameworks/03/04/01/",
                   "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/04 TRL/README"
                 },
@@ -4345,9 +4345,9 @@
               "articles": [
                 {
                   "number": "03.03.05.01",
-                  "title": "Axolotl",
+                  "title": "Axolotl 概览",
                   "group": "05 Axolotl",
-                  "path": "src/content/ai/03-frameworks/03/05/01 Axolotl.md",
+                  "path": "src/content/ai/03-frameworks/03/05/01 Axolotl 概览.md",
                   "url": "/ai/03-frameworks/03/05/01/",
                   "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/05 Axolotl/README"
                 },
@@ -4404,15 +4404,15 @@
             {
               "subsection": 6,
               "number": "06",
-              "title": "Training Framework 选型矩阵",
+              "title": "训练框架选型矩阵",
               "url": "/ai/03-frameworks/03/06/",
               "articleCount": 1,
               "articles": [
                 {
                   "number": "03.03.06.01",
-                  "title": "Training Framework 选型矩阵",
+                  "title": "训练框架选型矩阵 概览",
                   "group": "06 Training Framework 选型矩阵",
-                  "path": "src/content/ai/03-frameworks/03/06/01 Training Framework 选型矩阵.md",
+                  "path": "src/content/ai/03-frameworks/03/06/01 训练框架选型矩阵 概览.md",
                   "url": "/ai/03-frameworks/03/06/01/",
                   "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/06 Training Framework 选型矩阵/README"
                 }
@@ -4422,9 +4422,9 @@
           "directArticles": [
             {
               "number": "03.03.07",
-              "title": "Training and Fine-tuning Frameworks",
+              "title": "训练与微调框架 概览",
               "group": "",
-              "path": "src/content/ai/03-frameworks/03/07 Training and Fine-tuning Frameworks.md",
+              "path": "src/content/ai/03-frameworks/03/07 训练与微调框架 概览.md",
               "url": "/ai/03-frameworks/03/07/",
               "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/README"
             }
@@ -4432,10 +4432,10 @@
           "articles": [
             {
               "number": "03.03.01.01",
-              "title": "LLaMA-Factory",
+              "title": "LLaMA-Factory 概览",
               "subsection": 1,
               "group": "01 LLaMA-Factory",
-              "path": "src/content/ai/03-frameworks/03/01/01 LLaMA-Factory.md",
+              "path": "src/content/ai/03-frameworks/03/01/01 LLaMA-Factory 概览.md",
               "url": "/ai/03-frameworks/03/01/01/",
               "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/01 LLaMA-Factory/README"
             },
@@ -4495,10 +4495,10 @@
             },
             {
               "number": "03.03.02.01",
-              "title": "Unsloth",
+              "title": "Unsloth 概览",
               "subsection": 2,
               "group": "02 Unsloth",
-              "path": "src/content/ai/03-frameworks/03/02/01 Unsloth.md",
+              "path": "src/content/ai/03-frameworks/03/02/01 Unsloth 概览.md",
               "url": "/ai/03-frameworks/03/02/01/",
               "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/02 Unsloth/README"
             },
@@ -4558,10 +4558,10 @@
             },
             {
               "number": "03.03.03.01",
-              "title": "PEFT",
+              "title": "PEFT 概览",
               "subsection": 3,
               "group": "03 PEFT",
-              "path": "src/content/ai/03-frameworks/03/03/01 PEFT.md",
+              "path": "src/content/ai/03-frameworks/03/03/01 PEFT 概览.md",
               "url": "/ai/03-frameworks/03/03/01/",
               "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/03 PEFT/README"
             },
@@ -4621,10 +4621,10 @@
             },
             {
               "number": "03.03.04.01",
-              "title": "TRL",
+              "title": "TRL 概览",
               "subsection": 4,
               "group": "04 TRL",
-              "path": "src/content/ai/03-frameworks/03/04/01 TRL.md",
+              "path": "src/content/ai/03-frameworks/03/04/01 TRL 概览.md",
               "url": "/ai/03-frameworks/03/04/01/",
               "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/04 TRL/README"
             },
@@ -4684,10 +4684,10 @@
             },
             {
               "number": "03.03.05.01",
-              "title": "Axolotl",
+              "title": "Axolotl 概览",
               "subsection": 5,
               "group": "05 Axolotl",
-              "path": "src/content/ai/03-frameworks/03/05/01 Axolotl.md",
+              "path": "src/content/ai/03-frameworks/03/05/01 Axolotl 概览.md",
               "url": "/ai/03-frameworks/03/05/01/",
               "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/05 Axolotl/README"
             },
@@ -4747,19 +4747,19 @@
             },
             {
               "number": "03.03.06.01",
-              "title": "Training Framework 选型矩阵",
+              "title": "训练框架选型矩阵 概览",
               "subsection": 6,
               "group": "06 Training Framework 选型矩阵",
-              "path": "src/content/ai/03-frameworks/03/06/01 Training Framework 选型矩阵.md",
+              "path": "src/content/ai/03-frameworks/03/06/01 训练框架选型矩阵 概览.md",
               "url": "/ai/03-frameworks/03/06/01/",
               "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/06 Training Framework 选型矩阵/README"
             },
             {
               "number": "03.03.07",
-              "title": "Training and Fine-tuning Frameworks",
+              "title": "训练与微调框架 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/03-frameworks/03/07 Training and Fine-tuning Frameworks.md",
+              "path": "src/content/ai/03-frameworks/03/07 训练与微调框架 概览.md",
               "url": "/ai/03-frameworks/03/07/",
               "sourceId": "3.10.3.3 Training and Fine-tuning Frameworks/README"
             }
@@ -4768,7 +4768,7 @@
         {
           "section": 4,
           "number": "04",
-          "title": "Inference and Serving Frameworks",
+          "title": "推理与服务框架",
           "url": "/ai/03-frameworks/04/",
           "articleCount": 37,
           "directArticleCount": 1,
@@ -4783,9 +4783,9 @@
               "articles": [
                 {
                   "number": "03.04.01.01",
-                  "title": "vLLM",
+                  "title": "vLLM 概览",
                   "group": "3.10.3.4.1 vLLM",
-                  "path": "src/content/ai/03-frameworks/04/01/01 vLLM.md",
+                  "path": "src/content/ai/03-frameworks/04/01/01 vLLM 概览.md",
                   "url": "/ai/03-frameworks/04/01/01/",
                   "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.1 vLLM/README"
                 },
@@ -4848,9 +4848,9 @@
               "articles": [
                 {
                   "number": "03.04.02.01",
-                  "title": "SGLang",
+                  "title": "SGLang 概览",
                   "group": "3.10.3.4.2 SGLang",
-                  "path": "src/content/ai/03-frameworks/04/02/01 SGLang.md",
+                  "path": "src/content/ai/03-frameworks/04/02/01 SGLang 概览.md",
                   "url": "/ai/03-frameworks/04/02/01/",
                   "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.2 SGLang/README"
                 },
@@ -4913,9 +4913,9 @@
               "articles": [
                 {
                   "number": "03.04.03.01",
-                  "title": "TensorRT-LLM",
+                  "title": "TensorRT-LLM 概览",
                   "group": "3.10.3.4.3 TensorRT-LLM",
-                  "path": "src/content/ai/03-frameworks/04/03/01 TensorRT-LLM.md",
+                  "path": "src/content/ai/03-frameworks/04/03/01 TensorRT-LLM 概览.md",
                   "url": "/ai/03-frameworks/04/03/01/",
                   "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.3 TensorRT-LLM/README"
                 },
@@ -4978,9 +4978,9 @@
               "articles": [
                 {
                   "number": "03.04.04.01",
-                  "title": "llama.cpp",
+                  "title": "llama.cpp 概览",
                   "group": "3.10.3.4.4 llama.cpp",
-                  "path": "src/content/ai/03-frameworks/04/04/01 llama.cpp.md",
+                  "path": "src/content/ai/03-frameworks/04/04/01 llama.cpp 概览.md",
                   "url": "/ai/03-frameworks/04/04/01/",
                   "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.4 llama.cpp/README"
                 },
@@ -5043,9 +5043,9 @@
               "articles": [
                 {
                   "number": "03.04.05.01",
-                  "title": "Triton Inference Server",
+                  "title": "Triton Inference Server 概览",
                   "group": "3.10.3.4.5 Triton Inference Server",
-                  "path": "src/content/ai/03-frameworks/04/05/01 Triton Inference Server.md",
+                  "path": "src/content/ai/03-frameworks/04/05/01 Triton Inference Server 概览.md",
                   "url": "/ai/03-frameworks/04/05/01/",
                   "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.5 Triton Inference Server/README"
                 },
@@ -5102,15 +5102,15 @@
             {
               "subsection": 6,
               "number": "06",
-              "title": "Inference Framework 选型矩阵",
+              "title": "推理框架选型矩阵",
               "url": "/ai/03-frameworks/04/06/",
               "articleCount": 1,
               "articles": [
                 {
                   "number": "03.04.06.01",
-                  "title": "Inference Framework 选型矩阵",
+                  "title": "推理框架选型矩阵 概览",
                   "group": "3.10.3.4.6 Inference Framework 选型矩阵",
-                  "path": "src/content/ai/03-frameworks/04/06/01 Inference Framework 选型矩阵.md",
+                  "path": "src/content/ai/03-frameworks/04/06/01 推理框架选型矩阵 概览.md",
                   "url": "/ai/03-frameworks/04/06/01/",
                   "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.6 Inference Framework 选型矩阵/README"
                 }
@@ -5120,9 +5120,9 @@
           "directArticles": [
             {
               "number": "03.04.07",
-              "title": "Inference and Serving Frameworks",
+              "title": "推理与服务框架 概览",
               "group": "",
-              "path": "src/content/ai/03-frameworks/04/07 Inference and Serving Frameworks.md",
+              "path": "src/content/ai/03-frameworks/04/07 推理与服务框架 概览.md",
               "url": "/ai/03-frameworks/04/07/",
               "sourceId": "3.10.3.4 Inference and Serving Frameworks/README"
             }
@@ -5130,10 +5130,10 @@
           "articles": [
             {
               "number": "03.04.01.01",
-              "title": "vLLM",
+              "title": "vLLM 概览",
               "subsection": 1,
               "group": "3.10.3.4.1 vLLM",
-              "path": "src/content/ai/03-frameworks/04/01/01 vLLM.md",
+              "path": "src/content/ai/03-frameworks/04/01/01 vLLM 概览.md",
               "url": "/ai/03-frameworks/04/01/01/",
               "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.1 vLLM/README"
             },
@@ -5193,10 +5193,10 @@
             },
             {
               "number": "03.04.02.01",
-              "title": "SGLang",
+              "title": "SGLang 概览",
               "subsection": 2,
               "group": "3.10.3.4.2 SGLang",
-              "path": "src/content/ai/03-frameworks/04/02/01 SGLang.md",
+              "path": "src/content/ai/03-frameworks/04/02/01 SGLang 概览.md",
               "url": "/ai/03-frameworks/04/02/01/",
               "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.2 SGLang/README"
             },
@@ -5256,10 +5256,10 @@
             },
             {
               "number": "03.04.03.01",
-              "title": "TensorRT-LLM",
+              "title": "TensorRT-LLM 概览",
               "subsection": 3,
               "group": "3.10.3.4.3 TensorRT-LLM",
-              "path": "src/content/ai/03-frameworks/04/03/01 TensorRT-LLM.md",
+              "path": "src/content/ai/03-frameworks/04/03/01 TensorRT-LLM 概览.md",
               "url": "/ai/03-frameworks/04/03/01/",
               "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.3 TensorRT-LLM/README"
             },
@@ -5319,10 +5319,10 @@
             },
             {
               "number": "03.04.04.01",
-              "title": "llama.cpp",
+              "title": "llama.cpp 概览",
               "subsection": 4,
               "group": "3.10.3.4.4 llama.cpp",
-              "path": "src/content/ai/03-frameworks/04/04/01 llama.cpp.md",
+              "path": "src/content/ai/03-frameworks/04/04/01 llama.cpp 概览.md",
               "url": "/ai/03-frameworks/04/04/01/",
               "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.4 llama.cpp/README"
             },
@@ -5382,10 +5382,10 @@
             },
             {
               "number": "03.04.05.01",
-              "title": "Triton Inference Server",
+              "title": "Triton Inference Server 概览",
               "subsection": 5,
               "group": "3.10.3.4.5 Triton Inference Server",
-              "path": "src/content/ai/03-frameworks/04/05/01 Triton Inference Server.md",
+              "path": "src/content/ai/03-frameworks/04/05/01 Triton Inference Server 概览.md",
               "url": "/ai/03-frameworks/04/05/01/",
               "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.5 Triton Inference Server/README"
             },
@@ -5445,19 +5445,19 @@
             },
             {
               "number": "03.04.06.01",
-              "title": "Inference Framework 选型矩阵",
+              "title": "推理框架选型矩阵 概览",
               "subsection": 6,
               "group": "3.10.3.4.6 Inference Framework 选型矩阵",
-              "path": "src/content/ai/03-frameworks/04/06/01 Inference Framework 选型矩阵.md",
+              "path": "src/content/ai/03-frameworks/04/06/01 推理框架选型矩阵 概览.md",
               "url": "/ai/03-frameworks/04/06/01/",
               "sourceId": "3.10.3.4 Inference and Serving Frameworks/3.10.3.4.6 Inference Framework 选型矩阵/README"
             },
             {
               "number": "03.04.07",
-              "title": "Inference and Serving Frameworks",
+              "title": "推理与服务框架 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/03-frameworks/04/07 Inference and Serving Frameworks.md",
+              "path": "src/content/ai/03-frameworks/04/07 推理与服务框架 概览.md",
               "url": "/ai/03-frameworks/04/07/",
               "sourceId": "3.10.3.4 Inference and Serving Frameworks/README"
             }
@@ -5466,7 +5466,7 @@
         {
           "section": 5,
           "number": "05",
-          "title": "Evaluation and Observability Frameworks",
+          "title": "评估与可观测性框架",
           "url": "/ai/03-frameworks/05/",
           "articleCount": 37,
           "directArticleCount": 1,
@@ -5481,9 +5481,9 @@
               "articles": [
                 {
                   "number": "03.05.01.01",
-                  "title": "Langfuse",
+                  "title": "Langfuse 概览",
                   "group": "3.10.3.5.1 Langfuse",
-                  "path": "src/content/ai/03-frameworks/05/01/01 Langfuse.md",
+                  "path": "src/content/ai/03-frameworks/05/01/01 Langfuse 概览.md",
                   "url": "/ai/03-frameworks/05/01/01/",
                   "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.1 Langfuse/README"
                 },
@@ -5546,9 +5546,9 @@
               "articles": [
                 {
                   "number": "03.05.02.01",
-                  "title": "Phoenix",
+                  "title": "Phoenix 概览",
                   "group": "3.10.3.5.2 Phoenix",
-                  "path": "src/content/ai/03-frameworks/05/02/01 Phoenix.md",
+                  "path": "src/content/ai/03-frameworks/05/02/01 Phoenix 概览.md",
                   "url": "/ai/03-frameworks/05/02/01/",
                   "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.2 Phoenix/README"
                 },
@@ -5570,9 +5570,9 @@
                 },
                 {
                   "number": "03.05.02.04",
-                  "title": "evals、annotations、dataset-driven analysis",
+                  "title": "评测、标注与数据集驱动的分析",
                   "group": "3.10.3.5.2 Phoenix",
-                  "path": "src/content/ai/03-frameworks/05/02/04 evals、annotations、dataset-driven analysis.md",
+                  "path": "src/content/ai/03-frameworks/05/02/04 评测、标注与数据集驱动的分析.md",
                   "url": "/ai/03-frameworks/05/02/04/",
                   "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.2 Phoenix/03 evals、annotations、dataset-driven analysis"
                 },
@@ -5611,9 +5611,9 @@
               "articles": [
                 {
                   "number": "03.05.03.01",
-                  "title": "MLflow",
+                  "title": "MLflow 概览",
                   "group": "3.10.3.5.3 MLflow",
-                  "path": "src/content/ai/03-frameworks/05/03/01 MLflow.md",
+                  "path": "src/content/ai/03-frameworks/05/03/01 MLflow 概览.md",
                   "url": "/ai/03-frameworks/05/03/01/",
                   "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.3 MLflow/README"
                 },
@@ -5676,9 +5676,9 @@
               "articles": [
                 {
                   "number": "03.05.04.01",
-                  "title": "promptfoo",
+                  "title": "promptfoo 概览",
                   "group": "3.10.3.5.4 promptfoo",
-                  "path": "src/content/ai/03-frameworks/05/04/01 promptfoo.md",
+                  "path": "src/content/ai/03-frameworks/05/04/01 promptfoo 概览.md",
                   "url": "/ai/03-frameworks/05/04/01/",
                   "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.4 promptfoo/README"
                 },
@@ -5741,9 +5741,9 @@
               "articles": [
                 {
                   "number": "03.05.05.01",
-                  "title": "DeepEval",
+                  "title": "DeepEval 概览",
                   "group": "3.10.3.5.5 DeepEval",
-                  "path": "src/content/ai/03-frameworks/05/05/01 DeepEval.md",
+                  "path": "src/content/ai/03-frameworks/05/05/01 DeepEval 概览.md",
                   "url": "/ai/03-frameworks/05/05/01/",
                   "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.5 DeepEval/README"
                 },
@@ -5800,15 +5800,15 @@
             {
               "subsection": 6,
               "number": "06",
-              "title": "Evaluation Framework 选型矩阵",
+              "title": "评估框架选型矩阵",
               "url": "/ai/03-frameworks/05/06/",
               "articleCount": 1,
               "articles": [
                 {
                   "number": "03.05.06.01",
-                  "title": "Evaluation Framework 选型矩阵",
+                  "title": "评估框架选型矩阵 概览",
                   "group": "3.10.3.5.6 Evaluation Framework 选型矩阵",
-                  "path": "src/content/ai/03-frameworks/05/06/01 Evaluation Framework 选型矩阵.md",
+                  "path": "src/content/ai/03-frameworks/05/06/01 评估框架选型矩阵 概览.md",
                   "url": "/ai/03-frameworks/05/06/01/",
                   "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.6 Evaluation Framework 选型矩阵/README"
                 }
@@ -5818,9 +5818,9 @@
           "directArticles": [
             {
               "number": "03.05.07",
-              "title": "Evaluation and Observability Frameworks",
+              "title": "评估与可观测性框架 概览",
               "group": "",
-              "path": "src/content/ai/03-frameworks/05/07 Evaluation and Observability Frameworks.md",
+              "path": "src/content/ai/03-frameworks/05/07 评估与可观测性框架 概览.md",
               "url": "/ai/03-frameworks/05/07/",
               "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/README"
             }
@@ -5828,10 +5828,10 @@
           "articles": [
             {
               "number": "03.05.01.01",
-              "title": "Langfuse",
+              "title": "Langfuse 概览",
               "subsection": 1,
               "group": "3.10.3.5.1 Langfuse",
-              "path": "src/content/ai/03-frameworks/05/01/01 Langfuse.md",
+              "path": "src/content/ai/03-frameworks/05/01/01 Langfuse 概览.md",
               "url": "/ai/03-frameworks/05/01/01/",
               "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.1 Langfuse/README"
             },
@@ -5891,10 +5891,10 @@
             },
             {
               "number": "03.05.02.01",
-              "title": "Phoenix",
+              "title": "Phoenix 概览",
               "subsection": 2,
               "group": "3.10.3.5.2 Phoenix",
-              "path": "src/content/ai/03-frameworks/05/02/01 Phoenix.md",
+              "path": "src/content/ai/03-frameworks/05/02/01 Phoenix 概览.md",
               "url": "/ai/03-frameworks/05/02/01/",
               "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.2 Phoenix/README"
             },
@@ -5918,10 +5918,10 @@
             },
             {
               "number": "03.05.02.04",
-              "title": "evals、annotations、dataset-driven analysis",
+              "title": "评测、标注与数据集驱动的分析",
               "subsection": 2,
               "group": "3.10.3.5.2 Phoenix",
-              "path": "src/content/ai/03-frameworks/05/02/04 evals、annotations、dataset-driven analysis.md",
+              "path": "src/content/ai/03-frameworks/05/02/04 评测、标注与数据集驱动的分析.md",
               "url": "/ai/03-frameworks/05/02/04/",
               "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.2 Phoenix/03 evals、annotations、dataset-driven analysis"
             },
@@ -5954,10 +5954,10 @@
             },
             {
               "number": "03.05.03.01",
-              "title": "MLflow",
+              "title": "MLflow 概览",
               "subsection": 3,
               "group": "3.10.3.5.3 MLflow",
-              "path": "src/content/ai/03-frameworks/05/03/01 MLflow.md",
+              "path": "src/content/ai/03-frameworks/05/03/01 MLflow 概览.md",
               "url": "/ai/03-frameworks/05/03/01/",
               "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.3 MLflow/README"
             },
@@ -6017,10 +6017,10 @@
             },
             {
               "number": "03.05.04.01",
-              "title": "promptfoo",
+              "title": "promptfoo 概览",
               "subsection": 4,
               "group": "3.10.3.5.4 promptfoo",
-              "path": "src/content/ai/03-frameworks/05/04/01 promptfoo.md",
+              "path": "src/content/ai/03-frameworks/05/04/01 promptfoo 概览.md",
               "url": "/ai/03-frameworks/05/04/01/",
               "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.4 promptfoo/README"
             },
@@ -6080,10 +6080,10 @@
             },
             {
               "number": "03.05.05.01",
-              "title": "DeepEval",
+              "title": "DeepEval 概览",
               "subsection": 5,
               "group": "3.10.3.5.5 DeepEval",
-              "path": "src/content/ai/03-frameworks/05/05/01 DeepEval.md",
+              "path": "src/content/ai/03-frameworks/05/05/01 DeepEval 概览.md",
               "url": "/ai/03-frameworks/05/05/01/",
               "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.5 DeepEval/README"
             },
@@ -6143,19 +6143,19 @@
             },
             {
               "number": "03.05.06.01",
-              "title": "Evaluation Framework 选型矩阵",
+              "title": "评估框架选型矩阵 概览",
               "subsection": 6,
               "group": "3.10.3.5.6 Evaluation Framework 选型矩阵",
-              "path": "src/content/ai/03-frameworks/05/06/01 Evaluation Framework 选型矩阵.md",
+              "path": "src/content/ai/03-frameworks/05/06/01 评估框架选型矩阵 概览.md",
               "url": "/ai/03-frameworks/05/06/01/",
               "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/3.10.3.5.6 Evaluation Framework 选型矩阵/README"
             },
             {
               "number": "03.05.07",
-              "title": "Evaluation and Observability Frameworks",
+              "title": "评估与可观测性框架 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/03-frameworks/05/07 Evaluation and Observability Frameworks.md",
+              "path": "src/content/ai/03-frameworks/05/07 评估与可观测性框架 概览.md",
               "url": "/ai/03-frameworks/05/07/",
               "sourceId": "3.10.3.5 Evaluation and Observability Frameworks/README"
             }
@@ -6164,7 +6164,7 @@
         {
           "section": 6,
           "number": "06",
-          "title": "Workflow Orchestration Frameworks",
+          "title": "工作流编排框架",
           "url": "/ai/03-frameworks/06/",
           "articleCount": 41,
           "directArticleCount": 1,
@@ -6179,9 +6179,9 @@
               "articles": [
                 {
                   "number": "03.06.01.01",
-                  "title": "Temporal",
+                  "title": "Temporal 概览",
                   "group": "3.10.3.6.1 Temporal",
-                  "path": "src/content/ai/03-frameworks/06/01/01 Temporal.md",
+                  "path": "src/content/ai/03-frameworks/06/01/01 Temporal 概览.md",
                   "url": "/ai/03-frameworks/06/01/01/",
                   "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.1 Temporal/README"
                 },
@@ -6244,9 +6244,9 @@
               "articles": [
                 {
                   "number": "03.06.02.01",
-                  "title": "Apache Airflow",
+                  "title": "Apache Airflow 概览",
                   "group": "3.10.3.6.2 Apache Airflow",
-                  "path": "src/content/ai/03-frameworks/06/02/01 Apache Airflow.md",
+                  "path": "src/content/ai/03-frameworks/06/02/01 Apache Airflow 概览.md",
                   "url": "/ai/03-frameworks/06/02/01/",
                   "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.2 Apache Airflow/README"
                 },
@@ -6309,9 +6309,9 @@
               "articles": [
                 {
                   "number": "03.06.03.01",
-                  "title": "Prefect",
+                  "title": "Prefect 概览",
                   "group": "3.10.3.6.3 Prefect",
-                  "path": "src/content/ai/03-frameworks/06/03/01 Prefect.md",
+                  "path": "src/content/ai/03-frameworks/06/03/01 Prefect 概览.md",
                   "url": "/ai/03-frameworks/06/03/01/",
                   "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.3 Prefect/README"
                 },
@@ -6374,9 +6374,9 @@
               "articles": [
                 {
                   "number": "03.06.04.01",
-                  "title": "Dagster",
+                  "title": "Dagster 概览",
                   "group": "3.10.3.6.4 Dagster",
-                  "path": "src/content/ai/03-frameworks/06/04/01 Dagster.md",
+                  "path": "src/content/ai/03-frameworks/06/04/01 Dagster 概览.md",
                   "url": "/ai/03-frameworks/06/04/01/",
                   "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.4 Dagster/README"
                 },
@@ -6398,9 +6398,9 @@
                 },
                 {
                   "number": "03.06.04.04",
-                  "title": "sensors、partitions、data platform workflows",
+                  "title": "传感器、分区与数据平台工作流",
                   "group": "3.10.3.6.4 Dagster",
-                  "path": "src/content/ai/03-frameworks/06/04/04 sensors、partitions、data platform workflows.md",
+                  "path": "src/content/ai/03-frameworks/06/04/04 传感器、分区与数据平台工作流.md",
                   "url": "/ai/03-frameworks/06/04/04/",
                   "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.4 Dagster/03 sensors、partitions、data platform workflows"
                 },
@@ -6439,9 +6439,9 @@
               "articles": [
                 {
                   "number": "03.06.05.01",
-                  "title": "Kestra",
+                  "title": "Kestra 概览",
                   "group": "3.10.3.6.5 Kestra",
-                  "path": "src/content/ai/03-frameworks/06/05/01 Kestra.md",
+                  "path": "src/content/ai/03-frameworks/06/05/01 Kestra 概览.md",
                   "url": "/ai/03-frameworks/06/05/01/",
                   "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.5 Kestra/README"
                 },
@@ -6498,15 +6498,15 @@
             {
               "subsection": 6,
               "number": "06",
-              "title": "Workflow Framework 选型矩阵",
+              "title": "工作流框架选型矩阵",
               "url": "/ai/03-frameworks/06/06/",
               "articleCount": 5,
               "articles": [
                 {
                   "number": "03.06.06.01",
-                  "title": "Workflow Framework 选型矩阵",
+                  "title": "工作流框架选型矩阵 概览",
                   "group": "3.10.3.6.6 Workflow Framework 选型矩阵",
-                  "path": "src/content/ai/03-frameworks/06/06/01 Workflow Framework 选型矩阵.md",
+                  "path": "src/content/ai/03-frameworks/06/06/01 工作流框架选型矩阵 概览.md",
                   "url": "/ai/03-frameworks/06/06/01/",
                   "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.6 Workflow Framework 选型矩阵/README"
                 },
@@ -6548,9 +6548,9 @@
           "directArticles": [
             {
               "number": "03.06.07",
-              "title": "Workflow Orchestration Frameworks",
+              "title": "工作流编排框架 概览",
               "group": "",
-              "path": "src/content/ai/03-frameworks/06/07 Workflow Orchestration Frameworks.md",
+              "path": "src/content/ai/03-frameworks/06/07 工作流编排框架 概览.md",
               "url": "/ai/03-frameworks/06/07/",
               "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/README"
             }
@@ -6558,10 +6558,10 @@
           "articles": [
             {
               "number": "03.06.01.01",
-              "title": "Temporal",
+              "title": "Temporal 概览",
               "subsection": 1,
               "group": "3.10.3.6.1 Temporal",
-              "path": "src/content/ai/03-frameworks/06/01/01 Temporal.md",
+              "path": "src/content/ai/03-frameworks/06/01/01 Temporal 概览.md",
               "url": "/ai/03-frameworks/06/01/01/",
               "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.1 Temporal/README"
             },
@@ -6621,10 +6621,10 @@
             },
             {
               "number": "03.06.02.01",
-              "title": "Apache Airflow",
+              "title": "Apache Airflow 概览",
               "subsection": 2,
               "group": "3.10.3.6.2 Apache Airflow",
-              "path": "src/content/ai/03-frameworks/06/02/01 Apache Airflow.md",
+              "path": "src/content/ai/03-frameworks/06/02/01 Apache Airflow 概览.md",
               "url": "/ai/03-frameworks/06/02/01/",
               "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.2 Apache Airflow/README"
             },
@@ -6684,10 +6684,10 @@
             },
             {
               "number": "03.06.03.01",
-              "title": "Prefect",
+              "title": "Prefect 概览",
               "subsection": 3,
               "group": "3.10.3.6.3 Prefect",
-              "path": "src/content/ai/03-frameworks/06/03/01 Prefect.md",
+              "path": "src/content/ai/03-frameworks/06/03/01 Prefect 概览.md",
               "url": "/ai/03-frameworks/06/03/01/",
               "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.3 Prefect/README"
             },
@@ -6747,10 +6747,10 @@
             },
             {
               "number": "03.06.04.01",
-              "title": "Dagster",
+              "title": "Dagster 概览",
               "subsection": 4,
               "group": "3.10.3.6.4 Dagster",
-              "path": "src/content/ai/03-frameworks/06/04/01 Dagster.md",
+              "path": "src/content/ai/03-frameworks/06/04/01 Dagster 概览.md",
               "url": "/ai/03-frameworks/06/04/01/",
               "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.4 Dagster/README"
             },
@@ -6774,10 +6774,10 @@
             },
             {
               "number": "03.06.04.04",
-              "title": "sensors、partitions、data platform workflows",
+              "title": "传感器、分区与数据平台工作流",
               "subsection": 4,
               "group": "3.10.3.6.4 Dagster",
-              "path": "src/content/ai/03-frameworks/06/04/04 sensors、partitions、data platform workflows.md",
+              "path": "src/content/ai/03-frameworks/06/04/04 传感器、分区与数据平台工作流.md",
               "url": "/ai/03-frameworks/06/04/04/",
               "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.4 Dagster/03 sensors、partitions、data platform workflows"
             },
@@ -6810,10 +6810,10 @@
             },
             {
               "number": "03.06.05.01",
-              "title": "Kestra",
+              "title": "Kestra 概览",
               "subsection": 5,
               "group": "3.10.3.6.5 Kestra",
-              "path": "src/content/ai/03-frameworks/06/05/01 Kestra.md",
+              "path": "src/content/ai/03-frameworks/06/05/01 Kestra 概览.md",
               "url": "/ai/03-frameworks/06/05/01/",
               "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.5 Kestra/README"
             },
@@ -6873,10 +6873,10 @@
             },
             {
               "number": "03.06.06.01",
-              "title": "Workflow Framework 选型矩阵",
+              "title": "工作流框架选型矩阵 概览",
               "subsection": 6,
               "group": "3.10.3.6.6 Workflow Framework 选型矩阵",
-              "path": "src/content/ai/03-frameworks/06/06/01 Workflow Framework 选型矩阵.md",
+              "path": "src/content/ai/03-frameworks/06/06/01 工作流框架选型矩阵 概览.md",
               "url": "/ai/03-frameworks/06/06/01/",
               "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/3.10.3.6.6 Workflow Framework 选型矩阵/README"
             },
@@ -6918,10 +6918,10 @@
             },
             {
               "number": "03.06.07",
-              "title": "Workflow Orchestration Frameworks",
+              "title": "工作流编排框架 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/03-frameworks/06/07 Workflow Orchestration Frameworks.md",
+              "path": "src/content/ai/03-frameworks/06/07 工作流编排框架 概览.md",
               "url": "/ai/03-frameworks/06/07/",
               "sourceId": "3.10.3.6 Workflow Orchestration Frameworks/README"
             }
@@ -6933,7 +6933,7 @@
       "chapter": 4,
       "number": "04",
       "slug": "tooling",
-      "title": "Tooling",
+      "title": "工具链",
       "articleCount": 137,
       "sectionCount": 8,
       "subsectionCount": 39,
@@ -6943,7 +6943,7 @@
         {
           "section": 1,
           "number": "01",
-          "title": "Model Gateways and Routing",
+          "title": "模型网关与路由",
           "url": "/ai/04-tooling/01/",
           "articleCount": 25,
           "directArticleCount": 1,
@@ -6958,9 +6958,9 @@
               "articles": [
                 {
                   "number": "04.01.01.01",
-                  "title": "LiteLLM",
+                  "title": "LiteLLM 概览",
                   "group": "01 LiteLLM",
-                  "path": "src/content/ai/04-tooling/01/01/01 LiteLLM.md",
+                  "path": "src/content/ai/04-tooling/01/01/01 LiteLLM 概览.md",
                   "url": "/ai/04-tooling/01/01/01/",
                   "sourceId": "3.10.4.1 Model Gateways and Routing/01 LiteLLM/README"
                 },
@@ -7015,9 +7015,9 @@
               "articles": [
                 {
                   "number": "04.01.02.01",
-                  "title": "Envoy AI Gateway",
+                  "title": "Envoy AI Gateway 概览",
                   "group": "02 Envoy AI Gateway",
-                  "path": "src/content/ai/04-tooling/01/02/01 Envoy AI Gateway.md",
+                  "path": "src/content/ai/04-tooling/01/02/01 Envoy AI Gateway 概览.md",
                   "url": "/ai/04-tooling/01/02/01/",
                   "sourceId": "3.10.4.1 Model Gateways and Routing/02 Envoy AI Gateway/README"
                 },
@@ -7072,9 +7072,9 @@
               "articles": [
                 {
                   "number": "04.01.03.01",
-                  "title": "Apache APISIX",
+                  "title": "Apache APISIX 概览",
                   "group": "03 Apache APISIX",
-                  "path": "src/content/ai/04-tooling/01/03/01 Apache APISIX.md",
+                  "path": "src/content/ai/04-tooling/01/03/01 Apache APISIX 概览.md",
                   "url": "/ai/04-tooling/01/03/01/",
                   "sourceId": "3.10.4.1 Model Gateways and Routing/03 Apache APISIX/README"
                 },
@@ -7129,9 +7129,9 @@
               "articles": [
                 {
                   "number": "04.01.04.01",
-                  "title": "LocalAI",
+                  "title": "LocalAI 概览",
                   "group": "04 LocalAI",
-                  "path": "src/content/ai/04-tooling/01/04/01 LocalAI.md",
+                  "path": "src/content/ai/04-tooling/01/04/01 LocalAI 概览.md",
                   "url": "/ai/04-tooling/01/04/01/",
                   "sourceId": "3.10.4.1 Model Gateways and Routing/04 LocalAI/README"
                 },
@@ -7181,9 +7181,9 @@
           "directArticles": [
             {
               "number": "04.01.05",
-              "title": "Model Gateways and Routing",
+              "title": "模型网关与路由 概览",
               "group": "",
-              "path": "src/content/ai/04-tooling/01/05 Model Gateways and Routing.md",
+              "path": "src/content/ai/04-tooling/01/05 模型网关与路由 概览.md",
               "url": "/ai/04-tooling/01/05/",
               "sourceId": "3.10.4.1 Model Gateways and Routing/README"
             }
@@ -7191,10 +7191,10 @@
           "articles": [
             {
               "number": "04.01.01.01",
-              "title": "LiteLLM",
+              "title": "LiteLLM 概览",
               "subsection": 1,
               "group": "01 LiteLLM",
-              "path": "src/content/ai/04-tooling/01/01/01 LiteLLM.md",
+              "path": "src/content/ai/04-tooling/01/01/01 LiteLLM 概览.md",
               "url": "/ai/04-tooling/01/01/01/",
               "sourceId": "3.10.4.1 Model Gateways and Routing/01 LiteLLM/README"
             },
@@ -7245,10 +7245,10 @@
             },
             {
               "number": "04.01.02.01",
-              "title": "Envoy AI Gateway",
+              "title": "Envoy AI Gateway 概览",
               "subsection": 2,
               "group": "02 Envoy AI Gateway",
-              "path": "src/content/ai/04-tooling/01/02/01 Envoy AI Gateway.md",
+              "path": "src/content/ai/04-tooling/01/02/01 Envoy AI Gateway 概览.md",
               "url": "/ai/04-tooling/01/02/01/",
               "sourceId": "3.10.4.1 Model Gateways and Routing/02 Envoy AI Gateway/README"
             },
@@ -7299,10 +7299,10 @@
             },
             {
               "number": "04.01.03.01",
-              "title": "Apache APISIX",
+              "title": "Apache APISIX 概览",
               "subsection": 3,
               "group": "03 Apache APISIX",
-              "path": "src/content/ai/04-tooling/01/03/01 Apache APISIX.md",
+              "path": "src/content/ai/04-tooling/01/03/01 Apache APISIX 概览.md",
               "url": "/ai/04-tooling/01/03/01/",
               "sourceId": "3.10.4.1 Model Gateways and Routing/03 Apache APISIX/README"
             },
@@ -7353,10 +7353,10 @@
             },
             {
               "number": "04.01.04.01",
-              "title": "LocalAI",
+              "title": "LocalAI 概览",
               "subsection": 4,
               "group": "04 LocalAI",
-              "path": "src/content/ai/04-tooling/01/04/01 LocalAI.md",
+              "path": "src/content/ai/04-tooling/01/04/01 LocalAI 概览.md",
               "url": "/ai/04-tooling/01/04/01/",
               "sourceId": "3.10.4.1 Model Gateways and Routing/04 LocalAI/README"
             },
@@ -7407,10 +7407,10 @@
             },
             {
               "number": "04.01.05",
-              "title": "Model Gateways and Routing",
+              "title": "模型网关与路由 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/04-tooling/01/05 Model Gateways and Routing.md",
+              "path": "src/content/ai/04-tooling/01/05 模型网关与路由 概览.md",
               "url": "/ai/04-tooling/01/05/",
               "sourceId": "3.10.4.1 Model Gateways and Routing/README"
             }
@@ -7419,7 +7419,7 @@
         {
           "section": 2,
           "number": "02",
-          "title": "Observability and Evaluation",
+          "title": "可观测性与评估",
           "url": "/ai/04-tooling/02/",
           "articleCount": 31,
           "directArticleCount": 1,
@@ -7434,9 +7434,9 @@
               "articles": [
                 {
                   "number": "04.02.01.01",
-                  "title": "Langfuse",
+                  "title": "Langfuse 概览",
                   "group": "01 Langfuse",
-                  "path": "src/content/ai/04-tooling/02/01/01 Langfuse.md",
+                  "path": "src/content/ai/04-tooling/02/01/01 Langfuse 概览.md",
                   "url": "/ai/04-tooling/02/01/01/",
                   "sourceId": "3.10.4.2 Observability and Evaluation/01 Langfuse/README"
                 },
@@ -7491,9 +7491,9 @@
               "articles": [
                 {
                   "number": "04.02.02.01",
-                  "title": "Phoenix",
+                  "title": "Phoenix 概览",
                   "group": "02 Phoenix",
-                  "path": "src/content/ai/04-tooling/02/02/01 Phoenix.md",
+                  "path": "src/content/ai/04-tooling/02/02/01 Phoenix 概览.md",
                   "url": "/ai/04-tooling/02/02/01/",
                   "sourceId": "3.10.4.2 Observability and Evaluation/02 Phoenix/README"
                 },
@@ -7548,9 +7548,9 @@
               "articles": [
                 {
                   "number": "04.02.03.01",
-                  "title": "Promptfoo",
+                  "title": "Promptfoo 概览",
                   "group": "03 Promptfoo",
-                  "path": "src/content/ai/04-tooling/02/03/01 Promptfoo.md",
+                  "path": "src/content/ai/04-tooling/02/03/01 Promptfoo 概览.md",
                   "url": "/ai/04-tooling/02/03/01/",
                   "sourceId": "3.10.4.2 Observability and Evaluation/03 Promptfoo/README"
                 },
@@ -7605,9 +7605,9 @@
               "articles": [
                 {
                   "number": "04.02.04.01",
-                  "title": "DeepEval",
+                  "title": "DeepEval 概览",
                   "group": "04 DeepEval",
-                  "path": "src/content/ai/04-tooling/02/04/01 DeepEval.md",
+                  "path": "src/content/ai/04-tooling/02/04/01 DeepEval 概览.md",
                   "url": "/ai/04-tooling/02/04/01/",
                   "sourceId": "3.10.4.2 Observability and Evaluation/04 DeepEval/README"
                 },
@@ -7662,9 +7662,9 @@
               "articles": [
                 {
                   "number": "04.02.05.01",
-                  "title": "Ragas",
+                  "title": "Ragas 概览",
                   "group": "05 Ragas",
-                  "path": "src/content/ai/04-tooling/02/05/01 Ragas.md",
+                  "path": "src/content/ai/04-tooling/02/05/01 Ragas 概览.md",
                   "url": "/ai/04-tooling/02/05/01/",
                   "sourceId": "3.10.4.2 Observability and Evaluation/05 Ragas/README"
                 },
@@ -7714,9 +7714,9 @@
           "directArticles": [
             {
               "number": "04.02.06",
-              "title": "Observability and Evaluation",
+              "title": "可观测性与评估 概览",
               "group": "",
-              "path": "src/content/ai/04-tooling/02/06 Observability and Evaluation.md",
+              "path": "src/content/ai/04-tooling/02/06 可观测性与评估 概览.md",
               "url": "/ai/04-tooling/02/06/",
               "sourceId": "3.10.4.2 Observability and Evaluation/README"
             }
@@ -7724,10 +7724,10 @@
           "articles": [
             {
               "number": "04.02.01.01",
-              "title": "Langfuse",
+              "title": "Langfuse 概览",
               "subsection": 1,
               "group": "01 Langfuse",
-              "path": "src/content/ai/04-tooling/02/01/01 Langfuse.md",
+              "path": "src/content/ai/04-tooling/02/01/01 Langfuse 概览.md",
               "url": "/ai/04-tooling/02/01/01/",
               "sourceId": "3.10.4.2 Observability and Evaluation/01 Langfuse/README"
             },
@@ -7778,10 +7778,10 @@
             },
             {
               "number": "04.02.02.01",
-              "title": "Phoenix",
+              "title": "Phoenix 概览",
               "subsection": 2,
               "group": "02 Phoenix",
-              "path": "src/content/ai/04-tooling/02/02/01 Phoenix.md",
+              "path": "src/content/ai/04-tooling/02/02/01 Phoenix 概览.md",
               "url": "/ai/04-tooling/02/02/01/",
               "sourceId": "3.10.4.2 Observability and Evaluation/02 Phoenix/README"
             },
@@ -7832,10 +7832,10 @@
             },
             {
               "number": "04.02.03.01",
-              "title": "Promptfoo",
+              "title": "Promptfoo 概览",
               "subsection": 3,
               "group": "03 Promptfoo",
-              "path": "src/content/ai/04-tooling/02/03/01 Promptfoo.md",
+              "path": "src/content/ai/04-tooling/02/03/01 Promptfoo 概览.md",
               "url": "/ai/04-tooling/02/03/01/",
               "sourceId": "3.10.4.2 Observability and Evaluation/03 Promptfoo/README"
             },
@@ -7886,10 +7886,10 @@
             },
             {
               "number": "04.02.04.01",
-              "title": "DeepEval",
+              "title": "DeepEval 概览",
               "subsection": 4,
               "group": "04 DeepEval",
-              "path": "src/content/ai/04-tooling/02/04/01 DeepEval.md",
+              "path": "src/content/ai/04-tooling/02/04/01 DeepEval 概览.md",
               "url": "/ai/04-tooling/02/04/01/",
               "sourceId": "3.10.4.2 Observability and Evaluation/04 DeepEval/README"
             },
@@ -7940,10 +7940,10 @@
             },
             {
               "number": "04.02.05.01",
-              "title": "Ragas",
+              "title": "Ragas 概览",
               "subsection": 5,
               "group": "05 Ragas",
-              "path": "src/content/ai/04-tooling/02/05/01 Ragas.md",
+              "path": "src/content/ai/04-tooling/02/05/01 Ragas 概览.md",
               "url": "/ai/04-tooling/02/05/01/",
               "sourceId": "3.10.4.2 Observability and Evaluation/05 Ragas/README"
             },
@@ -7994,10 +7994,10 @@
             },
             {
               "number": "04.02.06",
-              "title": "Observability and Evaluation",
+              "title": "可观测性与评估 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/04-tooling/02/06 Observability and Evaluation.md",
+              "path": "src/content/ai/04-tooling/02/06 可观测性与评估 概览.md",
               "url": "/ai/04-tooling/02/06/",
               "sourceId": "3.10.4.2 Observability and Evaluation/README"
             }
@@ -8006,7 +8006,7 @@
         {
           "section": 3,
           "number": "03",
-          "title": "Application Platforms and Workflows",
+          "title": "应用平台与工作流",
           "url": "/ai/04-tooling/03/",
           "articleCount": 31,
           "directArticleCount": 1,
@@ -8021,9 +8021,9 @@
               "articles": [
                 {
                   "number": "04.03.01.01",
-                  "title": "Dify",
+                  "title": "Dify 概览",
                   "group": "01 Dify",
-                  "path": "src/content/ai/04-tooling/03/01/01 Dify.md",
+                  "path": "src/content/ai/04-tooling/03/01/01 Dify 概览.md",
                   "url": "/ai/04-tooling/03/01/01/",
                   "sourceId": "3.10.4.3 Application Platforms and Workflows/01 Dify/README"
                 },
@@ -8078,9 +8078,9 @@
               "articles": [
                 {
                   "number": "04.03.02.01",
-                  "title": "n8n",
+                  "title": "n8n 概览",
                   "group": "02 n8n",
-                  "path": "src/content/ai/04-tooling/03/02/01 n8n.md",
+                  "path": "src/content/ai/04-tooling/03/02/01 n8n 概览.md",
                   "url": "/ai/04-tooling/03/02/01/",
                   "sourceId": "3.10.4.3 Application Platforms and Workflows/02 n8n/README"
                 },
@@ -8135,9 +8135,9 @@
               "articles": [
                 {
                   "number": "04.03.03.01",
-                  "title": "Langflow",
+                  "title": "Langflow 概览",
                   "group": "03 Langflow",
-                  "path": "src/content/ai/04-tooling/03/03/01 Langflow.md",
+                  "path": "src/content/ai/04-tooling/03/03/01 Langflow 概览.md",
                   "url": "/ai/04-tooling/03/03/01/",
                   "sourceId": "3.10.4.3 Application Platforms and Workflows/03 Langflow/README"
                 },
@@ -8192,9 +8192,9 @@
               "articles": [
                 {
                   "number": "04.03.04.01",
-                  "title": "Open WebUI",
+                  "title": "Open WebUI 概览",
                   "group": "04 Open WebUI",
-                  "path": "src/content/ai/04-tooling/03/04/01 Open WebUI.md",
+                  "path": "src/content/ai/04-tooling/03/04/01 Open WebUI 概览.md",
                   "url": "/ai/04-tooling/03/04/01/",
                   "sourceId": "3.10.4.3 Application Platforms and Workflows/04 Open WebUI/README"
                 },
@@ -8249,9 +8249,9 @@
               "articles": [
                 {
                   "number": "04.03.05.01",
-                  "title": "AnythingLLM",
+                  "title": "AnythingLLM 概览",
                   "group": "05 AnythingLLM",
-                  "path": "src/content/ai/04-tooling/03/05/01 AnythingLLM.md",
+                  "path": "src/content/ai/04-tooling/03/05/01 AnythingLLM 概览.md",
                   "url": "/ai/04-tooling/03/05/01/",
                   "sourceId": "3.10.4.3 Application Platforms and Workflows/05 AnythingLLM/README"
                 },
@@ -8301,9 +8301,9 @@
           "directArticles": [
             {
               "number": "04.03.06",
-              "title": "Application Platforms and Workflows",
+              "title": "应用平台与工作流 概览",
               "group": "",
-              "path": "src/content/ai/04-tooling/03/06 Application Platforms and Workflows.md",
+              "path": "src/content/ai/04-tooling/03/06 应用平台与工作流 概览.md",
               "url": "/ai/04-tooling/03/06/",
               "sourceId": "3.10.4.3 Application Platforms and Workflows/README"
             }
@@ -8311,10 +8311,10 @@
           "articles": [
             {
               "number": "04.03.01.01",
-              "title": "Dify",
+              "title": "Dify 概览",
               "subsection": 1,
               "group": "01 Dify",
-              "path": "src/content/ai/04-tooling/03/01/01 Dify.md",
+              "path": "src/content/ai/04-tooling/03/01/01 Dify 概览.md",
               "url": "/ai/04-tooling/03/01/01/",
               "sourceId": "3.10.4.3 Application Platforms and Workflows/01 Dify/README"
             },
@@ -8365,10 +8365,10 @@
             },
             {
               "number": "04.03.02.01",
-              "title": "n8n",
+              "title": "n8n 概览",
               "subsection": 2,
               "group": "02 n8n",
-              "path": "src/content/ai/04-tooling/03/02/01 n8n.md",
+              "path": "src/content/ai/04-tooling/03/02/01 n8n 概览.md",
               "url": "/ai/04-tooling/03/02/01/",
               "sourceId": "3.10.4.3 Application Platforms and Workflows/02 n8n/README"
             },
@@ -8419,10 +8419,10 @@
             },
             {
               "number": "04.03.03.01",
-              "title": "Langflow",
+              "title": "Langflow 概览",
               "subsection": 3,
               "group": "03 Langflow",
-              "path": "src/content/ai/04-tooling/03/03/01 Langflow.md",
+              "path": "src/content/ai/04-tooling/03/03/01 Langflow 概览.md",
               "url": "/ai/04-tooling/03/03/01/",
               "sourceId": "3.10.4.3 Application Platforms and Workflows/03 Langflow/README"
             },
@@ -8473,10 +8473,10 @@
             },
             {
               "number": "04.03.04.01",
-              "title": "Open WebUI",
+              "title": "Open WebUI 概览",
               "subsection": 4,
               "group": "04 Open WebUI",
-              "path": "src/content/ai/04-tooling/03/04/01 Open WebUI.md",
+              "path": "src/content/ai/04-tooling/03/04/01 Open WebUI 概览.md",
               "url": "/ai/04-tooling/03/04/01/",
               "sourceId": "3.10.4.3 Application Platforms and Workflows/04 Open WebUI/README"
             },
@@ -8527,10 +8527,10 @@
             },
             {
               "number": "04.03.05.01",
-              "title": "AnythingLLM",
+              "title": "AnythingLLM 概览",
               "subsection": 5,
               "group": "05 AnythingLLM",
-              "path": "src/content/ai/04-tooling/03/05/01 AnythingLLM.md",
+              "path": "src/content/ai/04-tooling/03/05/01 AnythingLLM 概览.md",
               "url": "/ai/04-tooling/03/05/01/",
               "sourceId": "3.10.4.3 Application Platforms and Workflows/05 AnythingLLM/README"
             },
@@ -8581,10 +8581,10 @@
             },
             {
               "number": "04.03.06",
-              "title": "Application Platforms and Workflows",
+              "title": "应用平台与工作流 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/04-tooling/03/06 Application Platforms and Workflows.md",
+              "path": "src/content/ai/04-tooling/03/06 应用平台与工作流 概览.md",
               "url": "/ai/04-tooling/03/06/",
               "sourceId": "3.10.4.3 Application Platforms and Workflows/README"
             }
@@ -8593,7 +8593,7 @@
         {
           "section": 4,
           "number": "04",
-          "title": "Prompt Management",
+          "title": "提示管理",
           "url": "/ai/04-tooling/04/",
           "articleCount": 26,
           "directArticleCount": 1,
@@ -8602,15 +8602,15 @@
             {
               "subsection": 1,
               "number": "01",
-              "title": "Langfuse Prompts",
+              "title": "Langfuse 提示管理",
               "url": "/ai/04-tooling/04/01/",
               "articleCount": 6,
               "articles": [
                 {
                   "number": "04.04.01.01",
-                  "title": "Langfuse Prompts",
+                  "title": "Langfuse 提示管理 概览",
                   "group": "01 Langfuse Prompts",
-                  "path": "src/content/ai/04-tooling/04/01/01 Langfuse Prompts.md",
+                  "path": "src/content/ai/04-tooling/04/01/01 Langfuse 提示管理 概览.md",
                   "url": "/ai/04-tooling/04/01/01/",
                   "sourceId": "3.10.4.4 Prompt Management/01 Langfuse Prompts/README"
                 },
@@ -8665,9 +8665,9 @@
               "articles": [
                 {
                   "number": "04.04.02.01",
-                  "title": "Promptfoo",
+                  "title": "Promptfoo 概览",
                   "group": "02 Promptfoo",
-                  "path": "src/content/ai/04-tooling/04/02/01 Promptfoo.md",
+                  "path": "src/content/ai/04-tooling/04/02/01 Promptfoo 概览.md",
                   "url": "/ai/04-tooling/04/02/01/",
                   "sourceId": "3.10.4.4 Prompt Management/02 Promptfoo/README"
                 },
@@ -8722,9 +8722,9 @@
               "articles": [
                 {
                   "number": "04.04.03.01",
-                  "title": "DSPy",
+                  "title": "DSPy 概览",
                   "group": "03 DSPy",
-                  "path": "src/content/ai/04-tooling/04/03/01 DSPy.md",
+                  "path": "src/content/ai/04-tooling/04/03/01 DSPy 概览.md",
                   "url": "/ai/04-tooling/04/03/01/",
                   "sourceId": "3.10.4.4 Prompt Management/03 DSPy/README"
                 },
@@ -8779,9 +8779,9 @@
               "articles": [
                 {
                   "number": "04.04.04.01",
-                  "title": "Guidance",
+                  "title": "Guidance 概览",
                   "group": "04 Guidance",
-                  "path": "src/content/ai/04-tooling/04/04/01 Guidance.md",
+                  "path": "src/content/ai/04-tooling/04/04/01 Guidance 概览.md",
                   "url": "/ai/04-tooling/04/04/01/",
                   "sourceId": "3.10.4.4 Prompt Management/04 Guidance/README"
                 },
@@ -8836,9 +8836,9 @@
               "articles": [
                 {
                   "number": "04.04.05.01",
-                  "title": "Outlines",
+                  "title": "Outlines 概览",
                   "group": "05 Outlines",
-                  "path": "src/content/ai/04-tooling/04/05/01 Outlines.md",
+                  "path": "src/content/ai/04-tooling/04/05/01 Outlines 概览.md",
                   "url": "/ai/04-tooling/04/05/01/",
                   "sourceId": "3.10.4.4 Prompt Management/05 Outlines/README"
                 }
@@ -8848,9 +8848,9 @@
           "directArticles": [
             {
               "number": "04.04.06",
-              "title": "Prompt Management",
+              "title": "提示管理 概览",
               "group": "",
-              "path": "src/content/ai/04-tooling/04/06 Prompt Management.md",
+              "path": "src/content/ai/04-tooling/04/06 提示管理 概览.md",
               "url": "/ai/04-tooling/04/06/",
               "sourceId": "3.10.4.4 Prompt Management/README"
             }
@@ -8858,10 +8858,10 @@
           "articles": [
             {
               "number": "04.04.01.01",
-              "title": "Langfuse Prompts",
+              "title": "Langfuse 提示管理 概览",
               "subsection": 1,
               "group": "01 Langfuse Prompts",
-              "path": "src/content/ai/04-tooling/04/01/01 Langfuse Prompts.md",
+              "path": "src/content/ai/04-tooling/04/01/01 Langfuse 提示管理 概览.md",
               "url": "/ai/04-tooling/04/01/01/",
               "sourceId": "3.10.4.4 Prompt Management/01 Langfuse Prompts/README"
             },
@@ -8912,10 +8912,10 @@
             },
             {
               "number": "04.04.02.01",
-              "title": "Promptfoo",
+              "title": "Promptfoo 概览",
               "subsection": 2,
               "group": "02 Promptfoo",
-              "path": "src/content/ai/04-tooling/04/02/01 Promptfoo.md",
+              "path": "src/content/ai/04-tooling/04/02/01 Promptfoo 概览.md",
               "url": "/ai/04-tooling/04/02/01/",
               "sourceId": "3.10.4.4 Prompt Management/02 Promptfoo/README"
             },
@@ -8966,10 +8966,10 @@
             },
             {
               "number": "04.04.03.01",
-              "title": "DSPy",
+              "title": "DSPy 概览",
               "subsection": 3,
               "group": "03 DSPy",
-              "path": "src/content/ai/04-tooling/04/03/01 DSPy.md",
+              "path": "src/content/ai/04-tooling/04/03/01 DSPy 概览.md",
               "url": "/ai/04-tooling/04/03/01/",
               "sourceId": "3.10.4.4 Prompt Management/03 DSPy/README"
             },
@@ -9020,10 +9020,10 @@
             },
             {
               "number": "04.04.04.01",
-              "title": "Guidance",
+              "title": "Guidance 概览",
               "subsection": 4,
               "group": "04 Guidance",
-              "path": "src/content/ai/04-tooling/04/04/01 Guidance.md",
+              "path": "src/content/ai/04-tooling/04/04/01 Guidance 概览.md",
               "url": "/ai/04-tooling/04/04/01/",
               "sourceId": "3.10.4.4 Prompt Management/04 Guidance/README"
             },
@@ -9074,19 +9074,19 @@
             },
             {
               "number": "04.04.05.01",
-              "title": "Outlines",
+              "title": "Outlines 概览",
               "subsection": 5,
               "group": "05 Outlines",
-              "path": "src/content/ai/04-tooling/04/05/01 Outlines.md",
+              "path": "src/content/ai/04-tooling/04/05/01 Outlines 概览.md",
               "url": "/ai/04-tooling/04/05/01/",
               "sourceId": "3.10.4.4 Prompt Management/05 Outlines/README"
             },
             {
               "number": "04.04.06",
-              "title": "Prompt Management",
+              "title": "提示管理 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/04-tooling/04/06 Prompt Management.md",
+              "path": "src/content/ai/04-tooling/04/06 提示管理 概览.md",
               "url": "/ai/04-tooling/04/06/",
               "sourceId": "3.10.4.4 Prompt Management/README"
             }
@@ -9095,7 +9095,7 @@
         {
           "section": 5,
           "number": "05",
-          "title": "Vector Databases and Retrieval",
+          "title": "向量数据库与检索",
           "url": "/ai/04-tooling/05/",
           "articleCount": 6,
           "directArticleCount": 1,
@@ -9110,9 +9110,9 @@
               "articles": [
                 {
                   "number": "04.05.01.01",
-                  "title": "Qdrant",
+                  "title": "Qdrant 概览",
                   "group": "01 Qdrant",
-                  "path": "src/content/ai/04-tooling/05/01/01 Qdrant.md",
+                  "path": "src/content/ai/04-tooling/05/01/01 Qdrant 概览.md",
                   "url": "/ai/04-tooling/05/01/01/",
                   "sourceId": "3.10.4.5 Vector Databases and Retrieval/01 Qdrant/README"
                 }
@@ -9127,9 +9127,9 @@
               "articles": [
                 {
                   "number": "04.05.02.01",
-                  "title": "Weaviate",
+                  "title": "Weaviate 概览",
                   "group": "02 Weaviate",
-                  "path": "src/content/ai/04-tooling/05/02/01 Weaviate.md",
+                  "path": "src/content/ai/04-tooling/05/02/01 Weaviate 概览.md",
                   "url": "/ai/04-tooling/05/02/01/",
                   "sourceId": "3.10.4.5 Vector Databases and Retrieval/02 Weaviate/README"
                 }
@@ -9144,9 +9144,9 @@
               "articles": [
                 {
                   "number": "04.05.03.01",
-                  "title": "Milvus",
+                  "title": "Milvus 概览",
                   "group": "03 Milvus",
-                  "path": "src/content/ai/04-tooling/05/03/01 Milvus.md",
+                  "path": "src/content/ai/04-tooling/05/03/01 Milvus 概览.md",
                   "url": "/ai/04-tooling/05/03/01/",
                   "sourceId": "3.10.4.5 Vector Databases and Retrieval/03 Milvus/README"
                 }
@@ -9161,9 +9161,9 @@
               "articles": [
                 {
                   "number": "04.05.04.01",
-                  "title": "OpenSearch",
+                  "title": "OpenSearch 概览",
                   "group": "04 OpenSearch",
-                  "path": "src/content/ai/04-tooling/05/04/01 OpenSearch.md",
+                  "path": "src/content/ai/04-tooling/05/04/01 OpenSearch 概览.md",
                   "url": "/ai/04-tooling/05/04/01/",
                   "sourceId": "3.10.4.5 Vector Databases and Retrieval/04 OpenSearch/README"
                 }
@@ -9178,9 +9178,9 @@
               "articles": [
                 {
                   "number": "04.05.05.01",
-                  "title": "Chroma",
+                  "title": "Chroma 概览",
                   "group": "05 Chroma",
-                  "path": "src/content/ai/04-tooling/05/05/01 Chroma.md",
+                  "path": "src/content/ai/04-tooling/05/05/01 Chroma 概览.md",
                   "url": "/ai/04-tooling/05/05/01/",
                   "sourceId": "3.10.4.5 Vector Databases and Retrieval/05 Chroma/README"
                 }
@@ -9190,9 +9190,9 @@
           "directArticles": [
             {
               "number": "04.05.06",
-              "title": "Vector Databases and Retrieval",
+              "title": "向量数据库与检索 概览",
               "group": "",
-              "path": "src/content/ai/04-tooling/05/06 Vector Databases and Retrieval.md",
+              "path": "src/content/ai/04-tooling/05/06 向量数据库与检索 概览.md",
               "url": "/ai/04-tooling/05/06/",
               "sourceId": "3.10.4.5 Vector Databases and Retrieval/README"
             }
@@ -9200,55 +9200,55 @@
           "articles": [
             {
               "number": "04.05.01.01",
-              "title": "Qdrant",
+              "title": "Qdrant 概览",
               "subsection": 1,
               "group": "01 Qdrant",
-              "path": "src/content/ai/04-tooling/05/01/01 Qdrant.md",
+              "path": "src/content/ai/04-tooling/05/01/01 Qdrant 概览.md",
               "url": "/ai/04-tooling/05/01/01/",
               "sourceId": "3.10.4.5 Vector Databases and Retrieval/01 Qdrant/README"
             },
             {
               "number": "04.05.02.01",
-              "title": "Weaviate",
+              "title": "Weaviate 概览",
               "subsection": 2,
               "group": "02 Weaviate",
-              "path": "src/content/ai/04-tooling/05/02/01 Weaviate.md",
+              "path": "src/content/ai/04-tooling/05/02/01 Weaviate 概览.md",
               "url": "/ai/04-tooling/05/02/01/",
               "sourceId": "3.10.4.5 Vector Databases and Retrieval/02 Weaviate/README"
             },
             {
               "number": "04.05.03.01",
-              "title": "Milvus",
+              "title": "Milvus 概览",
               "subsection": 3,
               "group": "03 Milvus",
-              "path": "src/content/ai/04-tooling/05/03/01 Milvus.md",
+              "path": "src/content/ai/04-tooling/05/03/01 Milvus 概览.md",
               "url": "/ai/04-tooling/05/03/01/",
               "sourceId": "3.10.4.5 Vector Databases and Retrieval/03 Milvus/README"
             },
             {
               "number": "04.05.04.01",
-              "title": "OpenSearch",
+              "title": "OpenSearch 概览",
               "subsection": 4,
               "group": "04 OpenSearch",
-              "path": "src/content/ai/04-tooling/05/04/01 OpenSearch.md",
+              "path": "src/content/ai/04-tooling/05/04/01 OpenSearch 概览.md",
               "url": "/ai/04-tooling/05/04/01/",
               "sourceId": "3.10.4.5 Vector Databases and Retrieval/04 OpenSearch/README"
             },
             {
               "number": "04.05.05.01",
-              "title": "Chroma",
+              "title": "Chroma 概览",
               "subsection": 5,
               "group": "05 Chroma",
-              "path": "src/content/ai/04-tooling/05/05/01 Chroma.md",
+              "path": "src/content/ai/04-tooling/05/05/01 Chroma 概览.md",
               "url": "/ai/04-tooling/05/05/01/",
               "sourceId": "3.10.4.5 Vector Databases and Retrieval/05 Chroma/README"
             },
             {
               "number": "04.05.06",
-              "title": "Vector Databases and Retrieval",
+              "title": "向量数据库与检索 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/04-tooling/05/06 Vector Databases and Retrieval.md",
+              "path": "src/content/ai/04-tooling/05/06 向量数据库与检索 概览.md",
               "url": "/ai/04-tooling/05/06/",
               "sourceId": "3.10.4.5 Vector Databases and Retrieval/README"
             }
@@ -9257,7 +9257,7 @@
         {
           "section": 6,
           "number": "06",
-          "title": "Data Curation and Annotation",
+          "title": "数据整理与标注",
           "url": "/ai/04-tooling/06/",
           "articleCount": 6,
           "directArticleCount": 1,
@@ -9272,9 +9272,9 @@
               "articles": [
                 {
                   "number": "04.06.01.01",
-                  "title": "Label Studio",
+                  "title": "Label Studio 概览",
                   "group": "01 Label Studio",
-                  "path": "src/content/ai/04-tooling/06/01/01 Label Studio.md",
+                  "path": "src/content/ai/04-tooling/06/01/01 Label Studio 概览.md",
                   "url": "/ai/04-tooling/06/01/01/",
                   "sourceId": "3.10.4.6 Data Curation and Annotation/01 Label Studio/README"
                 }
@@ -9289,9 +9289,9 @@
               "articles": [
                 {
                   "number": "04.06.02.01",
-                  "title": "Argilla",
+                  "title": "Argilla 概览",
                   "group": "02 Argilla",
-                  "path": "src/content/ai/04-tooling/06/02/01 Argilla.md",
+                  "path": "src/content/ai/04-tooling/06/02/01 Argilla 概览.md",
                   "url": "/ai/04-tooling/06/02/01/",
                   "sourceId": "3.10.4.6 Data Curation and Annotation/02 Argilla/README"
                 }
@@ -9306,9 +9306,9 @@
               "articles": [
                 {
                   "number": "04.06.03.01",
-                  "title": "Doccano",
+                  "title": "Doccano 概览",
                   "group": "03 Doccano",
-                  "path": "src/content/ai/04-tooling/06/03/01 Doccano.md",
+                  "path": "src/content/ai/04-tooling/06/03/01 Doccano 概览.md",
                   "url": "/ai/04-tooling/06/03/01/",
                   "sourceId": "3.10.4.6 Data Curation and Annotation/03 Doccano/README"
                 }
@@ -9323,9 +9323,9 @@
               "articles": [
                 {
                   "number": "04.06.04.01",
-                  "title": "Cleanlab",
+                  "title": "Cleanlab 概览",
                   "group": "04 Cleanlab",
-                  "path": "src/content/ai/04-tooling/06/04/01 Cleanlab.md",
+                  "path": "src/content/ai/04-tooling/06/04/01 Cleanlab 概览.md",
                   "url": "/ai/04-tooling/06/04/01/",
                   "sourceId": "3.10.4.6 Data Curation and Annotation/04 Cleanlab/README"
                 }
@@ -9340,9 +9340,9 @@
               "articles": [
                 {
                   "number": "04.06.05.01",
-                  "title": "FiftyOne",
+                  "title": "FiftyOne 概览",
                   "group": "05 FiftyOne",
-                  "path": "src/content/ai/04-tooling/06/05/01 FiftyOne.md",
+                  "path": "src/content/ai/04-tooling/06/05/01 FiftyOne 概览.md",
                   "url": "/ai/04-tooling/06/05/01/",
                   "sourceId": "3.10.4.6 Data Curation and Annotation/05 FiftyOne/README"
                 }
@@ -9352,9 +9352,9 @@
           "directArticles": [
             {
               "number": "04.06.06",
-              "title": "Data Curation and Annotation",
+              "title": "数据整理与标注 概览",
               "group": "",
-              "path": "src/content/ai/04-tooling/06/06 Data Curation and Annotation.md",
+              "path": "src/content/ai/04-tooling/06/06 数据整理与标注 概览.md",
               "url": "/ai/04-tooling/06/06/",
               "sourceId": "3.10.4.6 Data Curation and Annotation/README"
             }
@@ -9362,55 +9362,55 @@
           "articles": [
             {
               "number": "04.06.01.01",
-              "title": "Label Studio",
+              "title": "Label Studio 概览",
               "subsection": 1,
               "group": "01 Label Studio",
-              "path": "src/content/ai/04-tooling/06/01/01 Label Studio.md",
+              "path": "src/content/ai/04-tooling/06/01/01 Label Studio 概览.md",
               "url": "/ai/04-tooling/06/01/01/",
               "sourceId": "3.10.4.6 Data Curation and Annotation/01 Label Studio/README"
             },
             {
               "number": "04.06.02.01",
-              "title": "Argilla",
+              "title": "Argilla 概览",
               "subsection": 2,
               "group": "02 Argilla",
-              "path": "src/content/ai/04-tooling/06/02/01 Argilla.md",
+              "path": "src/content/ai/04-tooling/06/02/01 Argilla 概览.md",
               "url": "/ai/04-tooling/06/02/01/",
               "sourceId": "3.10.4.6 Data Curation and Annotation/02 Argilla/README"
             },
             {
               "number": "04.06.03.01",
-              "title": "Doccano",
+              "title": "Doccano 概览",
               "subsection": 3,
               "group": "03 Doccano",
-              "path": "src/content/ai/04-tooling/06/03/01 Doccano.md",
+              "path": "src/content/ai/04-tooling/06/03/01 Doccano 概览.md",
               "url": "/ai/04-tooling/06/03/01/",
               "sourceId": "3.10.4.6 Data Curation and Annotation/03 Doccano/README"
             },
             {
               "number": "04.06.04.01",
-              "title": "Cleanlab",
+              "title": "Cleanlab 概览",
               "subsection": 4,
               "group": "04 Cleanlab",
-              "path": "src/content/ai/04-tooling/06/04/01 Cleanlab.md",
+              "path": "src/content/ai/04-tooling/06/04/01 Cleanlab 概览.md",
               "url": "/ai/04-tooling/06/04/01/",
               "sourceId": "3.10.4.6 Data Curation and Annotation/04 Cleanlab/README"
             },
             {
               "number": "04.06.05.01",
-              "title": "FiftyOne",
+              "title": "FiftyOne 概览",
               "subsection": 5,
               "group": "05 FiftyOne",
-              "path": "src/content/ai/04-tooling/06/05/01 FiftyOne.md",
+              "path": "src/content/ai/04-tooling/06/05/01 FiftyOne 概览.md",
               "url": "/ai/04-tooling/06/05/01/",
               "sourceId": "3.10.4.6 Data Curation and Annotation/05 FiftyOne/README"
             },
             {
               "number": "04.06.06",
-              "title": "Data Curation and Annotation",
+              "title": "数据整理与标注 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/04-tooling/06/06 Data Curation and Annotation.md",
+              "path": "src/content/ai/04-tooling/06/06 数据整理与标注 概览.md",
               "url": "/ai/04-tooling/06/06/",
               "sourceId": "3.10.4.6 Data Curation and Annotation/README"
             }
@@ -9419,7 +9419,7 @@
         {
           "section": 7,
           "number": "07",
-          "title": "Local Models and Development",
+          "title": "本地模型与开发",
           "url": "/ai/04-tooling/07/",
           "articleCount": 6,
           "directArticleCount": 1,
@@ -9434,9 +9434,9 @@
               "articles": [
                 {
                   "number": "04.07.01.01",
-                  "title": "Ollama",
+                  "title": "Ollama 概览",
                   "group": "01 Ollama",
-                  "path": "src/content/ai/04-tooling/07/01/01 Ollama.md",
+                  "path": "src/content/ai/04-tooling/07/01/01 Ollama 概览.md",
                   "url": "/ai/04-tooling/07/01/01/",
                   "sourceId": "3.10.4.7 Local Models and Development/01 Ollama/README"
                 }
@@ -9451,9 +9451,9 @@
               "articles": [
                 {
                   "number": "04.07.02.01",
-                  "title": "llama.cpp",
+                  "title": "llama.cpp 概览",
                   "group": "02 llama.cpp",
-                  "path": "src/content/ai/04-tooling/07/02/01 llama.cpp.md",
+                  "path": "src/content/ai/04-tooling/07/02/01 llama.cpp 概览.md",
                   "url": "/ai/04-tooling/07/02/01/",
                   "sourceId": "3.10.4.7 Local Models and Development/02 llama.cpp/README"
                 }
@@ -9468,9 +9468,9 @@
               "articles": [
                 {
                   "number": "04.07.03.01",
-                  "title": "LocalAI",
+                  "title": "LocalAI 概览",
                   "group": "03 LocalAI",
-                  "path": "src/content/ai/04-tooling/07/03/01 LocalAI.md",
+                  "path": "src/content/ai/04-tooling/07/03/01 LocalAI 概览.md",
                   "url": "/ai/04-tooling/07/03/01/",
                   "sourceId": "3.10.4.7 Local Models and Development/03 LocalAI/README"
                 }
@@ -9485,9 +9485,9 @@
               "articles": [
                 {
                   "number": "04.07.04.01",
-                  "title": "vLLM",
+                  "title": "vLLM 概览",
                   "group": "04 vLLM",
-                  "path": "src/content/ai/04-tooling/07/04/01 vLLM.md",
+                  "path": "src/content/ai/04-tooling/07/04/01 vLLM 概览.md",
                   "url": "/ai/04-tooling/07/04/01/",
                   "sourceId": "3.10.4.7 Local Models and Development/04 vLLM/README"
                 }
@@ -9502,9 +9502,9 @@
               "articles": [
                 {
                   "number": "04.07.05.01",
-                  "title": "SGLang",
+                  "title": "SGLang 概览",
                   "group": "05 SGLang",
-                  "path": "src/content/ai/04-tooling/07/05/01 SGLang.md",
+                  "path": "src/content/ai/04-tooling/07/05/01 SGLang 概览.md",
                   "url": "/ai/04-tooling/07/05/01/",
                   "sourceId": "3.10.4.7 Local Models and Development/05 SGLang/README"
                 }
@@ -9514,9 +9514,9 @@
           "directArticles": [
             {
               "number": "04.07.06",
-              "title": "Local Models and Development",
+              "title": "本地模型与开发 概览",
               "group": "",
-              "path": "src/content/ai/04-tooling/07/06 Local Models and Development.md",
+              "path": "src/content/ai/04-tooling/07/06 本地模型与开发 概览.md",
               "url": "/ai/04-tooling/07/06/",
               "sourceId": "3.10.4.7 Local Models and Development/README"
             }
@@ -9524,55 +9524,55 @@
           "articles": [
             {
               "number": "04.07.01.01",
-              "title": "Ollama",
+              "title": "Ollama 概览",
               "subsection": 1,
               "group": "01 Ollama",
-              "path": "src/content/ai/04-tooling/07/01/01 Ollama.md",
+              "path": "src/content/ai/04-tooling/07/01/01 Ollama 概览.md",
               "url": "/ai/04-tooling/07/01/01/",
               "sourceId": "3.10.4.7 Local Models and Development/01 Ollama/README"
             },
             {
               "number": "04.07.02.01",
-              "title": "llama.cpp",
+              "title": "llama.cpp 概览",
               "subsection": 2,
               "group": "02 llama.cpp",
-              "path": "src/content/ai/04-tooling/07/02/01 llama.cpp.md",
+              "path": "src/content/ai/04-tooling/07/02/01 llama.cpp 概览.md",
               "url": "/ai/04-tooling/07/02/01/",
               "sourceId": "3.10.4.7 Local Models and Development/02 llama.cpp/README"
             },
             {
               "number": "04.07.03.01",
-              "title": "LocalAI",
+              "title": "LocalAI 概览",
               "subsection": 3,
               "group": "03 LocalAI",
-              "path": "src/content/ai/04-tooling/07/03/01 LocalAI.md",
+              "path": "src/content/ai/04-tooling/07/03/01 LocalAI 概览.md",
               "url": "/ai/04-tooling/07/03/01/",
               "sourceId": "3.10.4.7 Local Models and Development/03 LocalAI/README"
             },
             {
               "number": "04.07.04.01",
-              "title": "vLLM",
+              "title": "vLLM 概览",
               "subsection": 4,
               "group": "04 vLLM",
-              "path": "src/content/ai/04-tooling/07/04/01 vLLM.md",
+              "path": "src/content/ai/04-tooling/07/04/01 vLLM 概览.md",
               "url": "/ai/04-tooling/07/04/01/",
               "sourceId": "3.10.4.7 Local Models and Development/04 vLLM/README"
             },
             {
               "number": "04.07.05.01",
-              "title": "SGLang",
+              "title": "SGLang 概览",
               "subsection": 5,
               "group": "05 SGLang",
-              "path": "src/content/ai/04-tooling/07/05/01 SGLang.md",
+              "path": "src/content/ai/04-tooling/07/05/01 SGLang 概览.md",
               "url": "/ai/04-tooling/07/05/01/",
               "sourceId": "3.10.4.7 Local Models and Development/05 SGLang/README"
             },
             {
               "number": "04.07.06",
-              "title": "Local Models and Development",
+              "title": "本地模型与开发 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/04-tooling/07/06 Local Models and Development.md",
+              "path": "src/content/ai/04-tooling/07/06 本地模型与开发 概览.md",
               "url": "/ai/04-tooling/07/06/",
               "sourceId": "3.10.4.7 Local Models and Development/README"
             }
@@ -9581,7 +9581,7 @@
         {
           "section": 8,
           "number": "08",
-          "title": "Safety Guardrails and Moderation",
+          "title": "安全护栏与内容审核",
           "url": "/ai/04-tooling/08/",
           "articleCount": 6,
           "directArticleCount": 1,
@@ -9596,9 +9596,9 @@
               "articles": [
                 {
                   "number": "04.08.01.01",
-                  "title": "NeMo Guardrails",
+                  "title": "NeMo Guardrails 概览",
                   "group": "01 NeMo Guardrails",
-                  "path": "src/content/ai/04-tooling/08/01/01 NeMo Guardrails.md",
+                  "path": "src/content/ai/04-tooling/08/01/01 NeMo Guardrails 概览.md",
                   "url": "/ai/04-tooling/08/01/01/",
                   "sourceId": "3.10.4.8 Safety Guardrails and Moderation/01 NeMo Guardrails/README"
                 }
@@ -9613,9 +9613,9 @@
               "articles": [
                 {
                   "number": "04.08.02.01",
-                  "title": "Guardrails AI",
+                  "title": "Guardrails AI 概览",
                   "group": "02 Guardrails AI",
-                  "path": "src/content/ai/04-tooling/08/02/01 Guardrails AI.md",
+                  "path": "src/content/ai/04-tooling/08/02/01 Guardrails AI 概览.md",
                   "url": "/ai/04-tooling/08/02/01/",
                   "sourceId": "3.10.4.8 Safety Guardrails and Moderation/02 Guardrails AI/README"
                 }
@@ -9630,9 +9630,9 @@
               "articles": [
                 {
                   "number": "04.08.03.01",
-                  "title": "Presidio",
+                  "title": "Presidio 概览",
                   "group": "03 Presidio",
-                  "path": "src/content/ai/04-tooling/08/03/01 Presidio.md",
+                  "path": "src/content/ai/04-tooling/08/03/01 Presidio 概览.md",
                   "url": "/ai/04-tooling/08/03/01/",
                   "sourceId": "3.10.4.8 Safety Guardrails and Moderation/03 Presidio/README"
                 }
@@ -9647,9 +9647,9 @@
               "articles": [
                 {
                   "number": "04.08.04.01",
-                  "title": "OpenAI Guardrails",
+                  "title": "OpenAI Guardrails 概览",
                   "group": "04 OpenAI Guardrails",
-                  "path": "src/content/ai/04-tooling/08/04/01 OpenAI Guardrails.md",
+                  "path": "src/content/ai/04-tooling/08/04/01 OpenAI Guardrails 概览.md",
                   "url": "/ai/04-tooling/08/04/01/",
                   "sourceId": "3.10.4.8 Safety Guardrails and Moderation/04 OpenAI Guardrails/README"
                 }
@@ -9658,15 +9658,15 @@
             {
               "subsection": 5,
               "number": "05",
-              "title": "Promptfoo Red Teaming",
+              "title": "Promptfoo 红队测试",
               "url": "/ai/04-tooling/08/05/",
               "articleCount": 1,
               "articles": [
                 {
                   "number": "04.08.05.01",
-                  "title": "Promptfoo Red Teaming",
+                  "title": "Promptfoo 红队测试 概览",
                   "group": "05 Promptfoo Red Teaming",
-                  "path": "src/content/ai/04-tooling/08/05/01 Promptfoo Red Teaming.md",
+                  "path": "src/content/ai/04-tooling/08/05/01 Promptfoo 红队测试 概览.md",
                   "url": "/ai/04-tooling/08/05/01/",
                   "sourceId": "3.10.4.8 Safety Guardrails and Moderation/05 Promptfoo Red Teaming/README"
                 }
@@ -9676,9 +9676,9 @@
           "directArticles": [
             {
               "number": "04.08.06",
-              "title": "Safety Guardrails and Moderation",
+              "title": "安全护栏与内容审核 概览",
               "group": "",
-              "path": "src/content/ai/04-tooling/08/06 Safety Guardrails and Moderation.md",
+              "path": "src/content/ai/04-tooling/08/06 安全护栏与内容审核 概览.md",
               "url": "/ai/04-tooling/08/06/",
               "sourceId": "3.10.4.8 Safety Guardrails and Moderation/README"
             }
@@ -9686,55 +9686,55 @@
           "articles": [
             {
               "number": "04.08.01.01",
-              "title": "NeMo Guardrails",
+              "title": "NeMo Guardrails 概览",
               "subsection": 1,
               "group": "01 NeMo Guardrails",
-              "path": "src/content/ai/04-tooling/08/01/01 NeMo Guardrails.md",
+              "path": "src/content/ai/04-tooling/08/01/01 NeMo Guardrails 概览.md",
               "url": "/ai/04-tooling/08/01/01/",
               "sourceId": "3.10.4.8 Safety Guardrails and Moderation/01 NeMo Guardrails/README"
             },
             {
               "number": "04.08.02.01",
-              "title": "Guardrails AI",
+              "title": "Guardrails AI 概览",
               "subsection": 2,
               "group": "02 Guardrails AI",
-              "path": "src/content/ai/04-tooling/08/02/01 Guardrails AI.md",
+              "path": "src/content/ai/04-tooling/08/02/01 Guardrails AI 概览.md",
               "url": "/ai/04-tooling/08/02/01/",
               "sourceId": "3.10.4.8 Safety Guardrails and Moderation/02 Guardrails AI/README"
             },
             {
               "number": "04.08.03.01",
-              "title": "Presidio",
+              "title": "Presidio 概览",
               "subsection": 3,
               "group": "03 Presidio",
-              "path": "src/content/ai/04-tooling/08/03/01 Presidio.md",
+              "path": "src/content/ai/04-tooling/08/03/01 Presidio 概览.md",
               "url": "/ai/04-tooling/08/03/01/",
               "sourceId": "3.10.4.8 Safety Guardrails and Moderation/03 Presidio/README"
             },
             {
               "number": "04.08.04.01",
-              "title": "OpenAI Guardrails",
+              "title": "OpenAI Guardrails 概览",
               "subsection": 4,
               "group": "04 OpenAI Guardrails",
-              "path": "src/content/ai/04-tooling/08/04/01 OpenAI Guardrails.md",
+              "path": "src/content/ai/04-tooling/08/04/01 OpenAI Guardrails 概览.md",
               "url": "/ai/04-tooling/08/04/01/",
               "sourceId": "3.10.4.8 Safety Guardrails and Moderation/04 OpenAI Guardrails/README"
             },
             {
               "number": "04.08.05.01",
-              "title": "Promptfoo Red Teaming",
+              "title": "Promptfoo 红队测试 概览",
               "subsection": 5,
               "group": "05 Promptfoo Red Teaming",
-              "path": "src/content/ai/04-tooling/08/05/01 Promptfoo Red Teaming.md",
+              "path": "src/content/ai/04-tooling/08/05/01 Promptfoo 红队测试 概览.md",
               "url": "/ai/04-tooling/08/05/01/",
               "sourceId": "3.10.4.8 Safety Guardrails and Moderation/05 Promptfoo Red Teaming/README"
             },
             {
               "number": "04.08.06",
-              "title": "Safety Guardrails and Moderation",
+              "title": "安全护栏与内容审核 概览",
               "subsection": null,
               "group": "",
-              "path": "src/content/ai/04-tooling/08/06 Safety Guardrails and Moderation.md",
+              "path": "src/content/ai/04-tooling/08/06 安全护栏与内容审核 概览.md",
               "url": "/ai/04-tooling/08/06/",
               "sourceId": "3.10.4.8 Safety Guardrails and Moderation/README"
             }
@@ -9746,7 +9746,7 @@
       "chapter": 5,
       "number": "05",
       "slug": "trending-projects",
-      "title": "Trending Projects",
+      "title": "热门项目",
       "articleCount": 10,
       "sectionCount": 1,
       "subsectionCount": 0,

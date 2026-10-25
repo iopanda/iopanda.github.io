@@ -2,9 +2,9 @@
 title: "实现解码器 Transformer"
 number: "01.02.07"
 chapter: 1
-chapterTitle: "Models"
+chapterTitle: "模型"
 section: 2
-sectionTitle: "Pretraining and Training"
+sectionTitle: "预训练与训练"
 group: ""
 created: 2026-09-02 20:07
 author: "iopanda"

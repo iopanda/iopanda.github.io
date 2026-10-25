@@ -2,9 +2,9 @@
 title: "PEFT 与 Unsloth、LLaMA-Factory、TRL、Axolotl 的深度对比"
 number: "03.03.03.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 3
-sectionTitle: "Training and Fine-tuning Frameworks"
+sectionTitle: "训练与微调框架"
 subsection: 3
 subsectionTitle: "PEFT"
 group: "03 PEFT"

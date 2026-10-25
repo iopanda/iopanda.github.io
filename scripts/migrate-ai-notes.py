@@ -107,6 +107,18 @@ def natural_dir_key(name: str) -> tuple[int, tuple[int, ...], str]:
     return 0, tuple(int(part) for part in parts), name
 
 
+def load_title_zh(path: Path) -> dict[str, str]:
+    """Load the English -> Chinese title map, ignoring ``_``-prefixed keys."""
+    if not path.is_file():
+        raise SystemExit(f"missing title mapping: {path}")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        key: value
+        for key, value in raw.items()
+        if not key.startswith("_") and isinstance(value, str)
+    }
+
+
 def strip_md(value: str) -> str:
     return value[:-3] if value.lower().endswith(".md") else value
 
@@ -273,6 +285,17 @@ class Migrator:
         self.manifest_path = manifest_path
         self.renumber_prose = renumber_prose
 
+        # English -> Chinese titles.  Applied after the plans are built but
+        # before filenames/frontmatter are derived, so files, H1s and metadata
+        # all agree.  Chapter titles are translated once per chapter here.
+        self.title_zh = load_title_zh(repo_root / "scripts" / "title-zh.json")
+        self.title_replacements = {"chapter": 0, "section": 0, "subsection": 0, "article": 0}
+        self.overview_suffix_count = 0
+        self.chapter_titles = {
+            chapter: self._localise_title(title, "chapter")
+            for _, chapter, _, title in CHAPTER_DEFS
+        }
+
         self.sections: list[SectionPlan] = []
         self.articles: list[Article] = []
         self.file_index: dict[str, Article] = {}
@@ -296,8 +319,17 @@ class Migrator:
     # ------------------------------------------------------------------
     # Planning: source tree -> numbered articles
     # ------------------------------------------------------------------
+    def _localise_title(self, title: str, kind: str) -> str:
+        """Translate one generated title and record the replacement."""
+        translated = self.title_zh.get(title)
+        if translated is None or translated == title:
+            return title
+        self.title_replacements[kind] += 1
+        return translated
+
     def plan(self) -> None:
         for dirname, chapter, slug, title in CHAPTER_DEFS:
+            chapter_title = self.chapter_titles[chapter]
             chapter_dir = self.input_root / dirname
             if not chapter_dir.is_dir():
                 raise SystemExit(f"missing chapter directory: {chapter_dir}")
@@ -311,7 +343,7 @@ class Migrator:
                 section = SectionPlan(
                     chapter=chapter,
                     chapter_slug=slug,
-                    chapter_title=title,
+                    chapter_title=chapter_title,
                     section=0,
                     title="章导览",
                     directory=dirname,
@@ -333,7 +365,7 @@ class Migrator:
                 section = SectionPlan(
                     chapter=chapter,
                     chapter_slug=slug,
-                    chapter_title=title,
+                    chapter_title=chapter_title,
                     section=index,
                     title=split_prefix(section_dir.name)[1],
                     directory=f"{dirname}/{section_dir.name}",
@@ -459,6 +491,39 @@ class Migrator:
 
     def _finalise_section(self, section: SectionPlan) -> None:
         section.subsections.sort(key=lambda subsection: subsection.subsection)
+
+        # Translate titles before filenames and frontmatter are derived from
+        # them.  ``render_body`` normalises the first H1 to ``article.title``,
+        # so the H1 follows the translated title automatically.
+        section.chapter_title = self.chapter_titles[section.chapter]
+        section.title = self._localise_title(section.title, "section")
+        for subsection in section.subsections:
+            subsection.chapter_title = section.chapter_title
+            subsection.section_title = section.title
+            subsection.title = self._localise_title(subsection.title, "subsection")
+            for article in subsection.articles:
+                article.chapter_title = section.chapter_title
+                article.section_title = section.title
+                article.subsection_title = subsection.title
+                article.title = self._localise_title(article.title, "article")
+        for article in section.direct_articles:
+            article.chapter_title = section.chapter_title
+            article.section_title = section.title
+            article.title = self._localise_title(article.title, "article")
+
+        # An article whose title equals its section/subsection title (READMEs
+        # usually do) gets an " 概览" suffix so the two are distinguishable.
+        # Only article titles change; section/subsection names stay as-is.
+        for article in section.articles:
+            parent_title = (
+                article.subsection_title
+                if article.subsection is not None
+                else article.section_title
+            )
+            if article.title == parent_title:
+                article.title = f"{article.title} 概览"
+                self.overview_suffix_count += 1
+
         chapter_prefix = f"{section.chapter:02d}-{section.chapter_slug}"
 
         for subsection in section.subsections:
@@ -516,7 +581,7 @@ class Migrator:
             self.files_by_norm_basename.setdefault(basename.replace("/", "-"), []).append(article)
 
         # Indexes used by the wiki-link resolver (directories).
-        for dirname, chapter, slug, title in CHAPTER_DEFS:
+        for dirname, chapter, slug, _title in CHAPTER_DEFS:
             self._register_dir(
                 DirNode(
                     directory=dirname,
@@ -524,7 +589,7 @@ class Migrator:
                     section=0,
                     subsection=None,
                     url=f"{BASE_URL}/ai/{chapter:02d}-{slug}/",
-                    label=title,
+                    label=self.chapter_titles[chapter],
                 )
             )
 
@@ -910,14 +975,14 @@ class Migrator:
 
     def _write_manifest(self) -> None:
         chapters = []
-        for _, chapter_no, slug, title in CHAPTER_DEFS:
+        for _, chapter_no, slug, _title in CHAPTER_DEFS:
             sections = [s for s in self.sections if s.chapter == chapter_no]
             chapters.append(
                 {
                     "chapter": chapter_no,
                     "number": f"{chapter_no:02d}",
                     "slug": slug,
-                    "title": title,
+                    "title": self.chapter_titles[chapter_no],
                     "articleCount": sum(len(s.articles) for s in sections),
                     "sectionCount": len(sections),
                     "subsectionCount": sum(len(s.subsections) for s in sections),
@@ -1299,16 +1364,25 @@ class Migrator:
         print()
         print("chapter                         sections  subsections  articles")
         print("----------------------------------------------------------------")
-        for _, chapter_no, _, title in CHAPTER_DEFS:
+        for _, chapter_no, _, _title in CHAPTER_DEFS:
             sections = [s for s in self.sections if s.chapter == chapter_no]
             subsections = sum(len(section.subsections) for section in sections)
             count = sum(len(section.articles) for section in sections)
+            title = self.chapter_titles[chapter_no]
             print(f"{chapter_no:02d} {title:<27} {len(sections):>8}  {subsections:>11}  {count:>8}")
         print("----------------------------------------------------------------")
         print(
             f"   {'total':<27} {len(self.sections):>8}  "
             f"{sum(len(s.subsections) for s in self.sections):>11}  {len(self.articles):>8}"
         )
+        print()
+        replaced = self.title_replacements
+        print(
+            "titles translated: "
+            f"chapters={replaced['chapter']} sections={replaced['section']} "
+            f"subsections={replaced['subsection']} articles={replaced['article']}"
+        )
+        print(f"articles with ' 概览' suffix: {self.overview_suffix_count}")
         print()
         print(f"leading images removed: {self.leading_images_removed}")
         print(f"images copied: {len(self.image_names) - len(self.missing_attachments)}")

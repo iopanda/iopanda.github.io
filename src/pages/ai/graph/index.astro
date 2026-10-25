@@ -359,7 +359,9 @@ const description = `以 Obsidian 风格的关系图浏览 AI 专栏 ${totalArti
 
   .graph-stage {
     position: relative;
-    height: clamp(28rem, calc(100svh - 16rem), 64rem);
+    /* 视口高度减去站点头部 / 页头 / 工具栏，至少保留 420px 画布。 */
+    height: max(420px, calc(100vh - 18rem));
+    max-height: 72rem;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 0 0 1rem 1rem;
@@ -613,7 +615,8 @@ const description = `以 Obsidian 风格的关系图浏览 AI 专栏 ${totalArti
 
   @media (max-width: 900px) {
     .graph-stage {
-      height: clamp(26rem, calc(100svh - 19rem), 56rem);
+      height: max(420px, calc(100vh - 20rem));
+      max-height: 60rem;
     }
 
     .graph-search {
@@ -648,7 +651,8 @@ const description = `以 Obsidian 风格的关系图浏览 AI 专栏 ${totalArti
     }
 
     .graph-stage {
-      height: clamp(24rem, calc(100svh - 20rem), 48rem);
+      height: max(420px, calc(100vh - 22rem));
+      max-height: 52rem;
     }
 
     .graph-status {

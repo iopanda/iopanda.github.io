@@ -2,9 +2,9 @@
 title: "LightRAG 的设计哲学：为什么是“轻量图检索”"
 number: "03.02.04.02"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 4
 subsectionTitle: "LightRAG"
 group: "04 LightRAG"

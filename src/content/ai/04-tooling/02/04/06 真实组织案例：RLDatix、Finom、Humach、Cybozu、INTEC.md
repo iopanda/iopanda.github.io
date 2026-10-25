@@ -2,9 +2,9 @@
 title: "真实组织案例：RLDatix、Finom、Humach、Cybozu、INTEC"
 number: "04.02.04.06"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 2
-sectionTitle: "Observability and Evaluation"
+sectionTitle: "可观测性与评估"
 subsection: 4
 subsectionTitle: "DeepEval"
 group: "04 DeepEval"

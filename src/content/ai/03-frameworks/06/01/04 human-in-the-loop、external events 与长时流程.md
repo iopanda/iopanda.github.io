@@ -2,9 +2,9 @@
 title: "human-in-the-loop、external events 与长时流程"
 number: "03.06.01.04"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 6
-sectionTitle: "Workflow Orchestration Frameworks"
+sectionTitle: "工作流编排框架"
 subsection: 1
 subsectionTitle: "Temporal"
 group: "3.10.3.6.1 Temporal"

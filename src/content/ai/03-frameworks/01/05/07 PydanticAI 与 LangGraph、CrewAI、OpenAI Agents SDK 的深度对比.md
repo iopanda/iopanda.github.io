@@ -2,9 +2,9 @@
 title: "PydanticAI 与 LangGraph、CrewAI、OpenAI Agents SDK 的深度对比"
 number: "03.01.05.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 5
 subsectionTitle: "PydanticAI"
 group: "05 PydanticAI"

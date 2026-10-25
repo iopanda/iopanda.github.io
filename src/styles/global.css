@@ -1647,19 +1647,18 @@ html[data-theme-pref="dark"] .theme-label::after {
   background: var(--accent-soft);
 }
 
-.tree-toggle svg {
-  width: 0.68rem;
-  height: 0.68rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.tree-toggle::before {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  content: '';
+  transform: rotate(-45deg);
   transition: transform 140ms ease;
 }
 
-.tree-toggle[aria-expanded="true"] svg {
-  transform: rotate(90deg);
+.tree-toggle[aria-expanded="true"]::before {
+  transform: rotate(45deg);
 }
 
 .ai-tree .tree-link {

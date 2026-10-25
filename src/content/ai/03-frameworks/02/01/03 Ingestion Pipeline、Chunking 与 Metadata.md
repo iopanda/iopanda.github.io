@@ -2,9 +2,9 @@
 title: "Ingestion Pipeline、Chunking 与 Metadata"
 number: "03.02.01.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 1
 subsectionTitle: "LlamaIndex"
 group: "01 LlamaIndex"

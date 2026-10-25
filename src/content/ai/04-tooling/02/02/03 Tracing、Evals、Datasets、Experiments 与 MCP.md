@@ -2,9 +2,9 @@
 title: "Tracing、Evals、Datasets、Experiments 与 MCP"
 number: "04.02.02.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 2
-sectionTitle: "Observability and Evaluation"
+sectionTitle: "可观测性与评估"
 subsection: 2
 subsectionTitle: "Phoenix"
 group: "02 Phoenix"

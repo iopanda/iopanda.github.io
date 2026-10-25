@@ -2,9 +2,9 @@
 title: "多 Agent 会话与事件驱动"
 number: "03.01.02.02"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 2
 subsectionTitle: "AutoGen"
 group: "02 AutoGen"

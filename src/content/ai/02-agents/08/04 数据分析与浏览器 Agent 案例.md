@@ -2,9 +2,9 @@
 title: "数据分析与浏览器 Agent 案例"
 number: "02.08.04"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 8
-sectionTitle: "Applications and Case Studies"
+sectionTitle: "应用与案例研究"
 group: ""
 created: 2026-09-03 05:10
 author: "iopanda"

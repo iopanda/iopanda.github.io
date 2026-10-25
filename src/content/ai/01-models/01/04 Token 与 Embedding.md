@@ -2,9 +2,9 @@
 title: "Token 与 Embedding"
 number: "01.01.04"
 chapter: 1
-chapterTitle: "Models"
+chapterTitle: "模型"
 section: 1
-sectionTitle: "Foundations"
+sectionTitle: "基础"
 group: ""
 created: 2026-09-02 15:20
 author: "iopanda"

@@ -66,6 +66,8 @@
     tween: null,
     dirty: true,
     alpha: 1,
+    /** 用户手动缩放后，窗口 resize 不再自动重 fit。 */
+    userAdjusted: false,
     sx: null,
     sy: null,
     visible: null,
@@ -229,16 +231,18 @@
     let maxY = -Infinity;
 
     for (const node of visible) {
-      if (node.x < minX) minX = node.x;
-      if (node.y < minY) minY = node.y;
-      if (node.x > maxX) maxX = node.x;
-      if (node.y > maxY) maxY = node.y;
+      const radius = node.r + 2;
+      if (node.x - radius < minX) minX = node.x - radius;
+      if (node.y - radius < minY) minY = node.y - radius;
+      if (node.x + radius > maxX) maxX = node.x + radius;
+      if (node.y + radius > maxY) maxY = node.y + radius;
     }
 
     const spanX = Math.max(maxX - minX, 120);
     const spanY = Math.max(maxY - minY, 120);
-    const paddingX = Math.min(120, state.width * 0.12);
-    const paddingY = Math.min(110, state.height * 0.14);
+    // 四周各留 8% 边距后缩放到包围盒，并居中显示。
+    const paddingX = state.width * 0.08;
+    const paddingY = state.height * 0.08;
     const k = clamp(
       Math.min(
         (state.width - paddingX * 2) / spanX,
@@ -253,6 +257,7 @@
 
   function focusNode(node, animate) {
     if (!node) return;
+    state.userAdjusted = true;
     const k = Math.max(state.cam.k, MOBILE ? 1.2 : 1.5);
     setCamera(node.x, node.y, clamp(k, 0.14, 4), animate);
   }
@@ -834,6 +839,7 @@
     const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
     const nextScale = clamp(state.cam.k * Math.exp(-delta * 0.0015), 0.14, 5);
 
+    state.userAdjusted = true;
     state.cam.k = nextScale;
     state.cam.x = world.x - (point.x - state.width / 2) / nextScale;
     state.cam.y = world.y - (point.y - state.height / 2) / nextScale;
@@ -885,6 +891,7 @@
     }
 
     syncFilters();
+    state.userAdjusted = false;
     fitView(true);
   }
 
@@ -961,6 +968,7 @@
     state.hovered = -1;
     hideTooltip();
     syncFilters();
+    state.userAdjusted = false;
     fitView(true);
   }
 
@@ -1062,6 +1070,7 @@
       const allChapters = state.chapters.map((chapter) => chapter.n);
       state.active = new Set(showAllEl.checked ? allChapters : [state.mobileDefault]);
       syncFilters();
+      state.userAdjusted = false;
       fitView(true);
     });
   }
@@ -1089,11 +1098,23 @@
     });
   }
 
-  if (typeof ResizeObserver === 'function') {
-    new ResizeObserver(resize).observe(stage);
-  } else {
-    window.addEventListener('resize', resize);
+  // 尺寸变化后重算画布；用户没有手动缩放时回到 fit 状态。
+  let resizeFrame = 0;
+  function onResize() {
+    window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(() => {
+      resize();
+      if (!state.userAdjusted) fitView(false);
+      requestDraw();
+    });
   }
+
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(onResize).observe(stage);
+  } else {
+    window.addEventListener('resize', onResize);
+  }
+  window.addEventListener('orientationchange', onResize);
 
   new MutationObserver(() => {
     readColors();

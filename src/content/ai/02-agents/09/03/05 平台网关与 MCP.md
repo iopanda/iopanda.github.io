@@ -2,9 +2,9 @@
 title: "平台网关与 MCP"
 number: "02.09.03.05"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 9
-sectionTitle: "Agent Implementations"
+sectionTitle: "Agent 实现"
 subsection: 3
 subsectionTitle: "Hermes Agent"
 group: "03 Hermes Agent"

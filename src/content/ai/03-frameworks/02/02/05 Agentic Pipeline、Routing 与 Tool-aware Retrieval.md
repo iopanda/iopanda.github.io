@@ -2,9 +2,9 @@
 title: "Agentic Pipeline、Routing 与 Tool-aware Retrieval"
 number: "03.02.02.05"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 2
 subsectionTitle: "Haystack"
 group: "02 Haystack"

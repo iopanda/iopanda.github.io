@@ -2,9 +2,9 @@
 title: "llama.cpp 与 vLLM、SGLang、TensorRT-LLM、Triton 的深度对比"
 number: "03.04.04.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 4
-sectionTitle: "Inference and Serving Frameworks"
+sectionTitle: "推理与服务框架"
 subsection: 4
 subsectionTitle: "llama.cpp"
 group: "3.10.3.4.4 llama.cpp"

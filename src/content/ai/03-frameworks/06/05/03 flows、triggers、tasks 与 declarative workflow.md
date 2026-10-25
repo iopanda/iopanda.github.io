@@ -2,9 +2,9 @@
 title: "flows、triggers、tasks 与 declarative workflow"
 number: "03.06.05.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 6
-sectionTitle: "Workflow Orchestration Frameworks"
+sectionTitle: "工作流编排框架"
 subsection: 5
 subsectionTitle: "Kestra"
 group: "3.10.3.6.5 Kestra"

@@ -2,9 +2,9 @@
 title: "真实组织案例：Vodafone、Trendyol、Stepstone、Huel、Seguros Bolívar、Fullscript"
 number: "04.03.02.06"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 3
-sectionTitle: "Application Platforms and Workflows"
+sectionTitle: "应用平台与工作流"
 subsection: 2
 subsectionTitle: "n8n"
 group: "02 n8n"

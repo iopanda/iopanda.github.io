@@ -2,9 +2,9 @@
 title: "Agent 为什么现在才热"
 number: "02.01.03"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 1
-sectionTitle: "Foundations"
+sectionTitle: "基础"
 group: ""
 created: 2026-09-03 02:15
 author: "iopanda"

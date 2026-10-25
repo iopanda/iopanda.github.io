@@ -2,9 +2,9 @@
 title: "System Prompt 设计"
 number: "02.02.02"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 2
-sectionTitle: "Prompt and Context Engineering"
+sectionTitle: "提示与上下文工程"
 group: ""
 created: 2026-09-03 03:00
 author: "iopanda"

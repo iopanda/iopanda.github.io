@@ -2,9 +2,9 @@
 title: "课程助教 Agent 的 PydanticAI 架构案例"
 number: "03.01.05.06"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 5
 subsectionTitle: "PydanticAI"
 group: "05 PydanticAI"

@@ -2,9 +2,9 @@
 title: "promptfoo 与 Langfuse、Phoenix、MLflow、DeepEval 的深度对比"
 number: "03.05.04.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 5
-sectionTitle: "Evaluation and Observability Frameworks"
+sectionTitle: "评估与可观测性框架"
 subsection: 4
 subsectionTitle: "promptfoo"
 group: "3.10.3.5.4 promptfoo"

@@ -2,9 +2,9 @@
 title: "文档对象、Node 与 Index 的设计哲学"
 number: "03.02.01.02"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 1
 subsectionTitle: "LlamaIndex"
 group: "01 LlamaIndex"

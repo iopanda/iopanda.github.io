@@ -2,9 +2,9 @@
 title: "真实组织案例有限：OpenAI、Anthropic与公开采用信号"
 number: "04.04.02.06"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 4
-sectionTitle: "Prompt Management"
+sectionTitle: "提示管理"
 subsection: 2
 subsectionTitle: "Promptfoo"
 group: "02 Promptfoo"

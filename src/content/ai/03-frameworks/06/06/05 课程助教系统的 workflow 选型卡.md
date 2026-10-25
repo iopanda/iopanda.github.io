@@ -2,11 +2,11 @@
 title: "课程助教系统的 workflow 选型卡"
 number: "03.06.06.05"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 6
-sectionTitle: "Workflow Orchestration Frameworks"
+sectionTitle: "工作流编排框架"
 subsection: 6
-subsectionTitle: "Workflow Framework 选型矩阵"
+subsectionTitle: "工作流框架选型矩阵"
 group: "3.10.3.6.6 Workflow Framework 选型矩阵"
 created: 2026-09-09 12:15
 author: "iopanda"

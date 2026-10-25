@@ -2,9 +2,9 @@
 title: "AutoGen 与 LangGraph、CrewAI、OpenAI Agents SDK、PydanticAI 的深度对比"
 number: "03.01.02.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 2
 subsectionTitle: "AutoGen"
 group: "02 AutoGen"

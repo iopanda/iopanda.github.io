@@ -2,9 +2,9 @@
 title: "serving、program execution 与结构化输出"
 number: "03.04.02.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 4
-sectionTitle: "Inference and Serving Frameworks"
+sectionTitle: "推理与服务框架"
 subsection: 2
 subsectionTitle: "SGLang"
 group: "3.10.3.4.2 SGLang"

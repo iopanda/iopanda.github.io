@@ -2,9 +2,9 @@
 title: "AIGatewayRoute、AIServiceBackend 与流量治理"
 number: "04.01.02.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 1
-sectionTitle: "Model Gateways and Routing"
+sectionTitle: "模型网关与路由"
 subsection: 2
 subsectionTitle: "Envoy AI Gateway"
 group: "02 Envoy AI Gateway"

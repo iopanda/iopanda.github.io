@@ -2,9 +2,9 @@
 title: "prompt management、experiments 与 product analytics"
 number: "03.05.01.04"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 5
-sectionTitle: "Evaluation and Observability Frameworks"
+sectionTitle: "评估与可观测性框架"
 subsection: 1
 subsectionTitle: "Langfuse"
 group: "3.10.3.5.1 Langfuse"

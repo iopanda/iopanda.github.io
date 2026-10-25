@@ -2,9 +2,9 @@
 title: "仓库布局与 Rust 核心"
 number: "02.09.02.02"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 9
-sectionTitle: "Agent Implementations"
+sectionTitle: "Agent 实现"
 subsection: 2
 subsectionTitle: "OpenAI Codex"
 group: "02 OpenAI Codex"

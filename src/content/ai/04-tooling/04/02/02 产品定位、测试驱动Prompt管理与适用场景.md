@@ -2,9 +2,9 @@
 title: "产品定位、测试驱动Prompt管理与适用场景"
 number: "04.04.02.02"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 4
-sectionTitle: "Prompt Management"
+sectionTitle: "提示管理"
 subsection: 2
 subsectionTitle: "Promptfoo"
 group: "02 Promptfoo"

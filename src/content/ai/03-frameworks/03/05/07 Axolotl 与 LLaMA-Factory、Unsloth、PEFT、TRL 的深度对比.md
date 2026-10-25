@@ -2,9 +2,9 @@
 title: "Axolotl 与 LLaMA-Factory、Unsloth、PEFT、TRL 的深度对比"
 number: "03.03.05.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 3
-sectionTitle: "Training and Fine-tuning Frameworks"
+sectionTitle: "训练与微调框架"
 subsection: 5
 subsectionTitle: "Axolotl"
 group: "05 Axolotl"

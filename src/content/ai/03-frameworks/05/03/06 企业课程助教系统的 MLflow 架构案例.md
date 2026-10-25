@@ -2,9 +2,9 @@
 title: "企业课程助教系统的 MLflow 架构案例"
 number: "03.05.03.06"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 5
-sectionTitle: "Evaluation and Observability Frameworks"
+sectionTitle: "评估与可观测性框架"
 subsection: 3
 subsectionTitle: "MLflow"
 group: "3.10.3.5.3 MLflow"

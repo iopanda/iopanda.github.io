@@ -2,9 +2,9 @@
 title: "课程助教 Agent 的 RAGFlow 架构案例"
 number: "03.02.03.06"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 3
 subsectionTitle: "RAGFlow"
 group: "03 RAGFlow"

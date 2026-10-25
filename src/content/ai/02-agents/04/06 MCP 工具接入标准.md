@@ -2,9 +2,9 @@
 title: "MCP 工具接入标准"
 number: "02.04.06"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 4
-sectionTitle: "Tool Use and Protocols"
+sectionTitle: "工具调用与协议"
 group: ""
 created: 2026-09-03 04:20
 author: "iopanda"

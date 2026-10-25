@@ -2,9 +2,9 @@
 title: "DAG scheduling platform 的设计哲学"
 number: "03.06.02.02"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 6
-sectionTitle: "Workflow Orchestration Frameworks"
+sectionTitle: "工作流编排框架"
 subsection: 2
 subsectionTitle: "Apache Airflow"
 group: "3.10.3.6.2 Apache Airflow"

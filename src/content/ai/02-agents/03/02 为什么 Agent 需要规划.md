@@ -2,9 +2,9 @@
 title: "为什么 Agent 需要规划"
 number: "02.03.02"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 3
-sectionTitle: "Planning and Reasoning"
+sectionTitle: "规划与推理"
 group: ""
 created: 2026-09-03 04:00
 author: "iopanda"

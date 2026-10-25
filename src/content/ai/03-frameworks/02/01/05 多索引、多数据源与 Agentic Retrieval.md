@@ -2,9 +2,9 @@
 title: "多索引、多数据源与 Agentic Retrieval"
 number: "03.02.01.05"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 1
 subsectionTitle: "LlamaIndex"
 group: "01 LlamaIndex"

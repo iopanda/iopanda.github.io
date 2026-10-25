@@ -2,9 +2,9 @@
 title: "真实组织案例：DataStax与若干官网公开采用信号"
 number: "04.03.03.06"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 3
-sectionTitle: "Application Platforms and Workflows"
+sectionTitle: "应用平台与工作流"
 subsection: 3
 subsectionTitle: "Langflow"
 group: "03 Langflow"

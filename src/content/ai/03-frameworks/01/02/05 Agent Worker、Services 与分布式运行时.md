@@ -2,9 +2,9 @@
 title: "Agent Worker、Services 与分布式运行时"
 number: "03.01.02.05"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 2
 subsectionTitle: "AutoGen"
 group: "02 AutoGen"

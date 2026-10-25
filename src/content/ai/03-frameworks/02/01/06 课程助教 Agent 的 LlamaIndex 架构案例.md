@@ -2,9 +2,9 @@
 title: "课程助教 Agent 的 LlamaIndex 架构案例"
 number: "03.02.01.06"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 1
 subsectionTitle: "LlamaIndex"
 group: "01 LlamaIndex"

@@ -2,9 +2,9 @@
 title: "课程助教 Agent 的 PEFT 架构案例"
 number: "03.03.03.06"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 3
-sectionTitle: "Training and Fine-tuning Frameworks"
+sectionTitle: "训练与微调框架"
 subsection: 3
 subsectionTitle: "PEFT"
 group: "03 PEFT"

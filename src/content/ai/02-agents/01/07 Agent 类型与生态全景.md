@@ -2,9 +2,9 @@
 title: "Agent 类型与生态全景"
 number: "02.01.07"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 1
-sectionTitle: "Foundations"
+sectionTitle: "基础"
 group: ""
 created: 2026-09-03 02:35
 author: "iopanda"

@@ -2,9 +2,9 @@
 title: "QLoRA 量化微调"
 number: "01.03.06"
 chapter: 1
-chapterTitle: "Models"
+chapterTitle: "模型"
 section: 3
-sectionTitle: "Fine-tuning and Alignment"
+sectionTitle: "微调与对齐"
 group: ""
 created: 2026-09-02 21:47
 author: "iopanda"

@@ -2,9 +2,9 @@
 title: "AI agents、Integrations、Code能力与部署路线"
 number: "04.03.02.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 3
-sectionTitle: "Application Platforms and Workflows"
+sectionTitle: "应用平台与工作流"
 subsection: 2
 subsectionTitle: "n8n"
 group: "02 n8n"

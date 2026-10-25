@@ -11,280 +11,152 @@ interface Props {
 
 const { chapters, activeChapter, activeSection, activeSubsection, activeArticle } = Astro.props;
 
-function nodeId(key: string): string {
-  return `tree-${key.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
-}
+const pad = (value: number): string => String(value).padStart(2, '0');
 ---
 
-<nav class="ai-tree" aria-label="AI 专栏导航" data-ai-tree>
+<nav
+  class="ai-tree"
+  aria-label="AI 专栏导航"
+  data-ai-tree
+  data-active-chapter={activeChapter}
+  data-active-section={activeSection ?? ''}
+  data-active-subsection={activeSubsection ?? ''}
+  data-active-article={activeArticle ?? ''}
+>
   <p class="ai-tree-caption">目录</p>
 
   <ul class="tree-root">
     {chapters.map((chapter) => {
       const chapterActive = chapter.dir === activeChapter;
       const chapterKey = `chapter:${chapter.dir}`;
+      const currentSection =
+        chapterActive && activeSection
+          ? chapter.sections.find((section) => section.dir === activeSection)
+          : undefined;
+      const currentSubsection =
+        currentSection && activeSubsection
+          ? currentSection.subsections.find((subsection) => subsection.dir === activeSubsection)
+          : undefined;
+      const currentArticle = activeArticle
+        ? (currentSubsection?.articles.find((article) => article.url === activeArticle) ??
+          currentSection?.directArticles.find((article) => article.url === activeArticle))
+        : undefined;
 
       return (
         <li
           class:list={['tree-item', 'tree-item--chapter', chapterActive && 'is-current-path']}
           data-node-key={chapterKey}
-          data-node-title={chapter.title}
-          data-current-path={chapterActive ? 'true' : 'false'}
         >
           <div class="tree-row">
-            {chapterActive ? (
-              <button
-                class="tree-toggle"
-                type="button"
-                aria-expanded="true"
-                aria-controls={nodeId(chapterKey)}
-                aria-label={`收起 ${chapter.title}`}
-              >
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M5 3.5 10.5 8 5 12.5"></path>
-                </svg>
-              </button>
-            ) : (
-              <span class="tree-spacer" aria-hidden="true"></span>
-            )}
+            <button
+              class="tree-toggle"
+              aria-expanded={chapterActive ? 'true' : 'false'}
+              aria-label={`${chapterActive ? '收起' : '展开'} ${chapter.title}`}
+            >
+            </button>
 
             <a
               class="tree-link tree-link--chapter"
               href={chapter.url}
               aria-current={chapterActive && !activeSection && !activeArticle ? 'page' : undefined}
             >
-              <span class="tree-number">{String(chapter.number).padStart(2, '0')}</span>
+              <span class="tree-number">{pad(chapter.number)}</span>
               <span class="tree-title">{chapter.title}</span>
             </a>
           </div>
 
-          {chapterActive && (
-            <ul class="tree-children" id={nodeId(chapterKey)}>
-              {chapter.sections.map((section) => {
-                const sectionActive = section.dir === activeSection;
-                const sectionKey = `section:${chapter.dir}/${section.dir}`;
-
-                return (
-                  <li
-                    class:list={['tree-item', 'tree-item--section', sectionActive && 'is-current-path']}
-                    data-node-key={sectionKey}
-                    data-node-title={section.title}
-                    data-current-path={sectionActive ? 'true' : 'false'}
+          {/* 其余章的子节点由前端按需插入；这里仅保留空占位。 */}
+          <ul class="tree-children" hidden={!chapterActive}>
+            {currentSection && (
+              <li
+                class:list={['tree-item', 'tree-item--section', 'is-current-path']}
+                data-node-key={`section:${chapter.dir}/${currentSection.dir}`}
+              >
+                <div class="tree-row">
+                  <button
+                    class="tree-toggle"
+                    aria-expanded="true"
+                    aria-label={`收起 ${currentSection.title}`}
                   >
-                    <div class="tree-row">
-                      <button
-                        class="tree-toggle"
-                        type="button"
-                        aria-expanded={sectionActive ? 'true' : 'false'}
-                        aria-controls={nodeId(sectionKey)}
-                        aria-label={`${sectionActive ? '收起' : '展开'} ${section.title}`}
-                      >
-                        <svg viewBox="0 0 16 16" aria-hidden="true">
-                          <path d="M5 3.5 10.5 8 5 12.5"></path>
-                        </svg>
-                      </button>
+                  </button>
 
-                      <a
-                        class="tree-link tree-link--section"
-                        href={section.url}
-                        aria-current={
-                          sectionActive && !activeSubsection && !activeArticle ? 'page' : undefined
-                        }
-                      >
-                        <span class="tree-number">{section.dir}</span>
-                        <span class="tree-title">{section.title}</span>
-                      </a>
-                    </div>
+                  <a
+                    class="tree-link tree-link--section"
+                    href={currentSection.url}
+                    aria-current={!currentSubsection && !currentArticle ? 'page' : undefined}
+                  >
+                    <span class="tree-number">{currentSection.dir}</span>
+                    <span class="tree-title">{currentSection.title}</span>
+                  </a>
+                </div>
 
-                    <ul
-                      class="tree-children"
-                      id={nodeId(sectionKey)}
-                      hidden={!sectionActive}
+                <ul class="tree-children" hidden={!currentSubsection && !currentArticle}>
+                  {currentSubsection && (
+                    <li
+                      class:list={['tree-item', 'tree-item--subsection', 'is-current-path']}
+                      data-node-key={`subsection:${chapter.dir}/${currentSection.dir}/${currentSubsection.dir}`}
                     >
-                      {section.subsections.map((subsection) => {
-                        const subsectionActive = subsection.dir === activeSubsection;
-                        const subsectionKey = `subsection:${chapter.dir}/${section.dir}/${subsection.dir}`;
+                      <div class="tree-row">
+                        <button
+                          class="tree-toggle"
+                          aria-expanded="true"
+                          aria-label={`收起 ${currentSubsection.title}`}
+                        >
+                        </button>
 
-                        return (
-                          <li
-                            class:list={[
-                              'tree-item',
-                              'tree-item--subsection',
-                              subsectionActive && 'is-current-path',
-                            ]}
-                            data-node-key={subsectionKey}
-                            data-node-title={subsection.title}
-                            data-current-path={subsectionActive ? 'true' : 'false'}
-                          >
+                        <a
+                          class="tree-link tree-link--subsection"
+                          href={currentSubsection.url}
+                          aria-current={!currentArticle ? 'page' : undefined}
+                        >
+                          <span class="tree-number">{currentSubsection.dir}</span>
+                          <span class="tree-title">{currentSubsection.title}</span>
+                        </a>
+                      </div>
+
+                      <ul class="tree-children tree-children--articles" hidden={!currentArticle}>
+                        {currentArticle && (
+                          <li class="tree-item tree-item--article is-current-path">
                             <div class="tree-row">
-                              <button
-                                class="tree-toggle"
-                                type="button"
-                                aria-expanded={subsectionActive ? 'true' : 'false'}
-                                aria-controls={nodeId(subsectionKey)}
-                                aria-label={`${subsectionActive ? '收起' : '展开'} ${subsection.title}`}
-                              >
-                                <svg viewBox="0 0 16 16" aria-hidden="true">
-                                  <path d="M5 3.5 10.5 8 5 12.5"></path>
-                                </svg>
-                              </button>
-
+                              <span class="tree-spacer" aria-hidden="true" />
                               <a
-                                class="tree-link tree-link--subsection"
-                                href={subsection.url}
-                                aria-current={
-                                  subsectionActive && !activeArticle ? 'page' : undefined
-                                }
+                                class="tree-link tree-link--article"
+                                href={currentArticle.url}
+                                aria-current="page"
                               >
-                                <span class="tree-number">{subsection.dir}</span>
-                                <span class="tree-title">{subsection.title}</span>
+                                <span class="tree-number">{currentArticle.slug}</span>
+                                <span class="tree-title">{currentArticle.title}</span>
                               </a>
                             </div>
-
-                            <ul
-                              class="tree-children tree-children--articles"
-                              id={nodeId(subsectionKey)}
-                              hidden={!subsectionActive}
-                            >
-                              {subsection.articles.map((article) => (
-                                <li class="tree-item tree-item--article">
-                                  <div class="tree-row">
-                                    <span class="tree-spacer" aria-hidden="true"></span>
-                                    <a
-                                      class="tree-link tree-link--article"
-                                      href={article.url}
-                                      aria-current={article.url === activeArticle ? 'page' : undefined}
-                                    >
-                                      <span class="tree-number">{article.slug}</span>
-                                      <span class="tree-title">{article.title}</span>
-                                    </a>
-                                  </div>
-                                </li>
-                              ))}
-                            </ul>
                           </li>
-                        );
-                      })}
+                        )}
+                      </ul>
+                    </li>
+                  )}
 
-                      {section.directArticles.map((article) => (
-                        <li
-                          class:list={[
-                            'tree-item',
-                            'tree-item--article',
-                            'tree-item--direct',
-                            article.url === activeArticle && 'is-current-path',
-                          ]}
+                  {!currentSubsection && currentArticle && (
+                    <li class="tree-item tree-item--article tree-item--direct is-current-path">
+                      <div class="tree-row">
+                        <span class="tree-spacer" aria-hidden="true" />
+                        <a
+                          class="tree-link tree-link--article"
+                          href={currentArticle.url}
+                          aria-current="page"
                         >
-                          <div class="tree-row">
-                            <span class="tree-spacer" aria-hidden="true"></span>
-                            <a
-                              class="tree-link tree-link--article"
-                              href={article.url}
-                              aria-current={article.url === activeArticle ? 'page' : undefined}
-                            >
-                              <span class="tree-number">{article.slug}</span>
-                              <span class="tree-title">{article.title}</span>
-                            </a>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+                          <span class="tree-number">{currentArticle.slug}</span>
+                          <span class="tree-title">{currentArticle.title}</span>
+                        </a>
+                      </div>
+                    </li>
+                  )}
+                </ul>
+              </li>
+            )}
+          </ul>
         </li>
       );
     })}
   </ul>
 </nav>
 
-<script is:inline>
-  (() => {
-    const tree = document.querySelector('[data-ai-tree]');
-    if (!tree) return;
-
-    const OPEN_KEY = 'iopanda.aiTree.open';
-    const SCROLL_KEY = 'iopanda.aiTree.scroll';
-    const scroller = tree.closest('.ai-sidebar') || tree;
-    let saved = {};
-
-    try {
-      saved = JSON.parse(localStorage.getItem(OPEN_KEY) || '{}') || {};
-    } catch (_) {
-      saved = {};
-    }
-
-    function persist() {
-      try {
-        localStorage.setItem(OPEN_KEY, JSON.stringify(saved));
-      } catch (_) {
-        /* localStorage 不可用时仅保留当前会话状态 */
-      }
-    }
-
-    function apply(item, open) {
-      const toggle = item.querySelector(':scope > .tree-row > .tree-toggle');
-      const children = item.querySelector(':scope > .tree-children');
-      if (!toggle || !children) return;
-
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute(
-        'aria-label',
-        `${open ? '收起' : '展开'} ${item.getAttribute('data-node-title') || ''}`
-      );
-      children.hidden = !open;
-      item.classList.toggle('is-open', open);
-    }
-
-    tree.querySelectorAll('[data-node-key]').forEach((item) => {
-      const toggle = item.querySelector(':scope > .tree-row > .tree-toggle');
-      const children = item.querySelector(':scope > .tree-children');
-      if (!toggle || !children) return;
-
-      const key = item.getAttribute('data-node-key');
-      const currentPath = item.getAttribute('data-current-path') === 'true';
-      const serverOpen = toggle.getAttribute('aria-expanded') === 'true';
-      const open = currentPath || (key in saved ? saved[key] === true : serverOpen);
-
-      apply(item, open);
-
-      toggle.addEventListener('click', () => {
-        const next = toggle.getAttribute('aria-expanded') !== 'true';
-        apply(item, next);
-        saved[key] = next;
-        persist();
-      });
-    });
-
-    // 恢复上次的滚动位置（折叠状态恢复后再定位）。
-    let scrollTop = 0;
-    try {
-      scrollTop = Number(localStorage.getItem(SCROLL_KEY) || 0) || 0;
-    } catch (_) {
-      scrollTop = 0;
-    }
-    if (scrollTop > 0) {
-      requestAnimationFrame(() => {
-        scroller.scrollTop = scrollTop;
-      });
-    }
-
-    let scrollTimer;
-    scroller.addEventListener(
-      'scroll',
-      () => {
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(() => {
-          try {
-            localStorage.setItem(SCROLL_KEY, String(scroller.scrollTop));
-          } catch (_) {
-            /* ignore */
-          }
-        }, 150);
-      },
-      { passive: true }
-    );
-  })();
-</script>
+<script is:inline src="/ai-tree.js" defer></script>

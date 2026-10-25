@@ -2,9 +2,9 @@
 title: "TensorRT-LLM 与 vLLM、SGLang、llama.cpp、Triton 的深度对比"
 number: "03.04.03.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 4
-sectionTitle: "Inference and Serving Frameworks"
+sectionTitle: "推理与服务框架"
 subsection: 3
 subsectionTitle: "TensorRT-LLM"
 group: "3.10.3.4.3 TensorRT-LLM"

@@ -2,9 +2,9 @@
 title: "与 LiteLLM、Envoy AI Gateway、LocalAI 的竞品对比"
 number: "04.01.03.05"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 1
-sectionTitle: "Model Gateways and Routing"
+sectionTitle: "模型网关与路由"
 subsection: 3
 subsectionTitle: "Apache APISIX"
 group: "03 Apache APISIX"

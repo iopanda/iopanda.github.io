@@ -2,9 +2,9 @@
 title: "文档知识、Agents、Model Router与部署能力"
 number: "04.03.05.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 3
-sectionTitle: "Application Platforms and Workflows"
+sectionTitle: "应用平台与工作流"
 subsection: 5
 subsectionTitle: "AnythingLLM"
 group: "05 AnythingLLM"

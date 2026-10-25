@@ -2,9 +2,9 @@
 title: "backfill、retry、data pipeline 与批处理思维"
 number: "03.06.02.04"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 6
-sectionTitle: "Workflow Orchestration Frameworks"
+sectionTitle: "工作流编排框架"
 subsection: 2
 subsectionTitle: "Apache Airflow"
 group: "3.10.3.6.2 Apache Airflow"

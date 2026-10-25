@@ -2,9 +2,9 @@
 title: "MessagesState、ToolNode 与 create_react_agent"
 number: "03.01.01.04"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 1
 subsectionTitle: "LangGraph"
 group: "01 LangGraph"

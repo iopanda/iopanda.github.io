@@ -2,9 +2,9 @@
 title: "Realtime、Examples、Evals 与多 Agent 形态"
 number: "03.01.05.05"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 5
 subsectionTitle: "PydanticAI"
 group: "05 PydanticAI"

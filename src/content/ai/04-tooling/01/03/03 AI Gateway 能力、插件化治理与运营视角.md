@@ -2,9 +2,9 @@
 title: "AI Gateway 能力、插件化治理与运营视角"
 number: "04.01.03.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 1
-sectionTitle: "Model Gateways and Routing"
+sectionTitle: "模型网关与路由"
 subsection: 3
 subsectionTitle: "Apache APISIX"
 group: "03 Apache APISIX"

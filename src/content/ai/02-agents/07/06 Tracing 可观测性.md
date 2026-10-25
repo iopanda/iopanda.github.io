@@ -2,9 +2,9 @@
 title: "Tracing 可观测性"
 number: "02.07.06"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 7
-sectionTitle: "Evaluation and Observability"
+sectionTitle: "评估与可观测性"
 group: ""
 created: 2026-09-03 05:20
 author: "iopanda"

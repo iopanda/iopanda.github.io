@@ -2,9 +2,9 @@
 title: "Workflow、Knowledge Pipeline、LLMOps 与部署能力"
 number: "04.03.01.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 3
-sectionTitle: "Application Platforms and Workflows"
+sectionTitle: "应用平台与工作流"
 subsection: 1
 subsectionTitle: "Dify"
 group: "01 Dify"

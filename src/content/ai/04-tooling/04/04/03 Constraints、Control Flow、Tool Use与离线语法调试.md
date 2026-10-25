@@ -2,9 +2,9 @@
 title: "Constraints、Control Flow、Tool Use与离线语法调试"
 number: "04.04.04.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 4
-sectionTitle: "Prompt Management"
+sectionTitle: "提示管理"
 subsection: 4
 subsectionTitle: "Guidance"
 group: "04 Guidance"

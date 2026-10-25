@@ -2,9 +2,9 @@
 title: "Function Calling 原理"
 number: "02.04.02"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 4
-sectionTitle: "Tool Use and Protocols"
+sectionTitle: "工具调用与协议"
 group: ""
 created: 2026-09-03 04:00
 author: "iopanda"

@@ -2,9 +2,9 @@
 title: "真实组织案例：Volvo Cars、ETS与若干官网公开企业客户"
 number: "04.03.01.06"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 3
-sectionTitle: "Application Platforms and Workflows"
+sectionTitle: "应用平台与工作流"
 subsection: 1
 subsectionTitle: "Dify"
 group: "01 Dify"

@@ -2,9 +2,9 @@
 title: "LLaMA-Factory 与 PEFT、TRL、Unsloth、Axolotl 的深度对比"
 number: "03.03.01.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 3
-sectionTitle: "Training and Fine-tuning Frameworks"
+sectionTitle: "训练与微调框架"
 subsection: 1
 subsectionTitle: "LLaMA-Factory"
 group: "01 LLaMA-Factory"

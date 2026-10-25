@@ -2,9 +2,9 @@
 title: "课程助教 Agent 的 Unsloth 架构案例"
 number: "03.03.02.06"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 3
-sectionTitle: "Training and Fine-tuning Frameworks"
+sectionTitle: "训练与微调框架"
 subsection: 2
 subsectionTitle: "Unsloth"
 group: "02 Unsloth"

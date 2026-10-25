@@ -2,11 +2,11 @@
 title: "Retrieval Framework 选型方法论"
 number: "03.02.06.02"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 6
-subsectionTitle: "RAG Framework 选型矩阵"
+subsectionTitle: "RAG 框架选型矩阵"
 group: "06 RAG Framework 选型矩阵"
 created: 2026-09-09 13:00
 author: "iopanda"

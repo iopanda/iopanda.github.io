@@ -2,9 +2,9 @@
 title: "课程助教 Agent 的 Prefect 架构案例"
 number: "03.06.03.06"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 6
-sectionTitle: "Workflow Orchestration Frameworks"
+sectionTitle: "工作流编排框架"
 subsection: 3
 subsectionTitle: "Prefect"
 group: "3.10.3.6.3 Prefect"

@@ -2,9 +2,9 @@
 title: "Agent 间通信与协议"
 number: "02.06.05"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 6
-sectionTitle: "Multi-Agent Systems"
+sectionTitle: "多 Agent 系统"
 group: ""
 created: 2026-09-03 05:15
 author: "iopanda"

@@ -2,9 +2,9 @@
 title: "产品定位、RAG 专用视角与适用场景"
 number: "04.02.05.02"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 2
-sectionTitle: "Observability and Evaluation"
+sectionTitle: "可观测性与评估"
 subsection: 5
 subsectionTitle: "Ragas"
 group: "05 Ragas"

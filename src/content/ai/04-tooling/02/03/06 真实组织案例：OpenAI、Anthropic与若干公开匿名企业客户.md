@@ -2,9 +2,9 @@
 title: "真实组织案例：OpenAI、Anthropic与若干公开匿名企业客户"
 number: "04.02.03.06"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 2
-sectionTitle: "Observability and Evaluation"
+sectionTitle: "可观测性与评估"
 subsection: 3
 subsectionTitle: "Promptfoo"
 group: "03 Promptfoo"

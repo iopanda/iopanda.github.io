@@ -2,9 +2,9 @@
 title: "Parsing、Chunking、Indexing 与 Knowledge Pipeline"
 number: "03.02.03.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 3
 subsectionTitle: "RAGFlow"
 group: "03 RAGFlow"

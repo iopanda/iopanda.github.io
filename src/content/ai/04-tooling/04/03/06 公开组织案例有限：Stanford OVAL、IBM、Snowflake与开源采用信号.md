@@ -2,9 +2,9 @@
 title: "公开组织案例有限：Stanford OVAL、IBM、Snowflake与开源采用信号"
 number: "04.04.03.06"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 4
-sectionTitle: "Prompt Management"
+sectionTitle: "提示管理"
 subsection: 3
 subsectionTitle: "DSPy"
 group: "03 DSPy"

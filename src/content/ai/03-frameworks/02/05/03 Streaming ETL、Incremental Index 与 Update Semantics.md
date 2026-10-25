@@ -2,9 +2,9 @@
 title: "Streaming ETL、Incremental Index 与 Update Semantics"
 number: "03.02.05.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 5
 subsectionTitle: "Pathway"
 group: "05 Pathway"

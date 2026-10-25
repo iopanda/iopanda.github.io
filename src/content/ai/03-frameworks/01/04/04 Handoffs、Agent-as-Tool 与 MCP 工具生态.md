@@ -2,9 +2,9 @@
 title: "Handoffs、Agent-as-Tool 与 MCP 工具生态"
 number: "03.01.04.04"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 4
 subsectionTitle: "OpenAI Agents SDK"
 group: "04 OpenAI Agents SDK"

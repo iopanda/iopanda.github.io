@@ -2,9 +2,9 @@
 title: "SFT、DPO、PPO、Reward Modeling 的统一视角"
 number: "03.03.04.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 3
-sectionTitle: "Training and Fine-tuning Frameworks"
+sectionTitle: "训练与微调框架"
 subsection: 4
 subsectionTitle: "TRL"
 group: "04 TRL"

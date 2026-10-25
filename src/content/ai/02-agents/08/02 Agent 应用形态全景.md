@@ -2,9 +2,9 @@
 title: "Agent 应用形态全景"
 number: "02.08.02"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 8
-sectionTitle: "Applications and Case Studies"
+sectionTitle: "应用与案例研究"
 group: ""
 created: 2026-09-03 05:00
 author: "iopanda"

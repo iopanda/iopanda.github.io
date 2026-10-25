@@ -2,9 +2,9 @@
 title: "Tools、Capabilities、Usage Limits 与取消语义"
 number: "03.01.05.04"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 5
 subsectionTitle: "PydanticAI"
 group: "05 PydanticAI"

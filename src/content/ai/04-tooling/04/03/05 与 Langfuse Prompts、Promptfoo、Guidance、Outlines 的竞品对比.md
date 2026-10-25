@@ -2,9 +2,9 @@
 title: "与 Langfuse Prompts、Promptfoo、Guidance、Outlines 的竞品对比"
 number: "04.04.03.05"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 4
-sectionTitle: "Prompt Management"
+sectionTitle: "提示管理"
 subsection: 3
 subsectionTitle: "DSPy"
 group: "03 DSPy"

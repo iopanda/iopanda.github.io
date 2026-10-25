@@ -2,9 +2,9 @@
 title: "与 Dify、n8n、Langflow、AnythingLLM 的竞品对比"
 number: "04.03.04.05"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 3
-sectionTitle: "Application Platforms and Workflows"
+sectionTitle: "应用平台与工作流"
 subsection: 4
 subsectionTitle: "Open WebUI"
 group: "04 Open WebUI"

@@ -2,9 +2,9 @@
 title: "真实组织案例：Canva、Khan Academy、Merck、SumUp、Hugging Face、Cresta"
 number: "04.02.01.06"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 2
-sectionTitle: "Observability and Evaluation"
+sectionTitle: "可观测性与评估"
 subsection: 1
 subsectionTitle: "Langfuse"
 group: "01 Langfuse"

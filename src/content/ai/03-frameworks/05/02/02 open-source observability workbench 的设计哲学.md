@@ -2,9 +2,9 @@
 title: "open-source observability workbench 的设计哲学"
 number: "03.05.02.02"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 5
-sectionTitle: "Evaluation and Observability Frameworks"
+sectionTitle: "评估与可观测性框架"
 subsection: 2
 subsectionTitle: "Phoenix"
 group: "3.10.3.5.2 Phoenix"

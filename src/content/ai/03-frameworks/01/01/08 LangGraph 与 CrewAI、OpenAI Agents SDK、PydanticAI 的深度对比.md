@@ -2,9 +2,9 @@
 title: "LangGraph 与 CrewAI、OpenAI Agents SDK、PydanticAI 的深度对比"
 number: "03.01.01.08"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 1
 subsectionTitle: "LangGraph"
 group: "01 LangGraph"

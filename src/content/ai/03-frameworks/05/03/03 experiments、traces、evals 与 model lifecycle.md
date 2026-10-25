@@ -2,9 +2,9 @@
 title: "experiments、traces、evals 与 model lifecycle"
 number: "03.05.03.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 5
-sectionTitle: "Evaluation and Observability Frameworks"
+sectionTitle: "评估与可观测性框架"
 subsection: 3
 subsectionTitle: "MLflow"
 group: "3.10.3.5.3 MLflow"

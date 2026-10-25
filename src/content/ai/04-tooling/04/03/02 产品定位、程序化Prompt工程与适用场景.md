@@ -2,9 +2,9 @@
 title: "产品定位、程序化Prompt工程与适用场景"
 number: "04.04.03.02"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 4
-sectionTitle: "Prompt Management"
+sectionTitle: "提示管理"
 subsection: 3
 subsectionTitle: "DSPy"
 group: "03 DSPy"

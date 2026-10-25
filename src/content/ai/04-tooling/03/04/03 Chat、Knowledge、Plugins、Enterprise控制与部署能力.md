@@ -2,9 +2,9 @@
 title: "Chat、Knowledge、Plugins、Enterprise控制与部署能力"
 number: "04.03.04.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 3
-sectionTitle: "Application Platforms and Workflows"
+sectionTitle: "应用平台与工作流"
 subsection: 4
 subsectionTitle: "Open WebUI"
 group: "04 Open WebUI"

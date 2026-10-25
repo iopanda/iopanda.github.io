@@ -2,9 +2,9 @@
 title: "最小 ReAct Agent 实战"
 number: "02.01.06"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 1
-sectionTitle: "Foundations"
+sectionTitle: "基础"
 group: ""
 created: 2026-09-03 02:30
 author: "iopanda"

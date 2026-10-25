@@ -2,9 +2,9 @@
 title: "Evals、Assertions、Red Teaming 与 CI-CD"
 number: "04.02.03.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 2
-sectionTitle: "Observability and Evaluation"
+sectionTitle: "可观测性与评估"
 subsection: 3
 subsectionTitle: "Promptfoo"
 group: "03 Promptfoo"

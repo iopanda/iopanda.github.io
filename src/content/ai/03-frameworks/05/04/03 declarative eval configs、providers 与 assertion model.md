@@ -2,9 +2,9 @@
 title: "declarative eval configs、providers 与 assertion model"
 number: "03.05.04.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 5
-sectionTitle: "Evaluation and Observability Frameworks"
+sectionTitle: "评估与可观测性框架"
 subsection: 4
 subsectionTitle: "promptfoo"
 group: "3.10.3.5.4 promptfoo"

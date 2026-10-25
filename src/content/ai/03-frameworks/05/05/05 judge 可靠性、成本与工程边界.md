@@ -2,9 +2,9 @@
 title: "judge 可靠性、成本与工程边界"
 number: "03.05.05.05"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 5
-sectionTitle: "Evaluation and Observability Frameworks"
+sectionTitle: "评估与可观测性框架"
 subsection: 5
 subsectionTitle: "DeepEval"
 group: "3.10.3.5.5 DeepEval"

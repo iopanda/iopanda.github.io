@@ -2,9 +2,9 @@
 title: "本地推理与 vLLM"
 number: "01.04.04"
 chapter: 1
-chapterTitle: "Models"
+chapterTitle: "模型"
 section: 4
-sectionTitle: "Inference and Deployment"
+sectionTitle: "推理与部署"
 group: ""
 created: 2026-09-02 23:35
 author: "iopanda"

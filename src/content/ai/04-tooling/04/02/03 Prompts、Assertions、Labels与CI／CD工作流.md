@@ -2,9 +2,9 @@
 title: "Prompts、Assertions、Labels与CI/CD工作流"
 number: "04.04.02.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 4
-sectionTitle: "Prompt Management"
+sectionTitle: "提示管理"
 subsection: 2
 subsectionTitle: "Promptfoo"
 group: "02 Promptfoo"

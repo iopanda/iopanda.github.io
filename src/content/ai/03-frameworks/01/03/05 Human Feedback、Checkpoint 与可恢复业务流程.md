@@ -2,9 +2,9 @@
 title: "Human Feedback、Checkpoint 与可恢复业务流程"
 number: "03.01.03.05"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 3
 subsectionTitle: "CrewAI"
 group: "03 CrewAI"

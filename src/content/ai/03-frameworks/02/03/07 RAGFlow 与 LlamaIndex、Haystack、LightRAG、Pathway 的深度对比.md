@@ -2,9 +2,9 @@
 title: "RAGFlow 与 LlamaIndex、Haystack、LightRAG、Pathway 的深度对比"
 number: "03.02.03.07"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 2
-sectionTitle: "RAG and Retrieval Frameworks"
+sectionTitle: "RAG 与检索框架"
 subsection: 3
 subsectionTitle: "RAGFlow"
 group: "03 RAGFlow"

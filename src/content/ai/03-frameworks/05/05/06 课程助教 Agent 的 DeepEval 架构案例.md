@@ -2,9 +2,9 @@
 title: "课程助教 Agent 的 DeepEval 架构案例"
 number: "03.05.05.06"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 5
-sectionTitle: "Evaluation and Observability Frameworks"
+sectionTitle: "评估与可观测性框架"
 subsection: 5
 subsectionTitle: "DeepEval"
 group: "3.10.3.5.5 DeepEval"

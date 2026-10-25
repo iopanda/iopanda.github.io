@@ -2,11 +2,11 @@
 title: "Workflow Framework 选型方法论"
 number: "03.06.06.02"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 6
-sectionTitle: "Workflow Orchestration Frameworks"
+sectionTitle: "工作流编排框架"
 subsection: 6
-subsectionTitle: "Workflow Framework 选型矩阵"
+subsectionTitle: "工作流框架选型矩阵"
 group: "3.10.3.6.6 Workflow Framework 选型矩阵"
 created: 2026-09-09 12:00
 author: "iopanda"

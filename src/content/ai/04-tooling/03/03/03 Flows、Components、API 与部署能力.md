@@ -2,9 +2,9 @@
 title: "Flows、Components、API 与部署能力"
 number: "04.03.03.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 3
-sectionTitle: "Application Platforms and Workflows"
+sectionTitle: "应用平台与工作流"
 subsection: 3
 subsectionTitle: "Langflow"
 group: "03 Langflow"

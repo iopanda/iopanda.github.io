@@ -2,9 +2,9 @@
 title: "与 DeepEval、Langfuse、Phoenix 的竞品对比"
 number: "04.02.05.05"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 2
-sectionTitle: "Observability and Evaluation"
+sectionTitle: "可观测性与评估"
 subsection: 5
 subsectionTitle: "Ragas"
 group: "05 Ragas"

@@ -2,9 +2,9 @@
 title: "GGUF、量化、CPU/GPU 后端与 portability"
 number: "03.04.04.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 4
-sectionTitle: "Inference and Serving Frameworks"
+sectionTitle: "推理与服务框架"
 subsection: 4
 subsectionTitle: "llama.cpp"
 group: "3.10.3.4.4 llama.cpp"

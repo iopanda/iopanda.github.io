@@ -2,7 +2,7 @@
 title: "unsloth"
 number: "05.01.09"
 chapter: 5
-chapterTitle: "Trending Projects"
+chapterTitle: "热门项目"
 section: 1
 sectionTitle: "2026-09"
 group: ""

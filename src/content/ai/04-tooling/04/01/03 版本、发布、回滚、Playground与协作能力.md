@@ -2,11 +2,11 @@
 title: "版本、发布、回滚、Playground与协作能力"
 number: "04.04.01.03"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 4
-sectionTitle: "Prompt Management"
+sectionTitle: "提示管理"
 subsection: 1
-subsectionTitle: "Langfuse Prompts"
+subsectionTitle: "Langfuse 提示管理"
 group: "01 Langfuse Prompts"
 created: 2026-09-03 22:20
 author: "iopanda"

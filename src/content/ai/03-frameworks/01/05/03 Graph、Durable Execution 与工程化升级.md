@@ -2,9 +2,9 @@
 title: "Graph、Durable Execution 与工程化升级"
 number: "03.01.05.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 5
 subsectionTitle: "PydanticAI"
 group: "05 PydanticAI"

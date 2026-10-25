@@ -2,9 +2,9 @@
 title: "Flows、持久化与业务自动化"
 number: "03.01.03.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 1
-sectionTitle: "Agent Frameworks"
+sectionTitle: "Agent 框架"
 subsection: 3
 subsectionTitle: "CrewAI"
 group: "03 CrewAI"

@@ -2,9 +2,9 @@
 title: "model repository、backend、batching 与 ensemble"
 number: "03.04.05.03"
 chapter: 3
-chapterTitle: "Frameworks"
+chapterTitle: "框架"
 section: 4
-sectionTitle: "Inference and Serving Frameworks"
+sectionTitle: "推理与服务框架"
 subsection: 5
 subsectionTitle: "Triton Inference Server"
 group: "3.10.3.4.5 Triton Inference Server"

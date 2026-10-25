@@ -2,9 +2,9 @@
 title: "代码 Agent 深度案例"
 number: "02.08.03"
 chapter: 2
-chapterTitle: "Agents"
+chapterTitle: "智能体"
 section: 8
-sectionTitle: "Applications and Case Studies"
+sectionTitle: "应用与案例研究"
 group: ""
 created: 2026-09-03 05:05
 author: "iopanda"

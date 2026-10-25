@@ -2,9 +2,9 @@
 title: "生态集成与公开实践：OpenCode、Claude Code、GitHub Actions、Flowise、AnythingLLM、Home Assistant"
 number: "04.01.04.06"
 chapter: 4
-chapterTitle: "Tooling"
+chapterTitle: "工具链"
 section: 1
-sectionTitle: "Model Gateways and Routing"
+sectionTitle: "模型网关与路由"
 subsection: 4
 subsectionTitle: "LocalAI"
 group: "04 LocalAI"

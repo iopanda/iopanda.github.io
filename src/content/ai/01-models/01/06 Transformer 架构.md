@@ -2,9 +2,9 @@
 title: "Transformer 架构"
 number: "01.01.06"
 chapter: 1
-chapterTitle: "Models"
+chapterTitle: "模型"
 section: 1
-sectionTitle: "Foundations"
+sectionTitle: "基础"
 group: ""
 created: 2026-09-02 16:20
 author: "iopanda"
