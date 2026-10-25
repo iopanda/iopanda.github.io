@@ -1,0 +1,62 @@
+---
+import type { AiChapter } from '../lib/ai';
+
+interface Props {
+  chapters: AiChapter[];
+  activeChapter?: string;
+  activeSection?: string;
+  activeArticle?: string;
+}
+
+const { chapters, activeChapter, activeSection, activeArticle } = Astro.props;
+---
+
+<nav class="ai-tree" aria-label="AI 专栏导航">
+  <a class="ai-tree-home" href="/ai/">AI 专栏</a>
+
+  <ul class="ai-tree-chapters">
+    {chapters.map((chapter) => (
+      <li class="ai-tree-chapter">
+        <a
+          href={chapter.url}
+          aria-current={chapter.dir === activeChapter && !activeSection ? 'page' : undefined}
+        >
+          <span class="ai-tree-number">{String(chapter.number).padStart(2, '0')}</span>
+          {chapter.title}
+        </a>
+
+        {chapter.dir === activeChapter && (
+          <ul class="ai-tree-sections">
+            {chapter.sections.map((section) => (
+              <li>
+                <a
+                  href={section.url}
+                  aria-current={section.dir === activeSection && !activeArticle ? 'page' : undefined}
+                >
+                  <span class="ai-tree-number">{section.dir}</span>
+                  {section.title}
+                </a>
+
+                {section.dir === activeSection && (
+                  <ul class="ai-tree-articles">
+                    {section.articles.map((article) => (
+                      <li>
+                        <a
+                          href={article.url}
+                          aria-current={article.url === activeArticle ? 'page' : undefined}
+                        >
+                          <span class="ai-tree-number">{article.slug}</span>
+                          {article.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>

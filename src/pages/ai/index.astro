@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAiChapters } from '../../lib/ai';
+
+const chapters = await getAiChapters();
+const totalSections = chapters.reduce((total, chapter) => total + chapter.sectionCount, 0);
+const totalArticles = chapters.reduce((total, chapter) => total + chapter.articleCount, 0);
+const description = `iopanda 的 AI 学习笔记：${chapters.length} 章、${totalSections} 节、${totalArticles} 篇文章，覆盖模型、Agent、框架、工具与趋势项目。`;
+---
+
+<BaseLayout title="AI 专栏" description={description}>
+  <section class="ai-hero">
+    <p class="eyebrow">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      AI Notes · 2026
+    </p>
+    <h1>AI 专栏</h1>
+    <p class="lede">
+      把关于 AI 的学习笔记整理成一条可走的路径：从模型基础，到 Agent、框架、工具，
+      最后落到正在发生的趋势项目。每一篇都保留原始编号，方便按章节顺序阅读。
+    </p>
+    <ul class="ai-stats">
+      <li><strong>{chapters.length}</strong> 章</li>
+      <li><strong>{totalSections}</strong> 节</li>
+      <li><strong>{totalArticles}</strong> 篇</li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="ai-chapters-title">
+    <div class="section-heading">
+      <h2 id="ai-chapters-title">章节</h2>
+      <span>Chapters</span>
+    </div>
+
+    <div class="ai-chapter-grid">
+      {chapters.map((chapter) => (
+        <a class="ai-chapter-card" href={chapter.url}>
+          <span class="ai-chapter-num" aria-hidden="true">
+            {String(chapter.number).padStart(2, '0')}
+          </span>
+          <h2>{chapter.title}</h2>
+          <p>{chapter.sectionCount} 节 · {chapter.articleCount} 篇</p>
+          <span class="ai-chapter-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

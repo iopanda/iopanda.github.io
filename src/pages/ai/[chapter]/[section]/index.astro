@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import AiTree from '../../../../components/AiTree.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import { getAiChapters } from '../../../../lib/ai';
+
+export async function getStaticPaths() {
+  const chapters = await getAiChapters();
+  return chapters.flatMap((chapter) =>
+    chapter.sections.map((section) => ({
+      params: { chapter: chapter.dir, section: section.dir },
+    }))
+  );
+}
+
+const chapters = await getAiChapters();
+const chapter = chapters.find((item) => item.dir === Astro.params.chapter);
+const section = chapter?.sections.find((item) => item.dir === Astro.params.section);
+
+if (!chapter || !section) {
+  throw new Error(`AI section not found: ${Astro.url.pathname}`);
+}
+
+const description = `${chapter.title} / ${section.title}：${section.articleCount} 篇文章，按编号排序。`;
+---
+
+<BaseLayout title={`${section.title} · ${chapter.title}`} description={description}>
+  <div class="ai-layout">
+    <aside class="ai-sidebar">
+      <AiTree
+        chapters={chapters}
+        activeChapter={chapter.dir}
+        activeSection={section.dir}
+      />
+    </aside>
+
+    <div class="ai-main">
+      <Breadcrumbs
+        items={[
+          { label: 'AI', href: '/ai/' },
+          { label: chapter.title, href: chapter.url },
+          { label: section.title },
+        ]}
+      />
+
+      <header class="ai-index-header">
+        <p class="eyebrow">
+          Chapter {String(chapter.number).padStart(2, '0')} · Section {section.dir}
+        </p>
+        <h1>{section.title}</h1>
+        <p class="lede">{section.articleCount} 篇文章，按编号排序。</p>
+      </header>
+
+      <ol class="ai-article-list">
+        {section.articles.map((article) => (
+          <li>
+            <a href={article.url}>
+              <span class="num">{article.number}</span>
+              <span>{article.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</BaseLayout>
