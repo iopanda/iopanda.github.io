@@ -343,32 +343,45 @@ main {
   line-height: 1.95;
 }
 
-.home-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.85rem;
-  margin-top: 2.5rem;
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+.home-side-nav {
+  margin-top: 2.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--hairline);
 }
 
-.home-links a {
+.home-linklist {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.home-linklist a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.1em;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.18s ease;
 }
 
-.home-links a:hover,
-.home-links a:focus-visible {
-  color: var(--accent);
+.home-linklist a::before {
+  content: '→';
+  color: var(--faint);
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
-.home-links .sep {
-  opacity: 0.5;
+.home-linklist a:hover,
+.home-linklist a:focus-visible {
+  color: var(--ink);
+}
+
+.home-linklist a:hover::before,
+.home-linklist a:focus-visible::before {
+  color: var(--accent);
+  transform: translateX(2px);
 }
 
 /* ---------- 区块 ---------- */
@@ -1132,8 +1145,11 @@ main {
 .home-side {
   position: sticky;
   top: calc(var(--bar) + 3.5rem);
+  max-height: calc(100vh - var(--bar) - 6rem);
+  overflow-y: auto;
   padding-left: 1rem;
   border-left: 1px solid var(--hairline);
+  scrollbar-width: thin;
 }
 
 .home-side .section {

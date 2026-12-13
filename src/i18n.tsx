@@ -33,6 +33,7 @@ type Strings = {
   intro: [string, string];
   introTail: { lead: string; mid: string; tail: string };
   homeLinks: { writing: string; making: string; code: string; ai: string };
+  siteMap: string;
   latest: string;
   works: string;
   viewAll: string;
@@ -108,6 +109,7 @@ export const strings: Record<Locale, Strings> = {
     ],
     introTail: { lead: '更系统的记录收在', mid: '，动手做的东西放在', tail: '。' },
     homeLinks: { writing: '手记', making: '造物', code: '源码', ai: 'AI 基础' },
+    siteMap: '站点地图',
     latest: '最新手记',
     works: '造物',
     viewAll: '全部',
@@ -198,6 +200,7 @@ export const strings: Record<Locale, Strings> = {
     ],
     introTail: { lead: 'Longer notes live in ', mid: ', and the things I make in ', tail: '.' },
     homeLinks: { writing: 'Writing', making: 'Making', code: 'Code', ai: 'AI basics' },
+    siteMap: 'Site map',
     latest: 'Latest notes',
     works: 'Making',
     viewAll: 'All',

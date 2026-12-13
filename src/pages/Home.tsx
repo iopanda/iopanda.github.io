@@ -89,31 +89,6 @@ export default function Home() {
             </p>
           </div>
 
-          <ul className="home-links">
-            <li>
-              <Link to={localize('/blog', locale)}>{t.homeLinks.writing}</Link>
-            </li>
-            <li className="sep" aria-hidden="true">
-              ·
-            </li>
-            <li>
-              <Link to={localize('/projects', locale)}>{t.homeLinks.making}</Link>
-            </li>
-            <li className="sep" aria-hidden="true">
-              ·
-            </li>
-            <li>
-              <a href={site.links.github} target="_blank" rel="noreferrer">
-                {t.homeLinks.code}
-              </a>
-            </li>
-            <li className="sep" aria-hidden="true">
-              ·
-            </li>
-            <li>
-              <Link to={`${localize('/blog', locale)}?c=ai-basics`}>{t.homeLinks.ai}</Link>
-            </li>
-          </ul>
 
           <section className="section" aria-labelledby="latest">
             <div className="section-head">
@@ -185,6 +160,28 @@ export default function Home() {
                 />
               </Link>
             </section>
+
+            <nav className="home-side-nav" aria-labelledby="site-map">
+              <h2 className="section-label" id="site-map">
+                {t.siteMap}
+              </h2>
+              <ul className="home-linklist">
+                <li>
+                  <Link to={localize('/blog', locale)}>{t.homeLinks.writing}</Link>
+                </li>
+                <li>
+                  <Link to={localize('/projects', locale)}>{t.homeLinks.making}</Link>
+                </li>
+                <li>
+                  <a href={site.links.github} target="_blank" rel="noreferrer">
+                    {t.homeLinks.code}
+                  </a>
+                </li>
+                <li>
+                  <Link to={`${localize('/blog', locale)}?c=ai-basics`}>{t.homeLinks.ai}</Link>
+                </li>
+              </ul>
+            </nav>
         </aside>
       </div>
     </>
