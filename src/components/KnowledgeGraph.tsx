@@ -133,6 +133,7 @@ export default function KnowledgeGraph({
         muted: read('--muted'),
         accent: read('--accent'),
         hairline: read('--hairline'),
+        edge: read('--edge'),
         panel: read('--panel'),
       };
     };
@@ -285,10 +286,11 @@ export default function KnowledgeGraph({
       for (const edge of edges) {
         const lit = hover !== null && (edge.a === hover || edge.b === hover);
         const dim = hover !== null && !lit;
-        ctx.strokeStyle = lit ? color.accent : color.hairline;
+        // 静息态的线要能看见：颜色本身带足不透明度，再乘一层透明度
+        ctx.strokeStyle = lit ? color.accent : color.edge;
         // 连线粗细跟着权重走：连到中心节点、或两端都不止一条线的更粗更实
-        ctx.globalAlpha = dim ? 0.1 : lit ? 0.9 : 0.3 + Math.min(0.3, edge.w * 0.08);
-        ctx.lineWidth = (lit ? 1.5 : 0.6 + edge.w * 0.28) / view.zoom;
+        ctx.globalAlpha = dim ? 0.16 : lit ? 1 : 0.85;
+        ctx.lineWidth = (lit ? 1.7 : 0.9 + edge.w * 0.3) / view.zoom;
         ctx.beginPath();
         ctx.moveTo(edge.a.x, edge.a.y);
         ctx.lineTo(edge.b.x, edge.b.y);
