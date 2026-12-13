@@ -29,63 +29,70 @@ export default function Blog() {
         </p>
       </header>
 
-      <div className="tabs" role="tablist" aria-label="文章分类">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={active === null}
-          className={active === null ? 'tab is-active' : 'tab'}
-          onClick={() => setParams({}, { replace: true })}
-        >
-          全部
-          <span className="tab-count">{posts.length}</span>
-        </button>
-        {categories.map((category) => {
-          const count = grouped.get(category.slug)?.length ?? 0;
-          return (
+      <div className="blog-layout">
+        <aside className="blog-side">
+          <p className="side-label">分类</p>
+          <div className="tabs" role="tablist" aria-label="文章分类">
             <button
-              key={category.slug}
               type="button"
               role="tab"
-              aria-selected={active === category.slug}
-              className={active === category.slug ? 'tab is-active' : 'tab'}
-              onClick={() => setParams({ c: category.slug }, { replace: true })}
+              aria-selected={active === null}
+              className={active === null ? 'tab is-active' : 'tab'}
+              onClick={() => setParams({}, { replace: true })}
             >
-              {category.name}
-              <span className="tab-count">{count}</span>
+              全部
+              <span className="tab-count">{posts.length}</span>
             </button>
-          );
-        })}
-      </div>
+            {categories.map((category) => {
+              const count = grouped.get(category.slug)?.length ?? 0;
+              return (
+                <button
+                  key={category.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={active === category.slug}
+                  className={active === category.slug ? 'tab is-active' : 'tab'}
+                  onClick={() => setParams({ c: category.slug }, { replace: true })}
+                >
+                  {category.name}
+                  <span className="tab-count">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </aside>
 
-      {trimmed.length === 0 ? (
-        <p className="empty">这个类别还没有文章。</p>
-      ) : (
-        <div className="groups">
-          {trimmed.map(({ category, items }) => (
-            <section key={category.slug} className="group">
-              <header className="group-head">
-                <h2>{category.name}</h2>
-                <p>{category.blurb}</p>
-              </header>
-              <ul className="post-list">
-                {items.map((post) => (
-                  <li key={post.slug} className="post-row">
-                    <Link to={`/blog/${post.slug}`} className="post-link">
-                      <span className="post-title">{post.title}</span>
-                      <span className="post-stamp">
-                        <span className="post-date">{formatDate(post.date)}</span>
-                        <span className="post-min">{post.readingMinutes} 分钟</span>
-                      </span>
-                      {post.summary ? <span className="post-summary">{post.summary}</span> : null}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+        <div className="blog-main">
+          {trimmed.length === 0 ? (
+            <p className="empty">这个类别还没有文章。</p>
+          ) : (
+            <div className="groups">
+              {trimmed.map(({ category, items }) => (
+                <section key={category.slug} className="group">
+                  <header className="group-head">
+                    <h2>{category.name}</h2>
+                    <p>{category.blurb}</p>
+                  </header>
+                  <ul className="post-list">
+                    {items.map((post) => (
+                      <li key={post.slug} className="post-row">
+                        <Link to={`/blog/${post.slug}`} className="post-link">
+                          <span className="post-title">{post.title}</span>
+                          <span className="post-stamp">
+                            <span className="post-date">{formatDate(post.date)}</span>
+                            <span className="post-min">{post.readingMinutes} 分钟</span>
+                          </span>
+                          {post.summary ? <span className="post-summary">{post.summary}</span> : null}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }
