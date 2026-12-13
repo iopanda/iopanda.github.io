@@ -1,11 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { postFor, postsFor } from '../content/posts';
 import { formatDate, localize, switchLocalePath, useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
+import { collectHeadings } from '../lib/toc';
+import Toc from '../components/Toc';
 
 export default function BlogPost() {
   const locale = useLocale();
@@ -15,10 +17,26 @@ export default function BlogPost() {
   const list = postsFor(locale);
   usePageMeta(post?.title ?? t.post.missing.title, post?.summary);
 
+  const headings = useMemo(() => (post ? collectHeadings(post.body) : []), [post]);
+
   // 换文章时把滚动位置重置到标题
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [slug]);
+
+  // 给正文的 h2 / h3 补上 id，目录靠它跳转（顺序与 collectHeadings 一致）
+  useEffect(() => {
+    const elements = document.querySelectorAll<HTMLElement>('.prose h2, .prose h3');
+    elements.forEach((element, index) => {
+      const item = headings[index];
+      if (item) element.id = item.id;
+    });
+
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (!hash) return;
+    const target = document.getElementById(hash);
+    if (target) target.scrollIntoView({ block: 'start' });
+  }, [headings]);
 
   if (!post) {
     return (
@@ -45,7 +63,7 @@ export default function BlogPost() {
   const base = localize('/blog', locale);
 
   return (
-    <div className="frame">
+    <div className="frame article-frame">
       <div className="col">
         <article lang={post.translated ? undefined : 'zh-CN'}>
           <header className="article-head">
@@ -103,6 +121,8 @@ export default function BlogPost() {
           ) : null}
         </nav>
       </div>
+
+      <Toc items={headings} />
     </div>
   );
 }

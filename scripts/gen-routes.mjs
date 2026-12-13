@@ -24,6 +24,10 @@ const LOCALES = [
       title: '造物',
       description: '自己写的开源项目：每个解决一个具体问题，附仓库与截图。',
     },
+    graph: {
+      title: '图谱',
+      description: '手记、分类与标签连成一张可拖动、可缩放的知识图谱。',
+    },
     home: {
       description: '在东京做后端与基础设施。这里记录读过、写过、以及想明白的。',
     },
@@ -41,6 +45,10 @@ const LOCALES = [
     projects: {
       title: 'Making',
       description: 'Open-source tools I wrote: each solves one concrete problem, with repo and screenshot.',
+    },
+    graph: {
+      title: 'Graph',
+      description: 'Notes, categories and tags linked into one draggable, zoomable graph.',
     },
     home: {
       description: 'Backend and infrastructure in Tokyo. Notes on what I read, what I build, and what clicked.',
@@ -122,6 +130,12 @@ function routesFor(locale) {
       title: locale.projects.title,
       type: 'website',
       description: locale.projects.description,
+    },
+    {
+      path: `${prefix}/graph`,
+      title: locale.graph.title,
+      type: 'website',
+      description: locale.graph.description,
     },
     ...list.map((post) => ({
       path: `${prefix}/blog/${post.slug}`,

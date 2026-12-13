@@ -32,12 +32,17 @@ src/
     posts/zh/*.md         # 中文文章，一个文件一篇
     posts/en/*.md         # 英文文章，同名 slug 视为同一篇的译文
     projects.ts           # 开源项目数据（tagline / description 分语言）
+  lib/
+    meta.ts               # 设置 title / description / og 等（按语言前缀取路由）
+    toc.ts                # 从 Markdown 里抽 h2/h3，生成锚点 id
   components/
     Layout.tsx            # 顶栏、页脚仪表盘（位置 / 时间 / 代码 / 内容 + 主题开关）
     DotGrid.tsx           # 全屏点阵背景（鼠标靠近时被推开）
     MatrixOverlay.tsx     # 彩蛋：全屏字符雨
     Row.tsx               # 列表行（箭头 + 标题 + 右侧元信息）
-  pages/                  # Home / Blog / BlogPost / Projects / NotFound
+    Toc.tsx               # 文章右侧目录（滚动高亮 + 点击跳转）
+    KnowledgeGraph.tsx    # 知识图谱 canvas（力导向、拖动、缩放、悬停高亮）
+  pages/                  # Home / Blog / BlogPost / Projects / Graph / NotFound
   styles/global.css       # 设计令牌与全部样式
 public/
   media/projects/*        # 项目截图
@@ -57,6 +62,8 @@ scripts/
 - **点阵背景**：`DotGrid.tsx` 用一张全屏 canvas 画 26px 间距的点，鼠标附近被推开再弹回；颜色读 `--dot`，切换主题时用 `MutationObserver` 重绘。
 - **页脚仪表盘**：位置、东京时间（`Asia/Tokyo`，30 秒刷新）、GitHub、内容数量，外加版本号 `Rev <git sha>`（构建时由 `vite.config.ts` 注入 `__GIT_SHA__`）。
 - **对比度**：正文 `#3c3c3c` / `#d7d7d7`，次要文字亮色 `#6b6b6b`、暗色 `#919191`，均 ≥ 4.5:1。
+- **文章目录**：正文 600px 右侧留一条 200px 的窄栏（`justify-content: space-between` 顶到内容右缘），`Toc.tsx` 解析 h2/h3、补锚点、滚动时高亮当前节；窄于 1120px 自动收起。
+- **知识图谱**：`/graph` 把「手记—分类—标签」连成一张图，数据完全来自 frontmatter，不额外维护。`KnowledgeGraph.tsx` 是手写的力导向：斥力按画布长宽比做各向异性、弹簧沿边、拖节点、拖背景平移、滚轮缩放、悬停高亮邻居并可点进文章；主题切换时从 CSS 变量重读颜色。
 
 改版时只需要动 `src/styles/global.css` 顶部的变量：`--accent` 换主色，`--col` 改列宽，`--text-prose` 改正文字号。
 
@@ -98,6 +105,7 @@ draft: false
 - `date` 必须是 `YYYY-MM-DD`，列表按它倒序。
 - `draft: true` 的文章不会出现在站点上，方便先写一半。
 - 分类的 slug 与顺序在 `src/site.config.ts` 的 `categories`，两种语言的名字与说明在 `src/i18n.tsx`。
+- `tags` 会变成知识图谱里的标签节点（`/graph`）。小写后相同的标签合并成一个节点，所以 `RAG` 和 `rag` 会连在一起；分类则是一个大节点，文章连到自己的分类。
 
 ### 3. 加开源项目
 
@@ -146,7 +154,7 @@ draft: false
 
 ## 构建产物里的静态路由
 
-`npm run build` 结束后会跑 `scripts/gen-routes.mjs`，为两种语言的每个页面各写一份 `.html`（例如 `blog.html`、`blog/<slug>.html`、`en/blog.html`、`en/blog/<slug>.html`），head 里带好 `<html lang>`、title / description、canonical、`hreflang`（zh-CN / en / x-default）、`og:locale` 与 `og.png`。GitHub Pages 会用它们响应无扩展名路径，所以深链接是 200 而不是 404，分享到聊天工具也有正确语言的标题和预览图。
+`npm run build` 结束后会跑 `scripts/gen-routes.mjs`，为两种语言的每个页面各写一份 `.html`（例如 `blog.html`、`blog/<slug>.html`、`graph.html`、`en/graph.html`、`en/blog/<slug>.html`），head 里带好 `<html lang>`、title / description、canonical、`hreflang`（zh-CN / en / x-default）、`og:locale` 与 `og.png`。GitHub Pages 会用它们响应无扩展名路径，所以深链接是 200 而不是 404，分享到聊天工具也有正确语言的标题和预览图。
 
 分享图模板在 `scripts/og.html`，改了之后用 Chrome 重新截一张：
 

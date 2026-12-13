@@ -185,7 +185,13 @@ export default function Layout() {
             >
               {t.nav.projects}
             </NavLink>
-            <a href={site.links.github} target="_blank" rel="noreferrer">
+            <NavLink
+              to={localize('/graph', locale)}
+              className={({ isActive }) => (isActive ? 'is-active' : undefined)}
+            >
+              {t.nav.graph}
+            </NavLink>
+            <a href={site.links.github} className="nav-external" target="_blank" rel="noreferrer">
               {t.nav.source}
               <span className="external" aria-hidden="true">
                 ↗

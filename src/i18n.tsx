@@ -26,7 +26,8 @@ type Strings = {
   langAria: string;
   skip: string;
   navAria: string;
-  nav: { blog: string; projects: string; source: string };
+  nav: { blog: string; projects: string; graph: string; source: string };
+  toc: string;
   role: string;
   location: string;
   intro: [string, string];
@@ -60,6 +61,15 @@ type Strings = {
     badge: string;
     visit: string;
   };
+  graph: {
+    kicker: string;
+    title: string;
+    lede: (posts: number, tags: number) => string;
+    hint: string;
+    reset: string;
+    legend: { post: string; category: string; tag: string };
+    aria: string;
+  };
   notFound: { kicker: string; title: string; lede: string; home: string; blog: string };
   footer: {
     location: string;
@@ -80,7 +90,8 @@ export const strings: Record<Locale, Strings> = {
     langAria: '语言',
     skip: '跳到正文',
     navAria: '主导航',
-    nav: { blog: '手记', projects: '造物', source: '源码' },
+    nav: { blog: '手记', projects: '造物', graph: '图谱', source: '源码' },
+    toc: '目录',
     role: '工程师，写系统，也写文字',
     location: '东京',
     intro: [
@@ -122,6 +133,15 @@ export const strings: Record<Locale, Strings> = {
       badge: '示例',
       visit: '查看',
     },
+    graph: {
+      kicker: 'graph',
+      title: '图谱',
+      lede: (posts, tags) => `${posts} 篇手记、${tags} 个标签，按话题连成一张图。`,
+      hint: '拖动节点 · 滚轮缩放 · 点圆点打开',
+      reset: '重新排布',
+      legend: { post: '手记', category: '分类', tag: '标签' },
+      aria: '知识图谱：手记、分类与标签之间的关联',
+    },
     notFound: {
       kicker: 'error',
       title: '这一页不存在',
@@ -152,7 +172,8 @@ export const strings: Record<Locale, Strings> = {
     langAria: 'Language',
     skip: 'Skip to content',
     navAria: 'Main',
-    nav: { blog: 'Writing', projects: 'Making', source: 'Code' },
+    nav: { blog: 'Writing', projects: 'Making', graph: 'Graph', source: 'Code' },
+    toc: 'Contents',
     role: 'Engineer — systems by day, sentences by night',
     location: 'Tokyo',
     intro: [
@@ -193,6 +214,15 @@ export const strings: Record<Locale, Strings> = {
       ledeAfter: ' — take it and change it.',
       badge: 'Sample',
       visit: 'Visit',
+    },
+    graph: {
+      kicker: 'graph',
+      title: 'Graph',
+      lede: (posts, tags) => `${posts} notes and ${tags} tags, linked by topic.`,
+      hint: 'Drag nodes · scroll to zoom · click a dot to open',
+      reset: 'Re-layout',
+      legend: { post: 'Notes', category: 'Category', tag: 'Tags' },
+      aria: 'Knowledge graph of notes, categories and tags',
     },
     notFound: {
       kicker: 'error',
