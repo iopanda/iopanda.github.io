@@ -4,11 +4,13 @@ import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
 import { formatDate, postBySlug } from '../content/posts';
 import { categoryBySlug } from '../site.config';
+import { usePageMeta } from '../lib/meta';
 import NotFound from './NotFound';
 
 export default function BlogPost() {
   const { slug } = useParams();
   const post = slug ? postBySlug.get(slug) : undefined;
+  usePageMeta(post?.title, post?.summary);
 
   if (!post) return <NotFound />;
 

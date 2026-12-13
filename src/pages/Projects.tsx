@@ -1,6 +1,8 @@
 import { projects } from '../content/projects';
+import { usePageMeta } from '../lib/meta';
 
 export default function Projects() {
+  usePageMeta('造物', '自己写的开源项目：每个解决一个具体问题，附仓库与截图。');
   return (
     <div className="wrap">
       <header className="page-head">

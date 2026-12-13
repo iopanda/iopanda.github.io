@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { posts, formatDate } from '../content/posts';
 import { projects } from '../content/projects';
 import { categories, site } from '../site.config';
+import { usePageMeta } from '../lib/meta';
 
 type Entry =
   | { kind: 'internal'; to: string; label: string; desc: string; meta: string }
@@ -32,6 +33,7 @@ const entries: Entry[] = [
 ];
 
 export default function Home() {
+  usePageMeta(site.role, site.intro[0]);
   const recent = posts.slice(0, 3);
   const featured = projects.slice(0, 2);
 

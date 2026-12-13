@@ -1,12 +1,14 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { formatDate, posts, postsByCategory } from '../content/posts';
 import { categories, type CategorySlug } from '../site.config';
+import { usePageMeta } from '../lib/meta';
 
 function isCategory(value: string | null): value is CategorySlug {
   return categories.some((category) => category.slug === value);
 }
 
 export default function Blog() {
+  usePageMeta('手记', '按类别归档的学习与做事记录：AI 基础、架构方法、企业管理、碎碎念。');
   const [params, setParams] = useSearchParams();
   const raw = params.get('c');
   const active = isCategory(raw) ? raw : null;

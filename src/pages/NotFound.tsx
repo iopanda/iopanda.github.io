@@ -1,6 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
+import { usePageMeta } from '../lib/meta';
 
 export default function NotFound() {
+  usePageMeta('页面走丢了');
   const { pathname } = useLocation();
 
   return (
