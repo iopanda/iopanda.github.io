@@ -1111,8 +1111,8 @@ main {
 
 .article-frame {
   display: grid;
-  grid-template-columns: minmax(0, var(--col)) 200px;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, var(--col)) 400px;
+  gap: clamp(2rem, 4vw, 3rem);
   justify-content: space-between;
   align-items: start;
 }
@@ -1185,6 +1185,7 @@ main {
 .graph-stage {
   position: relative;
   margin-top: 2.75rem;
+  background: var(--bg);
   height: min(68vh, 640px);
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
@@ -1239,6 +1240,7 @@ main {
 .graph-stage-mini {
   margin-top: 0;
   height: 230px;
+  background: var(--bg);
   border: 1px solid var(--hairline);
   border-radius: 2px;
 }
@@ -1291,8 +1293,7 @@ main {
   display: grid;
   place-items: center;
   padding: 2rem;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(3px);
+  background: color-mix(in srgb, var(--bg) 76%, var(--ink));
 }
 
 .graph-modal-panel {
@@ -1301,7 +1302,7 @@ main {
   width: min(1100px, 100%);
   max-height: calc(100vh - 4rem);
   padding: 1.6rem 1.75rem 1.25rem;
-  background: var(--paper);
+  background: var(--bg);
   border: 1px solid var(--hairline);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
   overflow: hidden;
@@ -1472,7 +1473,7 @@ main {
 
 /* ---------- 响应式 ---------- */
 
-@media (max-width: 70rem) {
+@media (max-width: 72rem) {
   .article-frame {
     grid-template-columns: minmax(0, var(--col));
   }

@@ -370,14 +370,29 @@ export default function KnowledgeGraph({
         ctx.font = `${node.core ? 600 : 500} ${size}px ${mono}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        const textWidth = ctx.measureText(node.label).width;
+        // 缩略图里长标题会顶出画布，截断并用省略号收尾
+        const label =
+          variant === 'mini' && node.kind === 'post' && node.label.length > 12
+            ? `${node.label.slice(0, 11)}…`
+            : node.label;
+        const textWidth = ctx.measureText(label).width;
+        const labelY = node.y + radius + 6 / view.zoom;
+        // 贴着画布边缘的节点，把标签往内推一点，避免被裁掉
+        const screenHalf = (textWidth * view.zoom) / 2;
+        const screenCenter = width / 2 + view.px + node.x * view.zoom;
+        const screenY = height / 2 + view.py + labelY * view.zoom;
+        let shift = 0;
+        if (screenCenter - screenHalf < 4) shift = (4 - (screenCenter - screenHalf)) / view.zoom;
+        else if (screenCenter + screenHalf > width - 4)
+          shift = -((screenCenter + screenHalf) - (width - 4)) / view.zoom;
+        const anchorX = node.x + shift;
         labelBoxes.push({
-          x: node.x - textWidth / 2,
-          y: node.y + radius + 6 / view.zoom,
-          w: textWidth,
-          h: size * 1.15,
+          x: width / 2 + view.px + anchorX * view.zoom - (textWidth * view.zoom) / 2,
+          y: screenY,
+          w: textWidth * view.zoom,
+          h: size * 1.15 * view.zoom,
         });
-        ctx.fillText(node.label, node.x, node.y + radius + 6 / view.zoom);
+        ctx.fillText(label, anchorX, labelY);
       }
 
       ctx.restore();

@@ -28,7 +28,7 @@ export default function GraphPeek({ nodes, links, onOpen }: Props) {
         ariaLabel={t.graph.aria}
         kindLabels={t.graph.legend}
         variant="mini"
-        height={150}
+        height={240}
       />
       <span className="graph-peek-label">
         {t.graph.local} <span aria-hidden="true">↗</span>
