@@ -104,6 +104,17 @@ draft: false
 - 选择存在 `localStorage['iopanda-theme']`，`index.html` 里的内联脚本会在首屏渲染前应用，避免闪白。
 - 颜色全部是 `src/styles/global.css` 顶部的 CSS 变量，改一处全站生效；正文里的小字颜色已按 4.5:1 对比度调过。
 
+## 构建产物里的静态路由
+
+`npm run build` 结束后会跑 `scripts/gen-routes.mjs`，为 `/blog`、`/projects` 和每篇文章各写一份 `.html`（例如 `blog.html`、`blog/<slug>.html`，head 里带好 title / description / canonical / OG）。GitHub Pages 会用它们响应无扩展名路径，所以深链接是 200 而不是 404，分享到聊天工具也有正确的标题和 `og.png` 预览图。
+
+分享图模板在 `scripts/og.html`，改了之后用 Chrome 重新截一张：
+
+```bash
+google-chrome --headless --hide-scrollbars --window-size=1200,630 \
+  --screenshot=public/og.png scripts/og.html
+```
+
 ## 部署
 
 发布源是 `gh-pages` 分支（Pages 配置为 legacy / branch，无需 Actions）。

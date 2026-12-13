@@ -52,11 +52,12 @@ for (const file of files) {
 }
 
 const routes = [
-  { path: '/blog', title: '手记', description: '按类别归档的学习与做事记录：AI 基础、架构方法、企业管理、碎碎念。' },
-  { path: '/projects', title: '造物', description: '自己写的开源项目：每个解决一个具体问题，附仓库与截图。' },
+  { path: '/blog', title: '手记', type: 'website', description: '按类别归档的学习与做事记录：AI 基础、架构方法、企业管理、碎碎念。' },
+  { path: '/projects', title: '造物', type: 'website', description: '自己写的开源项目：每个解决一个具体问题，附仓库与截图。' },
   ...posts.map((post) => ({
     path: `/blog/${post.slug}`,
     title: post.title,
+    type: 'article',
     description: post.summary || `${post.category} · ${post.date}`,
   })),
 ];
@@ -83,7 +84,7 @@ for (const route of routes) {
 
   const head = [
     `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:type" content="article" />`,
+    `<meta property="og:type" content="${route.type}" />`,
     `<meta property="og:site_name" content="iopanda" />`,
     `<meta property="og:title" content="${escapeHtml(fullTitle)}" />`,
     `<meta property="og:description" content="${description}" />`,
@@ -96,9 +97,11 @@ for (const route of routes) {
 
   html = html.replace('</head>', `  ${head}\n  </head>`);
 
-  const outDir = path.join(dist, route.path.replace(/^\//, ''));
-  await mkdir(outDir, { recursive: true });
-  await writeFile(path.join(outDir, 'index.html'), html, 'utf8');
+  // 写成 blog.html / blog/<slug>.html：GitHub Pages 会用它们响应无扩展名的路径，
+  // 既不产生 /blog/ 这样的 301，也不会和同名目录（例如 /media/projects）冲突。
+  const target = path.join(dist, `${route.path.replace(/^\//, '')}.html`);
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, html, 'utf8');
 }
 
 console.log('==> 完成');
