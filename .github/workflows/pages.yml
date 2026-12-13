@@ -1,0 +1,48 @@
+name: Deploy to GitHub Pages
+
+# 说明：本仓库所在账号目前处于「billing lock」状态，任何 workflow 都无法启动
+# （旧站日志原文：The job was not started because your account is locked due to a billing issue.）。
+# 因此默认只保留手动触发，避免每次 push 都产生一条失败的运行记录。
+# 计费恢复后，把下面的 push 触发取消注释即可实现「推 main 即发布」。
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
