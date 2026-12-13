@@ -1,23 +1,26 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { usePageMeta } from '../lib/meta';
 
 export default function NotFound() {
-  usePageMeta('页面走丢了');
-  const { pathname } = useLocation();
+  usePageMeta('404', '这一页不存在。');
 
   return (
-    <div className="wrap">
-      <div className="notfound">
-        <p className="eyebrow">404</p>
-        <h1 className="page-title">这里没有东西</h1>
-        <p className="page-lede">
-          <code>{pathname}</code> 不存在，可能已经改名或删掉了。
-        </p>
-        <p>
-          <Link className="button" to="/">
-            回到首页
-          </Link>
-        </p>
+    <div className="frame">
+      <div className="col">
+        <div className="notfound">
+          <p className="kicker">error</p>
+          <p className="notfound-code">404</p>
+          <h1 className="page-title">这一页不存在</h1>
+          <p className="page-lede">地址可能打错了，或者内容已经搬走。</p>
+          <div className="filters">
+            <Link className="filter" to="/">
+              回首页
+            </Link>
+            <Link className="filter" to="/blog">
+              看手记
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );

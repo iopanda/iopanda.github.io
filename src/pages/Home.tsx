@@ -1,45 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { posts, formatDate } from '../content/posts';
+import { posts } from '../content/posts';
 import { projects } from '../content/projects';
-import { categories, site } from '../site.config';
+import { site } from '../site.config';
 import { usePageMeta } from '../lib/meta';
 import { useTheme } from '../theme';
 import MatrixOverlay from '../components/MatrixOverlay';
+import { PostRow } from '../components/Row';
 
-type Entry =
-  | { kind: 'internal'; to: string; label: string; desc: string; meta: string }
-  | { kind: 'external'; href: string; label: string; desc: string; meta: string };
-
-const entries: Entry[] = [
-  {
-    kind: 'internal',
-    to: '/blog',
-    label: '手记',
-    desc: '读过的、写过的、想明白的',
-    meta: `${posts.length} 篇`,
-  },
-  {
-    kind: 'internal',
-    to: '/projects',
-    label: '造物',
-    desc: '自己动手做出来的东西',
-    meta: `${projects.length} 个项目`,
-  },
-  {
-    kind: 'external',
-    href: site.links.github,
-    label: '源码',
-    desc: '不是列表，是代码本身',
-    meta: 'GitHub',
-  },
-];
+const more = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+    <path d="M4.5 19.5 19.5 4.5m0 0H8.25m11.25 0v11.25" />
+  </svg>
+);
 
 export default function Home() {
   usePageMeta(site.role, site.intro[0]);
   const { theme } = useTheme();
-  const recent = posts.slice(0, 3);
-  const featured = projects.slice(0, 2);
+  const latest = posts.slice(0, 5);
+  const works = projects.slice(0, 3);
 
   const [egg, setEgg] = useState(false);
   const rolled = useRef(false);
@@ -65,101 +44,110 @@ export default function Home() {
 
   return (
     <>
-      <div className="wrap">
-        <section className="hero">
-          <div className="hero-main">
-            <p className="eyebrow">
-              {site.location} · 个人站点
-            </p>
-            <h1 className="hero-name">{site.name}</h1>
-            <p className="hero-role">{site.role}</p>
-          </div>
-          <div className="hero-side">
-            <div className="hero-intro">
-              {site.intro.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+      {egg ? <MatrixOverlay onDismiss={dismissEgg} /> : null}
+
+      <div className="frame">
+        <div className="col">
+          <header className="home-head">
+            <h1 className="display">
+              {site.name}
+              <span className="stop">.</span>
+            </h1>
+            <div className="home-meta">
+              <span>{site.role.replaceAll('，', ' · ')}</span>
+              <span>{site.location} · GMT+9</span>
             </div>
-          </div>
-        </section>
-
-        <nav className="entries" aria-label="站点入口">
-          {entries.map((entry) => {
-            const inner = (
-              <>
-                <span className="entry-label">{entry.label}</span>
-                <span className="entry-desc">{entry.desc}</span>
-                <span className="entry-meta">
-                  {entry.meta}
-                  <span className="arrow" aria-hidden="true">
-                    →
-                  </span>
-                </span>
-              </>
-            );
-            return entry.kind === 'internal' ? (
-              <Link key={entry.label} className="entry" to={entry.to}>
-                {inner}
-              </Link>
-            ) : (
-              <a
-                key={entry.label}
-                className="entry"
-                href={entry.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {inner}
-              </a>
-            );
-          })}
-        </nav>
-
-        <section className="section">
-          <header className="section-head">
-            <h2>最近写过</h2>
-            <Link className="section-more" to="/blog">
-              全部
-            </Link>
           </header>
-          <ul className="post-list">
-            {recent.map((post) => {
-              const category = categories.find((c) => c.slug === post.category);
-              return (
-                <li key={post.slug} className="post-row">
-                  <Link to={`/blog/${post.slug}`} className="post-link grid-inline">
-                    <span className="post-cat">{category?.name}</span>
-                    <span className="post-title">{post.title}</span>
-                    <span className="post-date">{formatDate(post.date)}</span>
+
+          <div className="home-intro">
+            <p>{site.intro[0]}</p>
+            <p>
+              {site.intro[1]} 更系统的记录收在
+              <Link className="link-prose" to="/blog">
+                手记
+              </Link>
+              ，动手做的东西放在
+              <Link className="link-prose" to="/projects">
+                造物
+              </Link>
+              。
+            </p>
+          </div>
+
+          <ul className="home-links">
+            <li>
+              <Link to="/blog">手记</Link>
+            </li>
+            <li className="sep" aria-hidden="true">
+              ·
+            </li>
+            <li>
+              <Link to="/projects">造物</Link>
+            </li>
+            <li className="sep" aria-hidden="true">
+              ·
+            </li>
+            <li>
+              <a href={site.links.github} target="_blank" rel="noreferrer">
+                源码
+              </a>
+            </li>
+            <li className="sep" aria-hidden="true">
+              ·
+            </li>
+            <li>
+              <a href="/blog?c=ai-basics">AI 基础</a>
+            </li>
+          </ul>
+
+          <section className="section" aria-labelledby="latest">
+            <div className="section-head">
+              <h2 className="section-label" id="latest">
+                最新手记
+              </h2>
+              <Link className="section-more" to="/blog">
+                全部 {more}
+              </Link>
+            </div>
+            <ul className="rows">
+              {latest.map((post) => (
+                <PostRow key={post.slug} post={post} />
+              ))}
+            </ul>
+          </section>
+
+          <section className="section" aria-labelledby="works">
+            <div className="section-head">
+              <h2 className="section-label" id="works">
+                造物
+              </h2>
+              <Link className="section-more" to="/projects">
+                全部 {more}
+              </Link>
+            </div>
+            <ul className="rows">
+              {works.map((project) => (
+                <li key={project.slug}>
+                  <Link className="row" to="/projects">
+                    <svg
+                      className="row-arrow"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.3"
+                      aria-hidden="true"
+                    >
+                      <path d="M1.5 6h9M6.6 2.4 10.2 6l-3.6 3.6" />
+                    </svg>
+                    <span className="row-title">{project.tagline}</span>
+                    <span className="row-meta">{project.year ?? '—'}</span>
                   </Link>
                 </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section className="section">
-          <header className="section-head">
-            <h2>在做的</h2>
-            <Link className="section-more" to="/projects">
-              全部
-            </Link>
-          </header>
-          <ul className="project-strip">
-            {featured.map((project) => (
-              <li key={project.slug}>
-                <Link to="/projects" className="strip-card">
-                  <span className="strip-name">{project.name}</span>
-                  <span className="strip-tagline">{project.tagline}</span>
-                  <span className="strip-tags">{project.tags.join(' · ')}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+              ))}
+            </ul>
+          </section>
+        </div>
       </div>
-
-      {egg ? <MatrixOverlay onDismiss={dismissEgg} /> : null}
     </>
   );
 }

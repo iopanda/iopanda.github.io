@@ -22,19 +22,40 @@ npm run preview  # 预览构建结果
 
 ```
 src/
-  site.config.ts        # 站点名、个人简介、导航文案、四个分类
-  theme.tsx             # 主题状态（系统 / 明亮 / 黑暗）
+  site.config.ts          # 站点名、个人简介、导航文案、四个分类
+  theme.tsx               # 主题状态（系统 / 明亮 / 黑暗）
+  env.d.ts                # __GIT_SHA__ 的类型声明（页脚 Rev 用）
   content/
-    posts.ts            # 读取 posts/*.md，解析 frontmatter
-    posts/*.md          # 文章，一个文件一篇
-    projects.ts         # 开源项目数据
-  components/Layout.tsx # 页头、导航、页脚
-  pages/                # Home / Blog / BlogPost / Projects / NotFound
-  styles/global.css     # 设计令牌与全部样式
+    posts.ts              # 读取 posts/*.md，解析 frontmatter
+    posts/*.md            # 文章，一个文件一篇
+    projects.ts           # 开源项目数据
+  components/
+    Layout.tsx            # 顶栏、页脚仪表盘（位置 / 时间 / 代码 / 内容 + 主题开关）
+    DotGrid.tsx           # 全屏点阵背景（鼠标靠近时被推开）
+    MatrixOverlay.tsx     # 彩蛋：全屏字符雨
+    Row.tsx               # 列表行（箭头 + 标题 + 右侧元信息）
+  pages/                  # Home / Blog / BlogPost / Projects / NotFound
+  styles/global.css       # 设计令牌与全部样式
 public/
-  media/projects/*      # 项目截图
-  404.html              # GitHub Pages 的 SPA 深链接回退
+  media/projects/*        # 项目截图
+  404.html                # GitHub Pages 的 SPA 深链接回退
+scripts/
+  gen-routes.mjs          # 生成静态路由入口 + 部署脚本用到的 gh-pages 清单
 ```
+
+## 设计要点
+
+整站按「窄单列 + 大留白 + 强排版」来做，参照 jhey.dev 的那套语言：
+
+- **单列 600px**：`.frame` 最宽 1200，`.col` 锁 600，标题左对齐、右侧留白由背景点阵填充。
+- **无卡片无阴影**：分隔只用 1px 发丝线，层次靠字号、字重与留白。
+- **系统字体**：不加载任何 webfont；`--sans` 依次回落到 `Noto Sans CJK SC` / 苹方 / 雅黑，`--mono` 用于标签、日期、页脚。
+- **一个强调色**：红色只出现在链接下划线、hover、当前项下划线、页脚主题开关；正文一律中性灰。
+- **点阵背景**：`DotGrid.tsx` 用一张全屏 canvas 画 26px 间距的点，鼠标附近被推开再弹回；颜色读 `--dot`，切换主题时用 `MutationObserver` 重绘。
+- **页脚仪表盘**：位置、东京时间（`Asia/Tokyo`，30 秒刷新）、GitHub、内容数量，外加版本号 `Rev <git sha>`（构建时由 `vite.config.ts` 注入 `__GIT_SHA__`）。
+- **对比度**：正文 `#3c3c3c` / `#d7d7d7`，次要文字亮色 `#6b6b6b`、暗色 `#919191`，均 ≥ 4.5:1。
+
+改版时只需要动 `src/styles/global.css` 顶部的变量：`--accent` 换主色，`--col` 改列宽，`--text-prose` 改正文字号。
 
 ## 我要改什么
 

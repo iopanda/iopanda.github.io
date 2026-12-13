@@ -1,31 +1,43 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
-import Blog from './pages/Blog';
-import Home from './pages/Home';
-import NotFound from './pages/NotFound';
-import Projects from './pages/Projects';
+import { ThemeProvider } from './theme';
 
-// 文章页才需要 markdown 渲染与代码高亮，单独切出去，避免拖慢首页。
+const Home = lazy(() => import('./pages/Home'));
+const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
+const Projects = lazy(() => import('./pages/Projects'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
+/**
+ * 单页应用需要服务器把未知路径回落到 index.html。
+ * GitHub Pages 没有 rewrite，靠 public/404.html + index.html 里的恢复脚本处理，
+ * 详情见 README 的「部署与跳转」。
+ */
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="blog" element={<Blog />} />
-        <Route
-          path="blog/:slug"
-          element={
-            <Suspense fallback={<div className="wrap" style={{ padding: '80px 0' }} />}>
-              <BlogPost />
-            </Suspense>
+    <ThemeProvider>
+      <BrowserRouter>
+        <Suspense
+          fallback={
+            <div className="frame">
+              <div className="col">
+                <p className="kicker">loading</p>
+              </div>
+            </div>
           }
-        />
-        <Route path="projects" element={<Projects />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+        >
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<Home />} />
+              <Route path="blog" element={<Blog />} />
+              <Route path="blog/:slug" element={<BlogPost />} />
+              <Route path="projects" element={<Projects />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

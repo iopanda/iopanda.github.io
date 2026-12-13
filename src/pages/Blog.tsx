@@ -1,97 +1,78 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { formatDate, posts, postsByCategory } from '../content/posts';
-import { categories, type CategorySlug } from '../site.config';
+import { categories } from '../site.config';
+import { posts } from '../content/posts';
 import { usePageMeta } from '../lib/meta';
+import { PostRow } from '../components/Row';
 
-function isCategory(value: string | null): value is CategorySlug {
-  return categories.some((category) => category.slug === value);
-}
+const categoryName = new Map(categories.map((c) => [c.slug as string, c.name]));
 
 export default function Blog() {
-  usePageMeta('手记', '按类别归档的学习与做事记录：AI 基础、架构方法、企业管理、碎碎念。');
-  const [params, setParams] = useSearchParams();
-  const raw = params.get('c');
-  const active = isCategory(raw) ? raw : null;
-  const grouped = postsByCategory();
+  usePageMeta('手记', '关于 AI、架构与工程管理的笔记。');
 
-  const visible = active ? categories.filter((category) => category.slug === active) : categories;
-  const trimmed = visible
-    .map((category) => ({ category, items: grouped.get(category.slug) ?? [] }))
-    .filter((group) => group.items.length > 0);
+  const [params] = useSearchParams();
+  const requested = params.get('c');
+  const active = requested && categoryName.has(requested) ? requested : 'all';
+
+  const groups = categories.map((category) => ({
+    ...category,
+    list: posts.filter((post) => post.category === category.slug),
+  }));
+
+  const filtered = active === 'all' ? posts : (groups.find((g) => g.slug === active)?.list ?? []);
 
   return (
-    <div className="wrap">
-      <header className="page-head">
-        <p className="eyebrow">手记</p>
-        <h1 className="page-title">按类别归档</h1>
-        <p className="page-lede">
-          共 {posts.length} 篇，四个方向：AI 基础、架构方法、企业管理、碎碎念。
-        </p>
-      </header>
+    <div className="frame">
+      <div className="col">
+        <header className="page-head">
+          <p className="kicker">writing</p>
+          <h1 className="page-title">手记</h1>
+          <p className="page-lede">
+            {posts.length} 篇，按时间倒序。分类只是为了好找，不是为了划清界限。
+          </p>
+        </header>
 
-      <div className="blog-layout">
-        <aside className="blog-side">
-          <p className="side-label">分类</p>
-          <div className="tabs" role="tablist" aria-label="文章分类">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={active === null}
-              className={active === null ? 'tab is-active' : 'tab'}
-              onClick={() => setParams({}, { replace: true })}
+        <nav className="filters" aria-label="按分类筛选">
+          <Link className={active === 'all' ? 'filter is-active' : 'filter'} to="/blog">
+            全部 <span>{posts.length}</span>
+          </Link>
+          {groups.map((group) => (
+            <Link
+              key={group.slug}
+              className={active === group.slug ? 'filter is-active' : 'filter'}
+              to={`/blog?c=${group.slug}`}
             >
-              全部
-              <span className="tab-count">{posts.length}</span>
-            </button>
-            {categories.map((category) => {
-              const count = grouped.get(category.slug)?.length ?? 0;
-              return (
-                <button
-                  key={category.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={active === category.slug}
-                  className={active === category.slug ? 'tab is-active' : 'tab'}
-                  onClick={() => setParams({ c: category.slug }, { replace: true })}
-                >
-                  {category.name}
-                  <span className="tab-count">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </aside>
+              {group.name} <span>{group.list.length}</span>
+            </Link>
+          ))}
+        </nav>
 
-        <div className="blog-main">
-          {trimmed.length === 0 ? (
-            <p className="empty">这个类别还没有文章。</p>
-          ) : (
-            <div className="groups">
-              {trimmed.map(({ category, items }) => (
-                <section key={category.slug} className="group">
-                  <header className="group-head">
-                    <h2>{category.name}</h2>
-                    <p>{category.blurb}</p>
-                  </header>
-                  <ul className="post-list">
-                    {items.map((post) => (
-                      <li key={post.slug} className="post-row">
-                        <Link to={`/blog/${post.slug}`} className="post-link">
-                          <span className="post-title">{post.title}</span>
-                          <span className="post-stamp">
-                            <span className="post-date">{formatDate(post.date)}</span>
-                            <span className="post-min">{post.readingMinutes} 分钟</span>
-                          </span>
-                          {post.summary ? <span className="post-summary">{post.summary}</span> : null}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          )}
-        </div>
+        {active === 'all' ? (
+          groups
+            .filter((group) => group.list.length > 0)
+            .map((group) => (
+              <section key={group.slug} className="cat-block" aria-labelledby={`cat-${group.slug}`}>
+                <div className="cat-head">
+                  <h2 className="cat-name" id={`cat-${group.slug}`}>
+                    {group.name}
+                  </h2>
+                  <span className="cat-count">{String(group.list.length).padStart(2, '0')}</span>
+                </div>
+                <ul className="cat-rows">
+                  {group.list.map((post) => (
+                    <PostRow key={post.slug} post={post} />
+                  ))}
+                </ul>
+              </section>
+            ))
+        ) : (
+          <ul className="cat-rows">
+            {filtered.map((post) => (
+              <PostRow key={post.slug} post={post} />
+            ))}
+          </ul>
+        )}
+
+        {filtered.length === 0 ? <p className="empty">这一栏还空着。</p> : null}
       </div>
     </div>
   );
