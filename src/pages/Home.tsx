@@ -58,7 +58,7 @@ export default function Home() {
     <>
       {egg ? <MatrixOverlay onDismiss={dismissEgg} /> : null}
 
-      <div className="frame">
+      <div className="frame home-frame">
         <div className="col">
           <header className="home-head">
             <h1 className="display">
@@ -161,29 +161,31 @@ export default function Home() {
               ))}
             </ul>
           </section>
-
-          <section className="section graph-teaser" aria-labelledby="graph-teaser">
-            <div className="section-head">
-              <h2 className="section-label" id="graph-teaser">
-                {t.graph.teaser}
-              </h2>
-              <Link className="section-more" to={localize('/graph', locale)}>
-                {t.graph.open} {more}
-              </Link>
-            </div>
-            <p className="section-lede">{t.graph.teaserLede}</p>
-            <Link className="graph-teaser-link" to={localize('/graph', locale)} aria-label={t.graph.open}>
-              <KnowledgeGraph
-                nodes={graph.nodes}
-                links={graph.links}
-                resetLabel={t.graph.reset}
-                ariaLabel={t.graph.aria}
-                kindLabels={t.graph.legend}
-                variant="mini"
-              />
-            </Link>
-          </section>
         </div>
+
+        <aside className="home-side">
+            <section className="section graph-teaser" aria-labelledby="graph-teaser">
+              <div className="section-head">
+                <h2 className="section-label" id="graph-teaser">
+                  {t.graph.teaser}
+                </h2>
+                <Link className="section-more" to={localize('/graph', locale)}>
+                  {t.graph.open} {more}
+                </Link>
+              </div>
+              <p className="section-lede">{t.graph.teaserLede}</p>
+              <Link className="graph-teaser-link" to={localize('/graph', locale)} aria-label={t.graph.open}>
+                <KnowledgeGraph
+                  nodes={graph.nodes}
+                  links={graph.links}
+                  resetLabel={t.graph.reset}
+                  ariaLabel={t.graph.aria}
+                  kindLabels={t.graph.legend}
+                  variant="mini"
+                />
+              </Link>
+            </section>
+        </aside>
       </div>
     </>
   );

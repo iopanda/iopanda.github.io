@@ -1120,6 +1120,47 @@ main {
   align-items: start;
 }
 
+/* 首页：正文在左、图谱在右，和文章页同一个版式 */
+.home-frame {
+  display: grid;
+  grid-template-columns: minmax(0, var(--col)) 400px;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  justify-content: space-between;
+  align-items: start;
+}
+
+.home-side {
+  position: sticky;
+  top: calc(var(--bar) + 3.5rem);
+  padding-left: 1rem;
+  border-left: 1px solid var(--hairline);
+}
+
+.home-side .section {
+  margin-top: 0;
+}
+
+.home-side .graph-stage-mini {
+  height: 330px;
+}
+
+@media (max-width: 72rem) {
+  .home-frame {
+    grid-template-columns: minmax(0, var(--col));
+  }
+
+  .home-side {
+    position: static;
+    margin-top: 5.5rem;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .home-side .graph-stage-mini {
+    height: 240px;
+  }
+}
+
 .article-side {
   position: sticky;
   top: calc(var(--bar) + 3.5rem);
