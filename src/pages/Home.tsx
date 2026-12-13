@@ -62,7 +62,8 @@ export default function Home() {
         <div className="col">
           <header className="home-head">
             <h1 className="display">
-              {site.name}
+              <span className="mark-io">{site.name.slice(0, 2)}</span>
+              {site.name.slice(2)}
               <span className="stop">.</span>
             </h1>
             <div className="home-meta">

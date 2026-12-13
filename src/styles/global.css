@@ -288,7 +288,8 @@ main {
   color: var(--ink);
 }
 
-.display .stop {
+.display .stop,
+.display .mark-io {
   color: var(--accent);
 }
 
