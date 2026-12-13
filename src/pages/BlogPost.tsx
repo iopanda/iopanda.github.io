@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { postFor, postsFor } from '../content/posts';
@@ -8,8 +8,10 @@ import { formatDate, localize, switchLocalePath, useLocale, useStrings } from '.
 import { usePageMeta } from '../lib/meta';
 import { collectHeadings } from '../lib/toc';
 import Toc from '../components/Toc';
-import KnowledgeGraph from '../components/KnowledgeGraph';
-import { buildLocalGraph } from '../lib/graph';
+import GraphPeek from '../components/GraphPeek';
+import GraphModal from '../components/GraphModal';
+import { buildGraph, buildLocalGraph } from '../lib/graph';
+import { categories } from '../site.config';
 
 export default function BlogPost() {
   const locale = useLocale();
@@ -22,11 +24,17 @@ export default function BlogPost() {
 
   const headings = useMemo(() => (post ? collectHeadings(post.body) : []), [post]);
 
-  // 本地图谱：当前这篇 + 分类 + 标签 + 共享标签的手记
+  // 本地图谱：当前这篇 + 分类 + 标签 + 同分类或共享标签的手记
   const local = useMemo(
     () => (post ? buildLocalGraph(post, list, t.categories, base) : null),
     [post, list, t, base],
   );
+  // 模态框里的「全站」视图与 /graph 同源
+  const full = useMemo(
+    () => buildGraph(list, categories, t.categories, base),
+    [list, t, base],
+  );
+  const [graphOpen, setGraphOpen] = useState(false);
 
   // 换文章时把滚动位置重置到标题
   useEffect(() => {
@@ -70,7 +78,8 @@ export default function BlogPost() {
   const newer = index > 0 ? list[index - 1] : undefined;
   const older = index >= 0 && index < list.length - 1 ? list[index + 1] : undefined;
   return (
-    <div className="frame article-frame">
+    <>
+      <div className="frame article-frame">
       <div className="col">
         <article lang={post.translated ? undefined : 'zh-CN'}>
           <header className="article-head">
@@ -90,6 +99,17 @@ export default function BlogPost() {
               <Link to={switchLocalePath(`${base}/${post.slug}`, 'zh')}>{t.post.readZh}</Link>
             </p>
           )}
+
+          {local ? (
+            <button
+              type="button"
+              className="graph-open-mobile"
+              onClick={() => setGraphOpen(true)}
+              aria-haspopup="dialog"
+            >
+              {t.graph.local} <span aria-hidden="true">↗</span>
+            </button>
+          ) : null}
 
           <div className="prose">
             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
@@ -127,31 +147,23 @@ export default function BlogPost() {
             </Link>
           ) : null}
         </nav>
-
-        {local ? (
-          <section className="local-graph" aria-labelledby="local-graph-title">
-            <div className="section-head">
-              <h2 className="section-label" id="local-graph-title">
-                {t.graph.local}
-              </h2>
-              <Link className="section-more" to={localize('/graph', locale)}>
-                {t.graph.open}
-              </Link>
-            </div>
-            <p className="local-graph-hint">{t.graph.localHint}</p>
-            <KnowledgeGraph
-              nodes={local.nodes}
-              links={local.links}
-              resetLabel={t.graph.reset}
-              ariaLabel={t.graph.aria}
-              kindLabels={t.graph.legend}
-              variant="local"
-            />
-          </section>
-        ) : null}
       </div>
 
-      <Toc items={headings} />
-    </div>
+      <aside className="article-side">
+        {local ? <GraphPeek nodes={local.nodes} links={local.links} onOpen={() => setGraphOpen(true)} /> : null}
+        <Toc items={headings} />
+      </aside>
+      </div>
+
+      {local ? (
+        <GraphModal
+          open={graphOpen}
+          onClose={() => setGraphOpen(false)}
+          local={local}
+          full={full}
+          title={post.title}
+        />
+      ) : null}
+    </>
   );
 }

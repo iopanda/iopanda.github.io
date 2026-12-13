@@ -1117,13 +1117,20 @@ main {
   align-items: start;
 }
 
-.toc {
+.article-side {
   position: sticky;
   top: calc(var(--bar) + 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
   max-height: calc(100vh - var(--bar) - 6rem);
   overflow-y: auto;
   padding-left: 1rem;
   border-left: 1px solid var(--hairline);
+  scrollbar-width: thin;
+}
+
+.toc {
   scrollbar-width: thin;
 }
 
@@ -1240,16 +1247,147 @@ main {
   cursor: pointer;
 }
 
-.local-graph {
-  margin-top: 3.25rem;
+.graph-peek {
+  display: block;
+  width: 100%;
+  text-align: left;
 }
 
-.local-graph-hint {
-  margin-top: 0.8rem;
+.graph-peek .graph-stage-mini {
+  border-radius: 2px;
+}
+
+.graph-peek-label {
+  display: inline-block;
+  margin-top: 0.5rem;
   color: var(--muted);
-  font-size: var(--text-meta);
-  letter-spacing: 0.02em;
-  line-height: 1.7;
+  font-family: var(--mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.18s ease;
+}
+
+.graph-peek:hover .graph-peek-label,
+.graph-peek:focus-visible .graph-peek-label {
+  color: var(--accent);
+}
+
+.graph-peek:hover .graph-stage-mini,
+.graph-peek:focus-visible .graph-stage-mini {
+  border-color: var(--accent);
+}
+
+.graph-open-mobile {
+  display: none;
+}
+
+/* ---------- 图谱模态框 ---------- */
+
+.graph-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.graph-modal-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, 100%);
+  max-height: calc(100vh - 4rem);
+  padding: 1.6rem 1.75rem 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.graph-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.graph-modal-title h2 {
+  margin-top: 0.35rem;
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.graph-modal-close {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  line-height: 1;
+  border: 1px solid var(--hairline);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.graph-modal-close:hover,
+.graph-modal-close:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.graph-modal-tabs {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.graph-modal-tabs button {
+  padding-bottom: 0.55rem;
+  margin-bottom: -1px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.graph-modal-tabs button:hover,
+.graph-modal-tabs button.is-active {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.graph-modal .graph-stage {
+  margin-top: 0;
+  height: min(60vh, 560px);
+  border-bottom: 0;
+}
+
+.graph-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1.25rem;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+}
+
+.graph-modal-link:hover,
+.graph-modal-link:focus-visible {
+  color: var(--accent);
 }
 
 .section-lede {
@@ -1339,8 +1477,28 @@ main {
     grid-template-columns: minmax(0, var(--col));
   }
 
-  .toc {
+  .article-side {
     display: none;
+  }
+
+  .graph-open-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1.4rem;
+    padding-bottom: 2px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .graph-open-mobile:hover,
+  .graph-open-mobile:focus-visible {
+    color: var(--accent);
+    border-color: currentColor;
   }
 }
 

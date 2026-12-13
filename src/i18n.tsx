@@ -74,6 +74,9 @@ type Strings = {
     teaser: string;
     teaserLede: string;
     open: string;
+    expand: string;
+    close: string;
+    fullGraph: string;
   };
   notFound: { kicker: string; title: string; lede: string; home: string; blog: string };
   footer: {
@@ -151,6 +154,9 @@ export const strings: Record<Locale, Strings> = {
       teaser: '知识图谱',
       teaserLede: '手记、分类、标签连成一张网，点进去可以拖着看。',
       open: '打开完整图谱',
+      expand: '点开大图，可拖动',
+      close: '关闭',
+      fullGraph: '全站图谱',
     },
     notFound: {
       kicker: 'error',
@@ -238,6 +244,9 @@ export const strings: Record<Locale, Strings> = {
       teaser: 'Knowledge graph',
       teaserLede: 'Notes, categories and tags as one network you can drag around.',
       open: 'Open the full graph',
+      expand: 'Open the big, draggable graph',
+      close: 'Close',
+      fullGraph: 'Whole site',
     },
     notFound: {
       kicker: 'error',
