@@ -1,0 +1,271 @@
+/**
+ * 全站文案的唯一来源（中 / 英）。
+ *
+ * 这里没有运行时翻译：两种语言的文案都在构建时打进产物，
+ * 由路由前缀区分 —— `/` 是中文，`/en` 是英文。
+ * 新增语言：在 Locale 里加一项，再把两个记录补齐即可。
+ */
+import { createContext, useContext, type ReactNode } from 'react';
+import type { CategorySlug } from './site.config';
+
+export type Locale = 'zh' | 'en';
+
+export const LOCALES: Locale[] = ['zh', 'en'];
+
+export const localeHtmlLang: Record<Locale, string> = {
+  zh: 'zh-CN',
+  en: 'en',
+};
+
+type CategoryCopy = { name: string; blurb: string };
+
+type Strings = {
+  /** 语言切换按钮上显示的「另一种语言」的名字 */
+  switchTo: string;
+  switchHint: string;
+  langAria: string;
+  skip: string;
+  navAria: string;
+  nav: { blog: string; projects: string; source: string };
+  role: string;
+  location: string;
+  intro: [string, string];
+  introTail: { lead: string; mid: string; tail: string };
+  homeLinks: { writing: string; making: string; code: string; ai: string };
+  latest: string;
+  works: string;
+  viewAll: string;
+  blog: {
+    kicker: string;
+    title: string;
+    lede: (count: number) => string;
+    all: string;
+    filtersAria: string;
+    empty: string;
+  };
+  post: {
+    minutes: (count: number) => string;
+    back: string;
+    older: string;
+    newer: string;
+    onlyZh: string;
+    readZh: string;
+    missing: { kicker: string; title: string; lede: string; back: string };
+  };
+  projects: {
+    kicker: string;
+    title: string;
+    ledeBefore: string;
+    ledeAfter: string;
+    badge: string;
+    visit: string;
+  };
+  notFound: { kicker: string; title: string; lede: string; home: string; blog: string };
+  footer: {
+    location: string;
+    time: string;
+    code: string;
+    content: string;
+    contentLine: (posts: number, projects: number) => string;
+    theme: string;
+    hints: { system: string; light: string; dark: string };
+  };
+  categories: Record<CategorySlug, CategoryCopy>;
+};
+
+export const strings: Record<Locale, Strings> = {
+  zh: {
+    switchTo: 'English',
+    switchHint: '切换到英文版',
+    langAria: '语言',
+    skip: '跳到正文',
+    navAria: '主导航',
+    nav: { blog: '手记', projects: '造物', source: '源码' },
+    role: '工程师，写系统，也写文字',
+    location: '东京',
+    intro: [
+      '我在东京做后端与基础设施，日常和分布式系统、数据库、AI 应用打交道。',
+      '这里记录我学习与做事的过程：读过的、写过的、以及想明白的。',
+    ],
+    introTail: { lead: '更系统的记录收在', mid: '，动手做的东西放在', tail: '。' },
+    homeLinks: { writing: '手记', making: '造物', code: '源码', ai: 'AI 基础' },
+    latest: '最新手记',
+    works: '造物',
+    viewAll: '全部',
+    blog: {
+      kicker: 'writing',
+      title: '手记',
+      lede: (count) => `${count} 篇，按时间倒序。分类只是为了好找，不是为了划清界限。`,
+      all: '全部',
+      filtersAria: '按分类筛选',
+      empty: '这一栏还空着。',
+    },
+    post: {
+      minutes: (count) => `${count} 分钟阅读`,
+      back: '全部手记',
+      older: '更早',
+      newer: '更新',
+      onlyZh: '这篇还没有英文版，先显示中文原文。',
+      readZh: '读中文版',
+      missing: {
+        kicker: '404',
+        title: '没有这篇手记',
+        lede: '可能是链接写错了，也可能它还在草稿里。',
+        back: '回到手记列表',
+      },
+    },
+    projects: {
+      kicker: 'making',
+      title: '造物',
+      ledeBefore: '一些为了自己顺手而做的东西。代码在 ',
+      ledeAfter: ' 上，欢迎拿去改。',
+      badge: '示例',
+      visit: '查看',
+    },
+    notFound: {
+      kicker: 'error',
+      title: '这一页不存在',
+      lede: '地址可能打错了，或者内容已经搬走。',
+      home: '回首页',
+      blog: '看手记',
+    },
+    footer: {
+      location: '位置',
+      time: '时间',
+      code: '代码',
+      content: '内容',
+      contentLine: (posts, projects) => `${posts} 篇手记 · ${projects} 件造物`,
+      theme: '主题',
+      hints: { system: '跟随系统', light: '明亮', dark: '黑暗' },
+    },
+    categories: {
+      'ai-basics': { name: 'AI 基础', blurb: '模型、训练、推理与那些绕不开的原理。' },
+      architecture: { name: '架构方法', blurb: '系统怎么拆、怎么连、怎么在真实世界里活下来。' },
+      management: { name: '企业管理', blurb: '组织、流程、决策，以及技术之外的部分。' },
+      musings: { name: '碎碎念', blurb: '不成体系的观察，随手记下。' },
+    },
+  },
+
+  en: {
+    switchTo: '中文',
+    switchHint: 'Read this site in Chinese',
+    langAria: 'Language',
+    skip: 'Skip to content',
+    navAria: 'Main',
+    nav: { blog: 'Writing', projects: 'Making', source: 'Code' },
+    role: 'Engineer — systems by day, sentences by night',
+    location: 'Tokyo',
+    intro: [
+      'I work on backend and infrastructure in Tokyo — distributed systems, databases, and AI products.',
+      'This is where I keep the process: what I read, what I build, and what finally clicked.',
+    ],
+    introTail: { lead: 'Longer notes live in ', mid: ', and the things I make in ', tail: '.' },
+    homeLinks: { writing: 'Writing', making: 'Making', code: 'Code', ai: 'AI basics' },
+    latest: 'Latest notes',
+    works: 'Making',
+    viewAll: 'All',
+    blog: {
+      kicker: 'writing',
+      title: 'Writing',
+      lede: (count) => `${count} pieces, newest first. Categories are for finding things, not for drawing borders.`,
+      all: 'All',
+      filtersAria: 'Filter by category',
+      empty: 'Nothing here yet.',
+    },
+    post: {
+      minutes: (count) => `${count} min read`,
+      back: 'All writing',
+      older: 'Earlier',
+      newer: 'Later',
+      onlyZh: 'This note has not been translated yet — showing the Chinese original.',
+      readZh: 'Read the Chinese version',
+      missing: {
+        kicker: '404',
+        title: 'No such note',
+        lede: 'The link may be wrong, or the note is still a draft.',
+        back: 'Back to writing',
+      },
+    },
+    projects: {
+      kicker: 'making',
+      title: 'Making',
+      ledeBefore: 'Small things I built to make my own days easier. Code lives on ',
+      ledeAfter: ' — take it and change it.',
+      badge: 'Sample',
+      visit: 'Visit',
+    },
+    notFound: {
+      kicker: 'error',
+      title: 'This page does not exist',
+      lede: 'The address may be mistyped, or the content has moved.',
+      home: 'Home',
+      blog: 'Writing',
+    },
+    footer: {
+      location: 'Location',
+      time: 'Time',
+      code: 'Code',
+      content: 'Content',
+      contentLine: (posts, projects) => `${posts} notes · ${projects} projects`,
+      theme: 'Theme',
+      hints: { system: 'Follow the system', light: 'Light', dark: 'Dark' },
+    },
+    categories: {
+      'ai-basics': { name: 'AI Basics', blurb: 'Models, training, inference, and the parts you cannot skip.' },
+      architecture: {
+        name: 'Architecture',
+        blurb: 'How systems split, connect, and survive contact with reality.',
+      },
+      management: { name: 'Management', blurb: 'Orgs, process, decisions — everything outside the code.' },
+      musings: { name: 'Musings', blurb: 'Unsystematic observations, written down before they fade.' },
+    },
+  },
+};
+
+const LocaleContext = createContext<Locale>('zh');
+
+export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
+  return <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>;
+}
+
+export function useLocale(): Locale {
+  return useContext(LocaleContext);
+}
+
+/** 取当前语言的文案 */
+export function useStrings(): Strings {
+  return strings[useLocale()];
+}
+
+/** 给站内路径加上语言前缀：/blog → /en/blog */
+export function localize(path: string, locale: Locale): string {
+  if (locale === 'zh') return path;
+  return path === '/' ? '/en' : `/en${path}`;
+}
+
+/** 在两种语言之间切换，保留当前页面 */
+export function switchLocalePath(pathname: string, target: Locale): string {
+  const bare = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+  return localize(bare, target);
+}
+
+/** 同一路径的另一种语言版本，用于 hreflang 与语言切换 */
+export function alternatePath(pathname: string): { zh: string; en: string } {
+  const bare = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+  return { zh: bare, en: localize(bare, 'en') };
+}
+
+const enDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+export function formatDate(iso: string, locale: Locale): string {
+  if (locale === 'en') return enDate.format(new Date(`${iso}T00:00:00Z`));
+  const [year, month, day] = iso.split('-');
+  return `${year} 年 ${Number(month)} 月 ${Number(day)} 日`;
+}
+
+export { strings as allStrings };

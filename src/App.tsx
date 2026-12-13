@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import { LocaleProvider, type Locale } from './i18n';
 import { ThemeProvider } from './theme';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -8,6 +9,28 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Projects = lazy(() => import('./pages/Projects'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+
+function Shell({ locale }: { locale: Locale }) {
+  return (
+    <LocaleProvider locale={locale}>
+      <Layout />
+    </LocaleProvider>
+  );
+}
+
+/**
+ * 两种语言是两套平行的静态路由：/ 与 /en。
+ * 文案在构建时就已确定，切换语言只是换一条路径，不做运行时翻译。
+ */
+const pages = (
+  <>
+    <Route index element={<Home />} />
+    <Route path="blog" element={<Blog />} />
+    <Route path="blog/:slug" element={<BlogPost />} />
+    <Route path="projects" element={<Projects />} />
+    <Route path="*" element={<NotFound />} />
+  </>
+);
 
 /**
  * 单页应用需要服务器把未知路径回落到 index.html。
@@ -28,12 +51,11 @@ export default function App() {
           }
         >
           <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<Home />} />
-              <Route path="blog" element={<Blog />} />
-              <Route path="blog/:slug" element={<BlogPost />} />
-              <Route path="projects" element={<Projects />} />
-              <Route path="*" element={<NotFound />} />
+            <Route path="/" element={<Shell locale="zh" />}>
+              {pages}
+            </Route>
+            <Route path="/en" element={<Shell locale="en" />}>
+              {pages}
             </Route>
           </Routes>
         </Suspense>

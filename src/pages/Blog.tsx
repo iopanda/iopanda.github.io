@@ -1,45 +1,49 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { categories } from '../site.config';
-import { posts } from '../content/posts';
+import { postsFor } from '../content/posts';
+import { localize, useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
 import { PostRow } from '../components/Row';
 
-const categoryName = new Map(categories.map((c) => [c.slug as string, c.name]));
+const KNOWN_CATEGORIES = new Set<string>(categories);
 
 export default function Blog() {
-  usePageMeta('手记', '关于 AI、架构与工程管理的笔记。');
+  const locale = useLocale();
+  const t = useStrings();
+  const all = postsFor(locale);
+  usePageMeta(t.blog.title, t.blog.lede(all.length));
 
   const [params] = useSearchParams();
   const requested = params.get('c');
-  const active = requested && categoryName.has(requested) ? requested : 'all';
+  const active = requested && KNOWN_CATEGORIES.has(requested) ? requested : 'all';
 
-  const groups = categories.map((category) => ({
-    ...category,
-    list: posts.filter((post) => post.category === category.slug),
+  const groups = categories.map((slug) => ({
+    slug,
+    name: t.categories[slug].name,
+    list: all.filter((post) => post.category === slug),
   }));
 
-  const filtered = active === 'all' ? posts : (groups.find((g) => g.slug === active)?.list ?? []);
+  const filtered = active === 'all' ? all : (groups.find((group) => group.slug === active)?.list ?? []);
+  const base = localize('/blog', locale);
 
   return (
     <div className="frame">
       <div className="col">
         <header className="page-head">
-          <p className="kicker">writing</p>
-          <h1 className="page-title">手记</h1>
-          <p className="page-lede">
-            {posts.length} 篇，按时间倒序。分类只是为了好找，不是为了划清界限。
-          </p>
+          <p className="kicker">{t.blog.kicker}</p>
+          <h1 className="page-title">{t.blog.title}</h1>
+          <p className="page-lede">{t.blog.lede(all.length)}</p>
         </header>
 
-        <nav className="filters" aria-label="按分类筛选">
-          <Link className={active === 'all' ? 'filter is-active' : 'filter'} to="/blog">
-            全部 <span>{posts.length}</span>
+        <nav className="filters" aria-label={t.blog.filtersAria}>
+          <Link className={active === 'all' ? 'filter is-active' : 'filter'} to={base}>
+            {t.blog.all} <span>{all.length}</span>
           </Link>
           {groups.map((group) => (
             <Link
               key={group.slug}
               className={active === group.slug ? 'filter is-active' : 'filter'}
-              to={`/blog?c=${group.slug}`}
+              to={`${base}?c=${group.slug}`}
             >
               {group.name} <span>{group.list.length}</span>
             </Link>
@@ -72,7 +76,7 @@ export default function Blog() {
           </ul>
         )}
 
-        {filtered.length === 0 ? <p className="empty">这一栏还空着。</p> : null}
+        {filtered.length === 0 ? <p className="empty">{t.blog.empty}</p> : null}
       </div>
     </div>
   );

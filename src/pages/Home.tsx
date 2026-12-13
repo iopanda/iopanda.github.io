@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { posts } from '../content/posts';
+import { postsFor } from '../content/posts';
 import { projects } from '../content/projects';
 import { site } from '../site.config';
+import { localize, useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
 import { useTheme } from '../theme';
 import MatrixOverlay from '../components/MatrixOverlay';
@@ -15,9 +16,12 @@ const more = (
 );
 
 export default function Home() {
-  usePageMeta(site.role, site.intro[0]);
+  const locale = useLocale();
+  const t = useStrings();
+  usePageMeta(t.role, t.intro[0]);
+
   const { theme } = useTheme();
-  const latest = posts.slice(0, 5);
+  const latest = postsFor(locale).slice(0, 5);
   const works = projects.slice(0, 3);
 
   const [egg, setEgg] = useState(false);
@@ -54,59 +58,61 @@ export default function Home() {
               <span className="stop">.</span>
             </h1>
             <div className="home-meta">
-              <span>{site.role.replaceAll('，', ' · ')}</span>
-              <span>{site.location} · GMT+9</span>
+              <span>{t.role.replaceAll('，', ' · ')}</span>
+              <span>{t.location} · GMT+9</span>
             </div>
           </header>
 
           <div className="home-intro">
-            <p>{site.intro[0]}</p>
+            <p>{t.intro[0]}</p>
             <p>
-              {site.intro[1]} 更系统的记录收在
-              <Link className="link-prose" to="/blog">
-                手记
+              {t.intro[1]}
+              {locale === 'en' ? ' ' : ''}
+              {t.introTail.lead}
+              <Link className="link-prose" to={localize('/blog', locale)}>
+                {t.nav.blog}
               </Link>
-              ，动手做的东西放在
-              <Link className="link-prose" to="/projects">
-                造物
+              {t.introTail.mid}
+              <Link className="link-prose" to={localize('/projects', locale)}>
+                {t.nav.projects}
               </Link>
-              。
+              {t.introTail.tail}
             </p>
           </div>
 
           <ul className="home-links">
             <li>
-              <Link to="/blog">手记</Link>
+              <Link to={localize('/blog', locale)}>{t.homeLinks.writing}</Link>
             </li>
             <li className="sep" aria-hidden="true">
               ·
             </li>
             <li>
-              <Link to="/projects">造物</Link>
+              <Link to={localize('/projects', locale)}>{t.homeLinks.making}</Link>
             </li>
             <li className="sep" aria-hidden="true">
               ·
             </li>
             <li>
               <a href={site.links.github} target="_blank" rel="noreferrer">
-                源码
+                {t.homeLinks.code}
               </a>
             </li>
             <li className="sep" aria-hidden="true">
               ·
             </li>
             <li>
-              <a href="/blog?c=ai-basics">AI 基础</a>
+              <Link to={`${localize('/blog', locale)}?c=ai-basics`}>{t.homeLinks.ai}</Link>
             </li>
           </ul>
 
           <section className="section" aria-labelledby="latest">
             <div className="section-head">
               <h2 className="section-label" id="latest">
-                最新手记
+                {t.latest}
               </h2>
-              <Link className="section-more" to="/blog">
-                全部 {more}
+              <Link className="section-more" to={localize('/blog', locale)}>
+                {t.viewAll} {more}
               </Link>
             </div>
             <ul className="rows">
@@ -119,16 +125,16 @@ export default function Home() {
           <section className="section" aria-labelledby="works">
             <div className="section-head">
               <h2 className="section-label" id="works">
-                造物
+                {t.works}
               </h2>
-              <Link className="section-more" to="/projects">
-                全部 {more}
+              <Link className="section-more" to={localize('/projects', locale)}>
+                {t.viewAll} {more}
               </Link>
             </div>
             <ul className="rows">
               {works.map((project) => (
                 <li key={project.slug}>
-                  <Link className="row" to="/projects">
+                  <Link className="row" to={localize('/projects', locale)}>
                     <svg
                       className="row-arrow"
                       viewBox="0 0 12 12"
@@ -139,7 +145,7 @@ export default function Home() {
                     >
                       <path d="M1.5 6h9M6.6 2.4 10.2 6l-3.6 3.6" />
                     </svg>
-                    <span className="row-title">{project.tagline}</span>
+                    <span className="row-title">{project.tagline[locale]}</span>
                     <span className="row-meta">{project.year ?? '—'}</span>
                   </Link>
                 </li>

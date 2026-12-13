@@ -1,10 +1,11 @@
 # iopanda.github.io
 
-个人站点：主页介绍、按类别分组的手记、开源项目展示。纯静态，托管在 GitHub Pages。
+个人站点：主页介绍、按类别分组的手记、开源项目展示。纯静态，托管在 GitHub Pages，中英双语。
 
-- 线上地址：<https://iopanda.github.io/>
+- 线上地址：<https://iopanda.github.io/>（中文）· <https://iopanda.github.io/en/>（English）
 - 技术栈：React 19 + TypeScript + Vite + React Router + react-markdown
 - 主题：亮 / 暗两套，默认跟随操作系统，可手动切换（三态：跟随系统 → 明亮 → 黑暗）
+- 语言：中文在 `/`，英文在 `/en`，两套页面在构建时各自生成，不做运行时翻译
 
 ## 本地开发
 
@@ -22,13 +23,15 @@ npm run preview  # 预览构建结果
 
 ```
 src/
-  site.config.ts          # 站点名、个人简介、导航文案、四个分类
+  site.config.ts          # 站点名、社交链接、四个分类的 slug 与顺序
+  i18n.tsx                # 中英文案（导航、标题、简介、分类名、页脚…）
   theme.tsx               # 主题状态（系统 / 明亮 / 黑暗）
   env.d.ts                # __GIT_SHA__ 的类型声明（页脚 Rev 用）
   content/
-    posts.ts              # 读取 posts/*.md，解析 frontmatter
-    posts/*.md            # 文章，一个文件一篇
-    projects.ts           # 开源项目数据
+    posts.ts              # 读取 posts/<lang>/*.md，解析 frontmatter，按语言合并
+    posts/zh/*.md         # 中文文章，一个文件一篇
+    posts/en/*.md         # 英文文章，同名 slug 视为同一篇的译文
+    projects.ts           # 开源项目数据（tagline / description 分语言）
   components/
     Layout.tsx            # 顶栏、页脚仪表盘（位置 / 时间 / 代码 / 内容 + 主题开关）
     DotGrid.tsx           # 全屏点阵背景（鼠标靠近时被推开）
@@ -40,7 +43,7 @@ public/
   media/projects/*        # 项目截图
   404.html                # GitHub Pages 的 SPA 深链接回退
 scripts/
-  gen-routes.mjs          # 生成静态路由入口 + 部署脚本用到的 gh-pages 清单
+  gen-routes.mjs          # 为两种语言的每个路由生成静态 HTML（title / hreflang / OG）
 ```
 
 ## 设计要点
@@ -61,23 +64,22 @@ scripts/
 
 ### 1. 个人介绍与入口文案
 
-只改 `src/site.config.ts`：
+分两个文件：
 
-| 字段 | 说明 |
+| 文件 | 放什么 |
 | --- | --- |
-| `site.name` | 站点名与署名（页头、页脚、首页大标题） |
-| `site.role` | 一句话定位 |
-| `site.intro` | 首页自我介绍，数组，每个元素一段 |
-| `site.location` | 页脚显示的位置 |
-| `site.links.github` / `email` | 社交链接，邮箱留空则不显示 |
-| `nav` | 三个入口的文案：`手记` / `造物` / `源码` |
-| `categories` | 四个分类的名称与一句话说明 |
+| `src/site.config.ts` | `site.name`（站点名与署名）、`site.links.github` / `email`、`categories`（分类 slug 与顺序） |
+| `src/i18n.tsx` | 两种语言各自的 `role` / `intro` / `nav` / `location` / 分类名与说明 / 页脚文案 |
 
-入口命名思路：`手记`（博客，强调一手记录而非出版物）、`造物`（开源项目，动手做出来的东西）、`源码`（直达 GitHub，说明通向代码而不是又一个列表页）。想换成「博客 / 项目 / GitHub」这类直白说法，改 `nav` 一处即可。
+`strings.zh` 与 `strings.en` 结构完全一致，改文案时两边都要改；只改一边会缺少对应语言的文字（构建不会报错，但页面上会少一句）。
+
+入口命名思路：`手记 / Writing`（博客，强调一手记录而非出版物）、`造物 / Making`（开源项目，动手做出来的东西）、`源码 / Code`（直达 GitHub，说明通向代码而不是又一个列表页）。想换成「博客 / 项目 / GitHub」这类直白说法，改 `nav` 一处即可（两种语言各改一次）。
 
 ### 2. 写文章
 
-在 `src/content/posts/` 新建 `<slug>.md`，文件名就是 URL：`src/content/posts/my-note.md` → `/blog/my-note`。
+中文写在 `src/content/posts/zh/<slug>.md`，英文写在 `src/content/posts/en/<slug>.md`，同名 slug 视为同一篇的译文。文件名就是 URL：`zh/my-note.md` → `/blog/my-note`，`en/my-note.md` → `/en/blog/my-note`。
+
+英文缺失也能发布：英文站会回落到中文原文，并在正文上方标一条「还没翻译」的提示（见 `BlogPost.tsx` 的 `.translated-note`）。
 
 ```markdown
 ---
@@ -92,25 +94,31 @@ draft: false
 正文用 Markdown 写，支持 GFM 表格与代码高亮。
 ```
 
-- `category` 必须是 `AI 基础` / `架构方法` / `企业管理` / `碎碎念` 之一，写错会直接构建失败并提示可选值（这是故意的，避免文章悄悄归错类）。
+- `category` 写 slug（`ai-basics` / `architecture` / `management` / `musings`）或任一语言下的分类名（`AI 基础`、`AI Basics`……）都行；写错会直接构建失败并提示可选值（这是故意的，避免文章悄悄归错类）。
 - `date` 必须是 `YYYY-MM-DD`，列表按它倒序。
 - `draft: true` 的文章不会出现在站点上，方便先写一半。
-- 分类定义在 `src/site.config.ts` 的 `categories` 里，顺序即页面上的分组顺序。
+- 分类的 slug 与顺序在 `src/site.config.ts` 的 `categories`，两种语言的名字与说明在 `src/i18n.tsx`。
 
 ### 3. 加开源项目
 
-编辑 `src/content/projects.ts`，复制一段改字段；截图放到 `public/media/projects/`，`cover` 写 `/media/projects/<文件名>`。
+编辑 `src/content/projects.ts`，复制一段改字段；截图放到 `public/media/projects/`，`cover` 写 `/media/projects/<文件名>`。文案字段都是 `{ zh, en }`，两种语言各写一份。
 
 ```ts
 {
   slug: 'my-project',
   name: 'my-project',
   repo: 'iopanda/my-project',
-  tagline: '一句话：它把什么变简单了',
-  description: '两三句：解决什么问题、怎么用、为什么这样做。',
-  tags: ['Go', 'CLI'],
+  tagline: {
+    zh: '一句话：它把什么变简单了',
+    en: 'One line: what it makes easier',
+  },
+  description: {
+    zh: '两三句：解决什么问题、怎么用、为什么这样做。',
+    en: 'Two or three sentences: the problem, the usage, the why.',
+  },
+  tags: { zh: ['Go', 'CLI'], en: ['Go', 'CLI'] },
   cover: '/media/projects/my-project.png',
-  coverAlt: 'my-project 的界面截图',
+  coverAlt: { zh: 'my-project 的界面截图', en: 'Screenshot of my-project' },
   year: '2026',
 }
 ```
@@ -128,9 +136,17 @@ draft: false
 - 选择存在 `localStorage['iopanda-theme']`，`index.html` 里的内联脚本会在首屏渲染前应用，避免闪白。
 - 颜色全部是 `src/styles/global.css` 顶部的 CSS 变量，改一处全站生效；正文里的小字颜色已按 4.5:1 对比度调过。
 
+## 中英双语
+
+- 两套平行路由：`/`、`/blog`、`/projects` 是中文；`/en`、`/en/blog`、`/en/projects` 是英文。切换语言只换路径，浏览器里没有翻译词典，也没有运行时译文。
+- 文案在 `src/i18n.tsx`，页面统一用 `useStrings()` / `useLocale()` 读取；站内链接用 `localize(path, locale)` 加前缀。
+- 文章按语言分目录，同名 slug 自动配对；缺译时回落中文并提示。
+- 语言选择记在 `localStorage['iopanda-lang']`：选过英文的人再打开 `/` 会自动进 `/en`；点顶栏的语言按钮或页脚 `ZH / EN` 可以改回来。
+- `<html lang>` 跟着当前语言走（中文 `zh-CN`、英文 `en`），`document.title` 与描述也按语言设置。
+
 ## 构建产物里的静态路由
 
-`npm run build` 结束后会跑 `scripts/gen-routes.mjs`，为 `/blog`、`/projects` 和每篇文章各写一份 `.html`（例如 `blog.html`、`blog/<slug>.html`，head 里带好 title / description / canonical / OG）。GitHub Pages 会用它们响应无扩展名路径，所以深链接是 200 而不是 404，分享到聊天工具也有正确的标题和 `og.png` 预览图。
+`npm run build` 结束后会跑 `scripts/gen-routes.mjs`，为两种语言的每个页面各写一份 `.html`（例如 `blog.html`、`blog/<slug>.html`、`en/blog.html`、`en/blog/<slug>.html`），head 里带好 `<html lang>`、title / description、canonical、`hreflang`（zh-CN / en / x-default）、`og:locale` 与 `og.png`。GitHub Pages 会用它们响应无扩展名路径，所以深链接是 200 而不是 404，分享到聊天工具也有正确语言的标题和预览图。
 
 分享图模板在 `scripts/og.html`，改了之后用 Chrome 重新截一张：
 
@@ -153,6 +169,6 @@ npm run deploy   # 构建后强制推送到 gh-pages
 
 ## 已知待补
 
-- [ ] 用真实自我介绍替换 `site.config.ts` 里的占位文案
+- [ ] 用真实自我介绍替换 `src/i18n.tsx` 里的占位文案（中英各一份）
 - [ ] 提供三个真实项目（repo + 截图），替换 `projects.ts` 的示例数据并删除 `placeholder`
 - [ ] 可选：头像 / OG 预览图 / RSS

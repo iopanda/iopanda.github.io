@@ -3,16 +3,17 @@ import ReactMarkdown from 'react-markdown';
 import { useEffect } from 'react';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
-import { categories } from '../site.config';
-import { formatDate, postBySlug, posts } from '../content/posts';
+import { postFor, postsFor } from '../content/posts';
+import { formatDate, localize, switchLocalePath, useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
 
-const categoryName = new Map(categories.map((c) => [c.slug as string, c.name]));
-
 export default function BlogPost() {
+  const locale = useLocale();
+  const t = useStrings();
   const { slug } = useParams();
-  const post = slug ? postBySlug.get(slug) : undefined;
-  usePageMeta(post?.title ?? '未找到', post?.summary);
+  const post = postFor(locale, slug);
+  const list = postsFor(locale);
+  usePageMeta(post?.title ?? t.post.missing.title, post?.summary);
 
   // 换文章时把滚动位置重置到标题
   useEffect(() => {
@@ -24,13 +25,13 @@ export default function BlogPost() {
       <div className="frame">
         <div className="col">
           <header className="page-head">
-            <p className="kicker">404</p>
-            <h1 className="page-title">没有这篇手记</h1>
-            <p className="page-lede">可能是链接写错了，也可能它还在草稿里。</p>
+            <p className="kicker">{t.post.missing.kicker}</p>
+            <h1 className="page-title">{t.post.missing.title}</h1>
+            <p className="page-lede">{t.post.missing.lede}</p>
           </header>
           <div className="filters">
-            <Link className="filter" to="/blog">
-              回到手记列表
+            <Link className="filter" to={localize('/blog', locale)}>
+              {t.post.missing.back}
             </Link>
           </div>
         </div>
@@ -38,24 +39,32 @@ export default function BlogPost() {
     );
   }
 
-  const index = posts.findIndex((candidate) => candidate.slug === post.slug);
-  const newer = index > 0 ? posts[index - 1] : undefined;
-  const older = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
+  const index = list.findIndex((candidate) => candidate.slug === post.slug);
+  const newer = index > 0 ? list[index - 1] : undefined;
+  const older = index >= 0 && index < list.length - 1 ? list[index + 1] : undefined;
+  const base = localize('/blog', locale);
 
   return (
     <div className="frame">
       <div className="col">
-        <article>
+        <article lang={post.translated ? undefined : 'zh-CN'}>
           <header className="article-head">
             <p className="kicker">
-              <Link to={`/blog?c=${post.category}`}>{categoryName.get(post.category)}</Link>
+              <Link to={`${base}?c=${post.category}`}>{t.categories[post.category].name}</Link>
             </p>
             <h1 className="article-title">{post.title}</h1>
             <div className="article-meta">
-              <span>{formatDate(post.date)}</span>
-              <span>{post.readingMinutes} 分钟阅读</span>
+              <span>{formatDate(post.date, locale)}</span>
+              <span>{t.post.minutes(post.readingMinutes)}</span>
             </div>
           </header>
+
+          {post.translated ? null : (
+            <p className="translated-note">
+              {t.post.onlyZh}{' '}
+              <Link to={switchLocalePath(`${base}/${post.slug}`, 'zh')}>{t.post.readZh}</Link>
+            </p>
+          )}
 
           <div className="prose">
             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
@@ -69,22 +78,26 @@ export default function BlogPost() {
                 {tag}
               </span>
             ))}
-            <Link className="back" to="/blog">
-              全部手记
+            <Link className="back" to={base}>
+              {t.post.back}
             </Link>
           </footer>
         </article>
 
-        <nav className="post-nav" aria-label="相邻文章">
+        <nav className="post-nav" aria-label={t.post.older}>
           {older ? (
-            <Link to={`/blog/${older.slug}`}>
-              <span className="dir">← 更早</span>
+            <Link to={`${base}/${older.slug}`}>
+              <span className="dir">
+                ← {t.post.older}
+              </span>
               <span className="link">{older.title}</span>
             </Link>
           ) : null}
           {newer ? (
-            <Link to={`/blog/${newer.slug}`} className="next">
-              <span className="dir">更新 →</span>
+            <Link to={`${base}/${newer.slug}`} className="next">
+              <span className="dir">
+                {t.post.newer} →
+              </span>
               <span className="link">{newer.title}</span>
             </Link>
           ) : null}

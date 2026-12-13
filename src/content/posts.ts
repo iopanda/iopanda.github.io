@@ -1,8 +1,12 @@
-import type { CategorySlug } from '../site.config';
-import { categoryByName, categories } from '../site.config';
+import { allStrings, LOCALES, type Locale } from '../i18n';
+import { categories, type CategorySlug } from '../site.config';
 
 export type Post = {
   slug: string;
+  /** 这篇正文实际使用的语言（缺翻译时会回落到中文） */
+  locale: Locale;
+  /** 当前语言下是否有对应译文 */
+  translated: boolean;
   title: string;
   /** ISO 日期，例如 2026-11-02 */
   date: string;
@@ -93,15 +97,22 @@ function unquote(value: string): string {
   return trimmed;
 }
 
+/** frontmatter 里可以写 slug（ai-basics），也可以写任一语言下的分类名 */
+const categoryLookup = new Map<string, CategorySlug>();
+for (const slug of categories) categoryLookup.set(slug, slug);
+for (const locale of LOCALES) {
+  for (const slug of categories) categoryLookup.set(allStrings[locale].categories[slug].name, slug);
+}
+
 function toCategory(raw: string | string[] | boolean | undefined, file: string): CategorySlug {
   const name = typeof raw === 'string' ? raw : '';
-  const found = categoryByName.get(name);
+  const found = categoryLookup.get(name.trim());
   if (!found) {
     throw new Error(
-      `[posts] ${file} 的分类「${name}」不存在，可选值：${categories.map((c) => c.name).join(' / ')}`,
+      `[posts] ${file} 的分类「${name}」不存在，可选值：${categories.join(' / ')}`,
     );
   }
-  return found.slug;
+  return found;
 }
 
 function estimateReadingMinutes(text: string): number {
@@ -110,55 +121,96 @@ function estimateReadingMinutes(text: string): number {
   return Math.max(1, Math.round(cjk / 350 + words / 200));
 }
 
-const modules = import.meta.glob('./posts/*.md', {
+const modules = import.meta.glob('./posts/*/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
 
-function buildPosts(): Post[] {
-  return Object.entries(modules)
-    .map(([path, raw]) => {
-      const file = path.split('/').pop() ?? path;
-      const slug = file.replace(/\.md$/, '');
-      const { data, body } = parseFrontmatter(raw, file);
+function buildOne(path: string, raw: string, locale: Locale): Post {
+  const file = path.split('/').pop() ?? path;
+  const slug = file.replace(/\.md$/, '');
+  const { data, body } = parseFrontmatter(raw, `${locale}/${file}`);
 
-      const date = typeof data.date === 'string' ? data.date : '';
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        throw new Error(`[posts] ${file} 的 date 需要写成 YYYY-MM-DD，当前是「${date}」`);
-      }
-
-      return {
-        slug,
-        title: typeof data.title === 'string' && data.title ? data.title : slug,
-        date,
-        category: data.category ? toCategory(data.category, file) : FALLBACK_CATEGORY,
-        summary: typeof data.summary === 'string' ? data.summary : '',
-        tags: Array.isArray(data.tags) ? data.tags : [],
-        draft: data.draft === true,
-        body,
-        readingMinutes: estimateReadingMinutes(body),
-      } satisfies Post;
-    })
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
-}
-
-const allPosts = buildPosts();
-
-/** 已发布的文章，按时间倒序 */
-export const posts = allPosts.filter((post) => !post.draft);
-
-export const postBySlug = new Map(posts.map((post) => [post.slug, post]));
-
-export function postsByCategory(): Map<CategorySlug, Post[]> {
-  const grouped = new Map<CategorySlug, Post[]>(categories.map((c) => [c.slug, [] as Post[]]));
-  for (const post of posts) {
-    grouped.get(post.category)!.push(post);
+  const date = typeof data.date === 'string' ? data.date : '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error(`[posts] ${locale}/${file} 的 date 需要写成 YYYY-MM-DD，当前是「${date}」`);
   }
-  return grouped;
+
+  return {
+    slug,
+    locale,
+    translated: true,
+    title: typeof data.title === 'string' && data.title ? data.title : slug,
+    date,
+    category: data.category ? toCategory(data.category, `${locale}/${file}`) : FALLBACK_CATEGORY,
+    summary: typeof data.summary === 'string' ? data.summary : '',
+    tags: Array.isArray(data.tags) ? data.tags : [],
+    draft: data.draft === true,
+    body,
+    readingMinutes: estimateReadingMinutes(body),
+  };
 }
 
-export function formatDate(iso: string): string {
-  const [year, month, day] = iso.split('-');
-  return `${year} 年 ${Number(month)} 月 ${Number(day)} 日`;
+/** 目录结构是 posts/<locale>/<slug>.md，语言从路径里读 */
+function localeOfModule(path: string): Locale {
+  return path.includes('/posts/en/') ? 'en' : 'zh';
+}
+
+function sortPosts(a: Post, b: Post): number {
+  if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+  return a.slug.localeCompare(b.slug);
+}
+
+const rawPosts: Record<Locale, Map<string, Post>> = {
+  zh: new Map(),
+  en: new Map(),
+};
+
+for (const [path, raw] of Object.entries(modules)) {
+  const locale = localeOfModule(path);
+  const post = buildOne(path, raw, locale);
+  const bucket = rawPosts[locale];
+  if (bucket.has(post.slug)) {
+    throw new Error(`[posts] ${locale} 下有两篇同名的 ${post.slug}.md`);
+  }
+  bucket.set(post.slug, post);
+}
+
+/**
+ * 某一语言的已发布文章。英文站优先用译文；
+ * 还没翻译的文章回落到中文原稿，并标记 translated: false，页面会给出提示。
+ */
+function collect(locale: Locale): Post[] {
+  const own = [...rawPosts[locale].values()].filter((post) => !post.draft);
+  if (locale === 'zh') return own.sort(sortPosts);
+
+  const untranslated = [...rawPosts.zh.values()]
+    .filter((post) => !post.draft && !rawPosts.en.has(post.slug))
+    .map((post) => ({ ...post, locale, translated: false }));
+
+  return [...own, ...untranslated].sort(sortPosts);
+}
+
+const published: Record<Locale, Post[]> = { zh: collect('zh'), en: collect('en') };
+const indexes: Record<Locale, Map<string, Post>> = {
+  zh: new Map(published.zh.map((post) => [post.slug, post])),
+  en: new Map(published.en.map((post) => [post.slug, post])),
+};
+
+export function postsFor(locale: Locale): Post[] {
+  return published[locale];
+}
+
+/** 兼容默认语言的中文列表（首屏首页用） */
+export const posts = published.zh;
+
+export function postFor(locale: Locale, slug: string | undefined): Post | undefined {
+  return slug ? indexes[locale].get(slug) : undefined;
+}
+
+export function postsByCategory(locale: Locale): Map<CategorySlug, Post[]> {
+  const grouped = new Map<CategorySlug, Post[]>(categories.map((slug) => [slug, [] as Post[]]));
+  for (const post of published[locale]) grouped.get(post.category)!.push(post);
+  return grouped;
 }

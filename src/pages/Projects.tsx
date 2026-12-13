@@ -1,22 +1,25 @@
 import { projects } from '../content/projects';
 import { site } from '../site.config';
+import { useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
 
 export default function Projects() {
-  usePageMeta('造物', '正在做和做过的东西。');
+  const locale = useLocale();
+  const t = useStrings();
+  usePageMeta(t.projects.title, t.projects.ledeBefore + site.links.github + t.projects.ledeAfter);
 
   return (
     <div className="frame">
       <div className="col">
         <header className="page-head">
-          <p className="kicker">making</p>
-          <h1 className="page-title">造物</h1>
+          <p className="kicker">{t.projects.kicker}</p>
+          <h1 className="page-title">{t.projects.title}</h1>
           <p className="page-lede">
-            一些为了自己顺手而做的东西。代码在{' '}
+            {t.projects.ledeBefore}
             <a className="link-prose" href={site.links.github} target="_blank" rel="noreferrer">
               GitHub
-            </a>{' '}
-            上，欢迎拿去改。
+            </a>
+            {t.projects.ledeAfter}
           </p>
         </header>
 
@@ -25,13 +28,13 @@ export default function Projects() {
             <div className="project-head">
               <h2 className="project-name">{project.name}</h2>
               <div className="project-side">
-                {project.placeholder ? <span className="badge">示例</span> : null}
+                {project.placeholder ? <span className="badge">{t.projects.badge}</span> : null}
                 {project.year ? <span className="project-year">{project.year}</span> : null}
               </div>
             </div>
 
-            <p className="project-tagline">{project.tagline}</p>
-            <p className="project-desc">{project.description}</p>
+            <p className="project-tagline">{project.tagline[locale]}</p>
+            <p className="project-desc">{project.description[locale]}</p>
 
             <div className="project-meta">
               <a href={`https://github.com/${project.repo}`} target="_blank" rel="noreferrer">
@@ -39,14 +42,19 @@ export default function Projects() {
               </a>
               {project.url ? (
                 <a href={project.url} target="_blank" rel="noreferrer">
-                  查看
+                  {t.projects.visit}
                 </a>
               ) : null}
-              <span className="tag-list">{project.tags.join(' · ')}</span>
+              <span className="tag-list">{project.tags[locale].join(' · ')}</span>
             </div>
 
-            <a className="project-cover" href={`https://github.com/${project.repo}`} target="_blank" rel="noreferrer">
-              <img src={project.cover} alt={project.coverAlt} loading="lazy" decoding="async" />
+            <a
+              className="project-cover"
+              href={`https://github.com/${project.repo}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img src={project.cover} alt={project.coverAlt[locale]} loading="lazy" decoding="async" />
             </a>
           </article>
         ))}

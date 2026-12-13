@@ -1,6 +1,6 @@
-// 为每个路由生成一份静态 HTML（标题、描述、OG 标签），
-// 让 /blog、/projects、/blog/<slug> 在 GitHub Pages 上直接返回 200，
-// 并且分享到聊天工具时能显示正确的标题与简介。页面内容仍由 React 接管。
+// 为每个路由生成一份静态 HTML（标题、描述、OG 标签、hreflang），
+// 让 /blog、/en/blog、/blog/<slug> 这些路径在 GitHub Pages 上直接返回 200，
+// 并且分享到聊天工具时能显示对应语言的标题与简介。页面内容仍由 React 接管。
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -9,6 +9,45 @@ const root = process.cwd();
 const dist = path.join(root, 'dist');
 const postsDir = path.join(root, 'src/content/posts');
 const ORIGIN = 'https://iopanda.github.io';
+
+const LOCALES = [
+  {
+    code: 'zh',
+    htmlLang: 'zh-CN',
+    ogLocale: 'zh_CN',
+    prefix: '',
+    blog: {
+      title: '手记',
+      description: '按类别归档的学习与做事记录：AI 基础、架构方法、企业管理、碎碎念。',
+    },
+    projects: {
+      title: '造物',
+      description: '自己写的开源项目：每个解决一个具体问题，附仓库与截图。',
+    },
+    home: {
+      description: '在东京做后端与基础设施。这里记录读过、写过、以及想明白的。',
+    },
+    categoryOf: null,
+  },
+  {
+    code: 'en',
+    htmlLang: 'en',
+    ogLocale: 'en_US',
+    prefix: '/en',
+    blog: {
+      title: 'Writing',
+      description: 'Notes on AI, architecture, and engineering management, grouped by category.',
+    },
+    projects: {
+      title: 'Making',
+      description: 'Open-source tools I wrote: each solves one concrete problem, with repo and screenshot.',
+    },
+    home: {
+      description: 'Backend and infrastructure in Tokyo. Notes on what I read, what I build, and what clicked.',
+    },
+    categoryOf: null,
+  },
+];
 
 function parseFrontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -34,74 +73,129 @@ function parseFrontmatter(raw) {
   return data;
 }
 
-const template = await readFile(path.join(dist, 'index.html'), 'utf8');
-const files = (await readdir(postsDir)).filter((file) => file.endsWith('.md'));
-
-const posts = [];
-for (const file of files) {
-  const raw = await readFile(path.join(postsDir, file), 'utf8');
-  const data = parseFrontmatter(raw);
-  if (data.draft === true) continue;
-  posts.push({
-    slug: file.replace(/\.md$/, ''),
-    title: String(data.title ?? ''),
-    summary: String(data.summary ?? ''),
-    date: String(data.date ?? ''),
-    category: String(data.category ?? ''),
-  });
+async function readPosts(locale) {
+  const dir = path.join(postsDir, locale);
+  if (!existsSync(dir)) return [];
+  const files = (await readdir(dir)).filter((file) => file.endsWith('.md'));
+  const posts = [];
+  for (const file of files) {
+    const raw = await readFile(path.join(dir, file), 'utf8');
+    const data = parseFrontmatter(raw);
+    if (data.draft === true) continue;
+    posts.push({
+      slug: file.replace(/\.md$/, ''),
+      title: String(data.title ?? ''),
+      summary: String(data.summary ?? ''),
+      date: String(data.date ?? ''),
+      category: String(data.category ?? ''),
+    });
+  }
+  return posts;
 }
 
-const routes = [
-  { path: '/blog', title: '手记', type: 'website', description: '按类别归档的学习与做事记录：AI 基础、架构方法、企业管理、碎碎念。' },
-  { path: '/projects', title: '造物', type: 'website', description: '自己写的开源项目：每个解决一个具体问题，附仓库与截图。' },
-  ...posts.map((post) => ({
-    path: `/blog/${post.slug}`,
-    title: post.title,
-    type: 'article',
-    description: post.summary || `${post.category} · ${post.date}`,
-  })),
-];
+const template = await readFile(path.join(dist, 'index.html'), 'utf8');
+const posts = {};
+for (const locale of LOCALES) posts[locale.code] = await readPosts(locale.code);
+
+/** 每种语言的页面清单；英文站包含还没翻译、回落成中文的文章 */
+function routesFor(locale) {
+  const ownSlugs = new Set(posts[locale.code].map((post) => post.slug));
+  const fallback = locale.code === 'en' ? posts.zh.filter((post) => !ownSlugs.has(post.slug)) : [];
+  const list = [...posts[locale.code], ...fallback];
+  const prefix = locale.prefix;
+
+  return [
+    {
+      path: prefix === '' ? '/' : prefix,
+      title: '',
+      type: 'website',
+      description: locale.home.description,
+    },
+    {
+      path: `${prefix}/blog`,
+      title: locale.blog.title,
+      type: 'website',
+      description: locale.blog.description,
+    },
+    {
+      path: `${prefix}/projects`,
+      title: locale.projects.title,
+      type: 'website',
+      description: locale.projects.description,
+    },
+    ...list.map((post) => ({
+      path: `${prefix}/blog/${post.slug}`,
+      title: post.title,
+      type: 'article',
+      description: post.summary || `${post.category} · ${post.date}`,
+    })),
+  ];
+}
 
 const hasOgImage = existsSync(path.join(dist, 'og.png'));
 
 function escapeHtml(value) {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-console.log(`==> 生成 ${routes.length} 个静态路由`);
+function counterpart(localeCode, routePath) {
+  if (localeCode === 'zh') {
+    return routePath === '/' ? '/en' : `/en${routePath}`;
+  }
+  return routePath.replace(/^\/en(?=\/|$)/, '') || '/';
+}
 
-for (const route of routes) {
-  const fullTitle = `${route.title} · iopanda`;
-  const url = `${ORIGIN}${route.path}`;
-  const description = escapeHtml(route.description);
+console.log(`==> 生成静态路由（zh / en）`);
 
-  let html = template
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(fullTitle)}</title>`)
-    .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
-      `<meta name="description" content="${description}" />`,
-    );
+for (const locale of LOCALES) {
+  for (const route of routesFor(locale)) {
+    const fullTitle = route.title ? `${route.title} · iopanda` : 'iopanda';
+    const url = `${ORIGIN}${route.path}`;
+    const description = escapeHtml(route.description);
+    const other = counterpart(locale.code, route.path);
+    const otherLocale = locale.code === 'zh' ? LOCALES[1] : LOCALES[0];
+    const zhPath = locale.code === 'zh' ? route.path : other;
+    const enPath = locale.code === 'en' ? route.path : other;
 
-  const head = [
-    `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:type" content="${route.type}" />`,
-    `<meta property="og:site_name" content="iopanda" />`,
-    `<meta property="og:title" content="${escapeHtml(fullTitle)}" />`,
-    `<meta property="og:description" content="${description}" />`,
-    `<meta property="og:url" content="${url}" />`,
-    hasOgImage ? `<meta property="og:image" content="${ORIGIN}/og.png" />` : '',
-    `<meta name="twitter:card" content="${hasOgImage ? 'summary_large_image' : 'summary'}" />`,
-  ]
-    .filter(Boolean)
-    .join('\n    ');
+    let html = template
+      .replace(/<html\s+lang="[^"]*"/, `<html lang="${locale.htmlLang}"`)
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(fullTitle)}</title>`)
+      .replace(
+        /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
+        `<meta name="description" content="${description}" />`,
+      );
 
-  html = html.replace('</head>', `  ${head}\n  </head>`);
+    const head = [
+      `<link rel="canonical" href="${url}" />`,
+      `<link rel="alternate" hreflang="zh-CN" href="${ORIGIN}${zhPath}" />`,
+      `<link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}" />`,
+      `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${zhPath}" />`,
+      `<meta property="og:type" content="${route.type}" />`,
+      `<meta property="og:site_name" content="iopanda" />`,
+      `<meta property="og:title" content="${escapeHtml(fullTitle)}" />`,
+      `<meta property="og:description" content="${description}" />`,
+      `<meta property="og:url" content="${url}" />`,
+      `<meta property="og:locale" content="${locale.ogLocale}" />`,
+      `<meta property="og:locale:alternate" content="${otherLocale.ogLocale}" />`,
+      hasOgImage ? `<meta property="og:image" content="${ORIGIN}/og.png" />` : '',
+      `<meta name="twitter:card" content="${hasOgImage ? 'summary_large_image' : 'summary'}" />`,
+    ]
+      .filter(Boolean)
+      .join('\n    ');
 
-  // 写成 blog.html / blog/<slug>.html：GitHub Pages 会用它们响应无扩展名的路径，
-  // 既不产生 /blog/ 这样的 301，也不会和同名目录（例如 /media/projects）冲突。
-  const target = path.join(dist, `${route.path.replace(/^\//, '')}.html`);
-  await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, html, 'utf8');
+    html = html.replace('</head>', `  ${head}\n  </head>`);
+
+    // 写成 blog.html / blog/<slug>.html：GitHub Pages 会用它们响应无扩展名的路径，
+    // 既不产生 /blog/ 这样的 301，也不会和同名目录（例如 /media/projects）冲突。
+    const relative = route.path === '/' ? 'index.html' : `${route.path.replace(/^\//, '')}.html`;
+    const target = path.join(dist, relative);
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, html, 'utf8');
+  }
 }
 
 console.log('==> 完成');
