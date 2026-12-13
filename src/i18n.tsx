@@ -69,6 +69,11 @@ type Strings = {
     reset: string;
     legend: { post: string; category: string; tag: string };
     aria: string;
+    local: string;
+    localHint: string;
+    teaser: string;
+    teaserLede: string;
+    open: string;
   };
   notFound: { kicker: string; title: string; lede: string; home: string; blog: string };
   footer: {
@@ -141,6 +146,11 @@ export const strings: Record<Locale, Strings> = {
       reset: '重新排布',
       legend: { post: '手记', category: '分类', tag: '标签' },
       aria: '知识图谱：手记、分类与标签之间的关联',
+      local: '本地图谱',
+      localHint: '这一篇、它的分类与标签，加上同分类或共享标签的手记；点节点就能跳过去。',
+      teaser: '知识图谱',
+      teaserLede: '手记、分类、标签连成一张网，点进去可以拖着看。',
+      open: '打开完整图谱',
     },
     notFound: {
       kicker: 'error',
@@ -223,6 +233,11 @@ export const strings: Record<Locale, Strings> = {
       reset: 'Re-layout',
       legend: { post: 'Notes', category: 'Category', tag: 'Tags' },
       aria: 'Knowledge graph of notes, categories and tags',
+      local: 'Local graph',
+      localHint: 'This note, its category and tags, plus notes in the same category or sharing a tag. Click a node to jump.',
+      teaser: 'Knowledge graph',
+      teaserLede: 'Notes, categories and tags as one network you can drag around.',
+      open: 'Open the full graph',
     },
     notFound: {
       kicker: 'error',

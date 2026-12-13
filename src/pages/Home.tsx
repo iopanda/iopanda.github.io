@@ -1,12 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { postsFor } from '../content/posts';
 import { projects } from '../content/projects';
-import { site } from '../site.config';
+import { categories, site } from '../site.config';
 import { localize, useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
 import { useTheme } from '../theme';
 import MatrixOverlay from '../components/MatrixOverlay';
+import KnowledgeGraph from '../components/KnowledgeGraph';
+import { buildGraph } from '../lib/graph';
 import { PostRow } from '../components/Row';
 
 const more = (
@@ -23,6 +25,12 @@ export default function Home() {
   const { theme } = useTheme();
   const latest = postsFor(locale).slice(0, 5);
   const works = projects.slice(0, 3);
+
+  // 首页只放一张缩小的全站图谱，点击进 /graph
+  const graph = useMemo(
+    () => buildGraph(postsFor(locale), categories, t.categories, localize('/blog', locale)),
+    [locale, t],
+  );
 
   const [egg, setEgg] = useState(false);
   const rolled = useRef(false);
@@ -151,6 +159,28 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section className="section graph-teaser" aria-labelledby="graph-teaser">
+            <div className="section-head">
+              <h2 className="section-label" id="graph-teaser">
+                {t.graph.teaser}
+              </h2>
+              <Link className="section-more" to={localize('/graph', locale)}>
+                {t.graph.open} {more}
+              </Link>
+            </div>
+            <p className="section-lede">{t.graph.teaserLede}</p>
+            <Link className="graph-teaser-link" to={localize('/graph', locale)} aria-label={t.graph.open}>
+              <KnowledgeGraph
+                nodes={graph.nodes}
+                links={graph.links}
+                resetLabel={t.graph.reset}
+                ariaLabel={t.graph.aria}
+                kindLabels={t.graph.legend}
+                variant="mini"
+              />
+            </Link>
           </section>
         </div>
       </div>

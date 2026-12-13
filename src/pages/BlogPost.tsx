@@ -8,6 +8,8 @@ import { formatDate, localize, switchLocalePath, useLocale, useStrings } from '.
 import { usePageMeta } from '../lib/meta';
 import { collectHeadings } from '../lib/toc';
 import Toc from '../components/Toc';
+import KnowledgeGraph from '../components/KnowledgeGraph';
+import { buildLocalGraph } from '../lib/graph';
 
 export default function BlogPost() {
   const locale = useLocale();
@@ -15,9 +17,16 @@ export default function BlogPost() {
   const { slug } = useParams();
   const post = postFor(locale, slug);
   const list = postsFor(locale);
+  const base = localize('/blog', locale);
   usePageMeta(post?.title ?? t.post.missing.title, post?.summary);
 
   const headings = useMemo(() => (post ? collectHeadings(post.body) : []), [post]);
+
+  // 本地图谱：当前这篇 + 分类 + 标签 + 共享标签的手记
+  const local = useMemo(
+    () => (post ? buildLocalGraph(post, list, t.categories, base) : null),
+    [post, list, t, base],
+  );
 
   // 换文章时把滚动位置重置到标题
   useEffect(() => {
@@ -60,8 +69,6 @@ export default function BlogPost() {
   const index = list.findIndex((candidate) => candidate.slug === post.slug);
   const newer = index > 0 ? list[index - 1] : undefined;
   const older = index >= 0 && index < list.length - 1 ? list[index + 1] : undefined;
-  const base = localize('/blog', locale);
-
   return (
     <div className="frame article-frame">
       <div className="col">
@@ -120,6 +127,28 @@ export default function BlogPost() {
             </Link>
           ) : null}
         </nav>
+
+        {local ? (
+          <section className="local-graph" aria-labelledby="local-graph-title">
+            <div className="section-head">
+              <h2 className="section-label" id="local-graph-title">
+                {t.graph.local}
+              </h2>
+              <Link className="section-more" to={localize('/graph', locale)}>
+                {t.graph.open}
+              </Link>
+            </div>
+            <p className="local-graph-hint">{t.graph.localHint}</p>
+            <KnowledgeGraph
+              nodes={local.nodes}
+              links={local.links}
+              resetLabel={t.graph.reset}
+              ariaLabel={t.graph.aria}
+              kindLabels={t.graph.legend}
+              variant="local"
+            />
+          </section>
+        ) : null}
       </div>
 
       <Toc items={headings} />

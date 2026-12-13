@@ -41,7 +41,8 @@ src/
     MatrixOverlay.tsx     # 彩蛋：全屏字符雨
     Row.tsx               # 列表行（箭头 + 标题 + 右侧元信息）
     Toc.tsx               # 文章右侧目录（滚动高亮 + 点击跳转）
-    KnowledgeGraph.tsx    # 知识图谱 canvas（力导向、拖动、缩放、悬停高亮）
+    KnowledgeGraph.tsx    # 知识图谱 canvas（力导向、三种尺寸：整页 / 文章邻域 / 首页缩略）
+  lib/graph.ts            # 图谱数据：全站图与「本地图谱」的节点、权重
   pages/                  # Home / Blog / BlogPost / Projects / Graph / NotFound
   styles/global.css       # 设计令牌与全部样式
 public/
@@ -63,7 +64,7 @@ scripts/
 - **页脚仪表盘**：位置、东京时间（`Asia/Tokyo`，30 秒刷新）、GitHub、内容数量，外加版本号 `Rev <git sha>`（构建时由 `vite.config.ts` 注入 `__GIT_SHA__`）。
 - **对比度**：正文 `#3c3c3c` / `#d7d7d7`，次要文字亮色 `#6b6b6b`、暗色 `#919191`，均 ≥ 4.5:1。
 - **文章目录**：正文 600px 右侧留一条 200px 的窄栏（`justify-content: space-between` 顶到内容右缘），`Toc.tsx` 解析 h2/h3、补锚点、滚动时高亮当前节；窄于 1120px 自动收起。
-- **知识图谱**：`/graph` 把「手记—分类—标签」连成一张图，数据完全来自 frontmatter，不额外维护。`KnowledgeGraph.tsx` 是手写的力导向：斥力按画布长宽比做各向异性、弹簧沿边、拖节点、拖背景平移、滚轮缩放、悬停高亮邻居并可点进文章；主题切换时从 CSS 变量重读颜色。
+- **知识图谱**：`/graph` 把「手记—分类—标签」连成一张图，数据完全来自 frontmatter，不额外维护。`KnowledgeGraph.tsx` 是手写的力导向：斥力按画布长宽比做各向异性、弹簧沿边、拖节点、拖背景平移、滚轮缩放、悬停高亮邻居并可点进文章；主题切换时从 CSS 变量重读颜色。`lib/graph.ts` 同时产出三种视图：整页图、文章页的**本地图谱**（当前这篇 + 分类 + 标签 + 同分类或共享标签的邻居，当前节点带虚线环）、首页的缩略图（`variant="mini"`，只标关键节点，整块可点进 `/graph`）。节点带轻微发光，连线粗细随权重变化，标签字号随连接数增长。
 
 改版时只需要动 `src/styles/global.css` 顶部的变量：`--accent` 换主色，`--col` 改列宽，`--text-prose` 改正文字号。
 

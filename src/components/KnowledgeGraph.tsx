@@ -8,9 +8,13 @@ export type GraphNode = {
   href?: string;
   /** 手记用它放大圆点（按阅读时长），分类与标签固定 */
   weight: number;
+  /** 连到它的线条数，用来放大标签字号 */
+  degree?: number;
+  /** 本地图谱里当前这篇：外面加一圈虚线环 */
+  core?: boolean;
 };
 
-export type GraphLink = { source: string; target: string };
+export type GraphLink = { source: string; target: string; weight?: number };
 
 type Props = {
   nodes: GraphNode[];
@@ -18,6 +22,9 @@ type Props = {
   resetLabel: string;
   ariaLabel: string;
   kindLabels: Record<GraphNode['kind'], string>;
+  /** full = 整页；local = 文章页的邻域；mini = 首页入口 */
+  variant?: 'full' | 'local' | 'mini';
+  height?: number;
 };
 
 type SimNode = GraphNode & {
@@ -28,14 +35,14 @@ type SimNode = GraphNode & {
   r: number;
 };
 
-type Edge = { a: SimNode; b: SimNode; rest: number };
+type Edge = { a: SimNode; b: SimNode; rest: number; w: number };
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
 function radiusOf(node: GraphNode): number {
-  if (node.kind === 'category') return 9;
-  if (node.kind === 'post') return 4 + Math.min(node.weight, 12) * 0.45;
-  return 3.4;
+  const base =
+    node.kind === 'category' ? 9 : node.kind === 'post' ? 4 + Math.min(node.weight, 12) * 0.45 : 3.4;
+  return node.core ? base * 1.35 + 1 : base;
 }
 
 /**
@@ -44,7 +51,17 @@ function radiusOf(node: GraphNode): number {
  * 纯 canvas + 手写力导向：斥力把节点推开，边当弹簧拉回来，中间再加一点向心力。
  * 交互：拖节点、拖背景平移、滚轮缩放、双击重排；悬停高亮相邻节点并让链路发亮。
  */
-export default function KnowledgeGraph({ nodes, links, resetLabel, ariaLabel, kindLabels }: Props) {
+export default function KnowledgeGraph({
+  nodes,
+  links,
+  resetLabel,
+  ariaLabel,
+  kindLabels,
+  variant = 'full',
+  height,
+}: Props) {
+  const interactive = variant !== 'mini';
+  const labelMode = variant === 'mini' ? 'key' : 'all';
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const navigate = useNavigate();
@@ -80,7 +97,12 @@ export default function KnowledgeGraph({ nodes, links, resetLabel, ariaLabel, ki
         const a = byId.get(link.source);
         const b = byId.get(link.target);
         if (!a || !b) return null;
-        return { a, b, rest: a.kind === 'category' || b.kind === 'category' ? 92 : 58 };
+        return {
+          a,
+          b,
+          rest: a.kind === 'category' || b.kind === 'category' ? 92 : 58,
+          w: link.weight ?? 1,
+        };
       })
       .filter((edge): edge is Edge => edge !== null);
 
@@ -264,13 +286,16 @@ export default function KnowledgeGraph({ nodes, links, resetLabel, ariaLabel, ki
         const lit = hover !== null && (edge.a === hover || edge.b === hover);
         const dim = hover !== null && !lit;
         ctx.strokeStyle = lit ? color.accent : color.hairline;
-        ctx.globalAlpha = dim ? 0.12 : lit ? 0.85 : 0.55;
-        ctx.lineWidth = (lit ? 1.4 : 1) / view.zoom;
+        // 连线粗细跟着权重走：连到中心节点、或两端都不止一条线的更粗更实
+        ctx.globalAlpha = dim ? 0.1 : lit ? 0.9 : 0.3 + Math.min(0.3, edge.w * 0.08);
+        ctx.lineWidth = (lit ? 1.5 : 0.6 + edge.w * 0.28) / view.zoom;
         ctx.beginPath();
         ctx.moveTo(edge.a.x, edge.a.y);
         ctx.lineTo(edge.b.x, edge.b.y);
         ctx.stroke();
       }
+
+      const labelBoxes: Array<{ x: number; y: number; w: number; h: number }> = [];
 
       for (const node of sim) {
         const isHover = node === hover;
@@ -279,6 +304,10 @@ export default function KnowledgeGraph({ nodes, links, resetLabel, ariaLabel, ki
         const radius = node.r * (isHover ? pulse : 1) * (0.6 + 0.4 * ease);
 
         ctx.globalAlpha = dim ? 0.18 : ease;
+
+        // Obsidian 那种轻微发光：暗色下尤其明显，亮色下只是让点更实
+        ctx.shadowColor = isHover || node.core ? color.accent : color.ink;
+        ctx.shadowBlur = node.kind === 'post' ? 14 : node.kind === 'category' ? 10 : 0;
 
         if (node.kind === 'category') {
           ctx.fillStyle = color.panel;
@@ -289,7 +318,7 @@ export default function KnowledgeGraph({ nodes, links, resetLabel, ariaLabel, ki
           ctx.fill();
           ctx.stroke();
         } else if (node.kind === 'post') {
-          ctx.fillStyle = isHover ? color.accent : color.ink;
+          ctx.fillStyle = isHover || node.core ? color.accent : color.ink;
           ctx.beginPath();
           ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
           ctx.fill();
@@ -303,6 +332,19 @@ export default function KnowledgeGraph({ nodes, links, resetLabel, ariaLabel, ki
           ctx.stroke();
         }
 
+        ctx.shadowBlur = 0;
+
+        if (node.core) {
+          ctx.strokeStyle = color.accent;
+          ctx.globalAlpha = 0.75;
+          ctx.lineWidth = 1.2 / view.zoom;
+          ctx.setLineDash([3 / view.zoom, 4 / view.zoom]);
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, radius + 7 / view.zoom, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
         if (isHover) {
           ctx.strokeStyle = color.accent;
           ctx.globalAlpha = 0.5;
@@ -312,16 +354,35 @@ export default function KnowledgeGraph({ nodes, links, resetLabel, ariaLabel, ki
           ctx.stroke();
         }
 
+        // 标签字号随连接数变化；小尺寸下只标出关键节点，避免糊成一团
+        const degree = node.degree ?? 0;
+        const showLabel =
+          labelMode === 'all' ||
+          node.kind === 'category' ||
+          node.core ||
+          isHover ||
+          isRelated ||
+          degree >= (labelMode === 'key' ? 4 : 2);
+        if (!showLabel) continue;
+        const size = (node.kind === 'category' ? 11.5 : 10.5) + Math.min(degree, 6) * 0.35;
         ctx.globalAlpha = dim ? 0.12 : ease;
-        ctx.fillStyle = node.kind === 'category' ? color.ink : color.body;
-        ctx.font = `500 ${node.kind === 'category' ? 11.5 : 11}px ${mono}`;
+        ctx.fillStyle = node.kind === 'category' || node.core ? color.ink : color.body;
+        ctx.font = `${node.core ? 600 : 500} ${size}px ${mono}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
+        const textWidth = ctx.measureText(node.label).width;
+        labelBoxes.push({
+          x: node.x - textWidth / 2,
+          y: node.y + radius + 6 / view.zoom,
+          w: textWidth,
+          h: size * 1.15,
+        });
         ctx.fillText(node.label, node.x, node.y + radius + 6 / view.zoom);
       }
 
       ctx.restore();
       ctx.globalAlpha = 1;
+      canvas.dataset.labels = JSON.stringify(labelBoxes);
     };
 
     const loop = (now: number) => {
@@ -470,13 +531,15 @@ export default function KnowledgeGraph({ nodes, links, resetLabel, ariaLabel, ki
       needsDraw = true;
     };
 
-    canvas.addEventListener('pointerdown', onPointerDown);
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerup', onPointerUp);
-    canvas.addEventListener('pointercancel', onPointerUp);
-    canvas.addEventListener('pointerleave', onPointerLeave);
-    canvas.addEventListener('click', onClick);
-    canvas.addEventListener('wheel', onWheel, { passive: false });
+    if (interactive) {
+      canvas.addEventListener('pointerdown', onPointerDown);
+      canvas.addEventListener('pointermove', onPointerMove);
+      canvas.addEventListener('pointerup', onPointerUp);
+      canvas.addEventListener('pointercancel', onPointerUp);
+      canvas.addEventListener('pointerleave', onPointerLeave);
+      canvas.addEventListener('click', onClick);
+      canvas.addEventListener('wheel', onWheel, { passive: false });
+    }
 
     resize();
 
@@ -494,30 +557,40 @@ export default function KnowledgeGraph({ nodes, links, resetLabel, ariaLabel, ki
       window.clearTimeout(fitTimer);
       observer.disconnect();
       themeObserver.disconnect();
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerup', onPointerUp);
-      canvas.removeEventListener('pointercancel', onPointerUp);
-      canvas.removeEventListener('pointerleave', onPointerLeave);
-      canvas.removeEventListener('click', onClick);
-      canvas.removeEventListener('wheel', onWheel);
+      if (interactive) {
+        canvas.removeEventListener('pointerdown', onPointerDown);
+        canvas.removeEventListener('pointermove', onPointerMove);
+        canvas.removeEventListener('pointerup', onPointerUp);
+        canvas.removeEventListener('pointercancel', onPointerUp);
+        canvas.removeEventListener('pointerleave', onPointerLeave);
+        canvas.removeEventListener('click', onClick);
+        canvas.removeEventListener('wheel', onWheel);
+      }
     };
-  }, [nodes, links, navigate]);
+  }, [nodes, links, navigate, interactive]);
 
   return (
-    <div className="graph-stage" ref={wrapRef}>
+    <div
+      className={`graph-stage graph-stage-${variant}`}
+      ref={wrapRef}
+      style={height ? { height } : undefined}
+    >
       <canvas ref={canvasRef} role="img" aria-label={ariaLabel} />
-      <button type="button" className="graph-reset" onClick={() => resetRef.current()}>
-        {resetLabel}
-      </button>
-      <p className="graph-caption" aria-live="polite">
-        {hovered ? (
-          <>
-            <span className="graph-caption-kind">{kindLabels[hovered.kind]}</span>
-            <span>{hovered.label}</span>
-          </>
-        ) : null}
-      </p>
+      {interactive ? (
+        <button type="button" className="graph-reset" onClick={() => resetRef.current()}>
+          {resetLabel}
+        </button>
+      ) : null}
+      {interactive ? (
+        <p className="graph-caption" aria-live="polite">
+          {hovered ? (
+            <>
+              <span className="graph-caption-kind">{kindLabels[hovered.kind]}</span>
+              <span>{hovered.label}</span>
+            </>
+          ) : null}
+        </p>
+      ) : null}
     </div>
   );
 }

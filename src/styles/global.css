@@ -1224,6 +1224,53 @@ main {
   pointer-events: none;
 }
 
+.graph-stage-local {
+  margin-top: 1.35rem;
+  height: 340px;
+}
+
+.graph-stage-mini {
+  margin-top: 0;
+  height: 230px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+}
+
+.graph-stage-mini canvas {
+  cursor: pointer;
+}
+
+.local-graph {
+  margin-top: 3.25rem;
+}
+
+.local-graph-hint {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+}
+
+.section-lede {
+  max-width: 34em;
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.graph-teaser-link {
+  display: block;
+  margin-top: 1rem;
+  color: inherit;
+}
+
+.graph-teaser-link:hover .graph-stage-mini,
+.graph-teaser-link:focus-visible .graph-stage-mini {
+  border-color: var(--accent);
+}
+
 .graph-caption-kind {
   color: var(--accent);
   letter-spacing: 0.14em;
@@ -1375,6 +1422,14 @@ main {
 
   .graph-stage {
     height: 62vh;
+  }
+
+  .graph-stage-local {
+    height: 300px;
+  }
+
+  .graph-stage-mini {
+    height: 200px;
   }
 
   .graph-foot {
