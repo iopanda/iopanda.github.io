@@ -22,48 +22,49 @@ export default function Graph() {
   usePageMeta(t.graph.title, t.graph.lede(notes.length, tagCount));
 
   return (
-    <div className="frame">
-      <div className="col">
-        <header className="page-head">
+    <div className="graph-page">
+      <header className="frame graph-page-head">
+        <div className="col">
           <p className="kicker">{t.graph.kicker}</p>
           <h1 className="page-title">{t.graph.title}</h1>
           <p className="page-lede">{t.graph.lede(notes.length, tagCount)}</p>
-        </header>
-      </div>
-
-      <KnowledgeGraph
-        nodes={nodes}
-        links={links}
-        resetLabel={t.graph.reset}
-        ariaLabel={t.graph.aria}
-        kindLabels={t.graph.legend}
-      />
-
-      <div className="col graph-foot">
-        <p className="graph-hint">{t.graph.hint}</p>
-        <ul className="graph-legend" aria-hidden="true">
-          <li>
-            <span className="legend-dot is-post" />
-            {t.graph.legend.post}
-          </li>
-          <li>
-            <span className="legend-dot is-category" />
-            {t.graph.legend.category}
-          </li>
-          <li>
-            <span className="legend-dot is-tag" />
-            {t.graph.legend.tag}
-          </li>
-        </ul>
-
-        <ul className="sr-only">
-          {notes.map((note) => (
-            <li key={note.slug}>
-              <Link to={`${base}/${note.slug}`}>{note.title}</Link>
+        </div>
+        <div className="graph-page-side">
+          <p className="graph-hint">{t.graph.hint}</p>
+          <ul className="graph-legend" aria-hidden="true">
+            <li>
+              <span className="legend-dot is-post" />
+              {t.graph.legend.post}
             </li>
-          ))}
-        </ul>
+            <li>
+              <span className="legend-dot is-category" />
+              {t.graph.legend.category}
+            </li>
+            <li>
+              <span className="legend-dot is-tag" />
+              {t.graph.legend.tag}
+            </li>
+          </ul>
+        </div>
+      </header>
+
+      <div className="frame graph-fill">
+        <KnowledgeGraph
+          nodes={nodes}
+          links={links}
+          resetLabel={t.graph.reset}
+          ariaLabel={t.graph.aria}
+          kindLabels={t.graph.legend}
+        />
       </div>
+
+      <ul className="sr-only">
+        {notes.map((note) => (
+          <li key={note.slug}>
+            <Link to={`${base}/${note.slug}`}>{note.title}</Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

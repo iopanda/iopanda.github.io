@@ -1544,6 +1544,114 @@ main {
   text-transform: uppercase;
 }
 
+/* ---------- /graph：画布填满整屏 ---------- */
+
+.shell.is-graph {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.shell.is-graph main {
+  flex: 1;
+  min-height: 0;
+  padding-top: calc(var(--bar) + 1.5rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.shell.is-graph main > .crumbs {
+  flex: none;
+  padding-bottom: 1.5rem;
+}
+
+.shell.is-graph .site-footer {
+  display: none;
+}
+
+.graph-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.graph-page-head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.graph-page-head .page-title {
+  margin-top: 0.6rem;
+  font-size: clamp(1.9rem, 1.5rem + 1.5vw, 2.5rem);
+}
+
+.graph-page-head .page-lede {
+  margin-top: 0.55rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.graph-page-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  max-width: 22rem;
+  text-align: right;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+}
+
+.graph-fill {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.graph-fill .graph-stage {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  margin-top: 0;
+  border-bottom: 0;
+}
+
+@media (max-height: 40rem) {
+  .graph-page-head .kicker,
+  .graph-page-head .page-lede {
+    display: none;
+  }
+
+  .graph-page-head .page-title {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 56rem) {
+  .graph-page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .graph-page-side {
+    align-items: flex-start;
+    max-width: none;
+    text-align: left;
+  }
+
+  .graph-page-side .graph-hint {
+    display: none;
+  }
+}
+
 .graph-foot {
   display: flex;
   flex-wrap: wrap;

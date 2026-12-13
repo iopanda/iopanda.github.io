@@ -143,6 +143,8 @@ export default function Layout() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const notes = postsFor(locale);
+  const bare = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+  const isGraph = bare === '/graph';
 
   // 语言偏好：曾经选过英文的人再打开首页，直接进 /en
   useEffect(() => {
@@ -162,7 +164,7 @@ export default function Layout() {
   }, [locale]);
 
   return (
-    <div className="shell">
+    <div className={isGraph ? 'shell is-graph' : 'shell'}>
       <a className="skip" href="#main">
         {t.skip}
       </a>
