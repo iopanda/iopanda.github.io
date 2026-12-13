@@ -9,6 +9,7 @@ export const site = {
   links: {
     github: 'https://github.com/iopanda',
     email: '',
+    linkedin: '',
   },
 } as const;
 

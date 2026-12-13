@@ -14,6 +14,7 @@ import {
 } from '../i18n';
 import { useTheme, type ThemePref } from '../theme';
 import DotGrid from './DotGrid';
+import Breadcrumbs from './Breadcrumbs';
 
 const REV = typeof __GIT_SHA__ === 'string' ? __GIT_SHA__ : 'dev';
 const LANG_KEY = 'iopanda-lang';
@@ -43,29 +44,42 @@ function TokyoClock() {
   return <>{clockFormat.format(now)} JST</>;
 }
 
+const themeIcons = {
+  system: (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+      <circle cx="8" cy="8" r="5.4" />
+      <path d="M8 2.6v10.8" />
+    </svg>
+  ),
+  light: (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+      <circle cx="8" cy="8" r="3.1" />
+      <path d="M8 1.4v2M8 12.6v2M1.4 8h2M12.6 8h2M3.3 3.3l1.4 1.4M11.3 11.3l1.4 1.4M12.7 3.3l-1.4 1.4M4.7 11.3l-1.4 1.4" />
+    </svg>
+  ),
+  dark: (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+      <path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8 5.6 5.6 0 1 0 13.2 9.8Z" />
+    </svg>
+  ),
+};
+
+/** 顶栏的明暗切换：一个按钮循环 跟随系统 → 浅色 → 深色 */
 function ThemeSwitch() {
-  const { pref, setPref } = useTheme();
+  const { pref, cycle } = useTheme();
   const t = useStrings();
-  const options: { key: ThemePref; label: string; hint: string }[] = [
-    { key: 'system', label: 'Auto', hint: t.footer.hints.system },
-    { key: 'light', label: 'Light', hint: t.footer.hints.light },
-    { key: 'dark', label: 'Dark', hint: t.footer.hints.dark },
-  ];
+  const hints: Record<ThemePref, string> = t.footer.hints;
 
   return (
-    <span className="theme-switch" role="group" aria-label={t.footer.theme}>
-      {options.map((option) => (
-        <button
-          key={option.key}
-          type="button"
-          aria-pressed={pref === option.key}
-          title={`${t.footer.theme}：${option.hint}`}
-          onClick={() => setPref(option.key)}
-        >
-          {option.label}
-        </button>
-      ))}
-    </span>
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={cycle}
+      aria-label={`${t.footer.theme}: ${hints[pref]}`}
+      title={`${t.footer.theme}: ${hints[pref]}`}
+    >
+      {themeIcons[pref]}
+    </button>
   );
 }
 
@@ -198,11 +212,13 @@ export default function Layout() {
               </span>
             </a>
             <LanguageSwitch />
+            <ThemeSwitch />
           </nav>
         </div>
       </header>
 
       <main id="main">
+        <Breadcrumbs />
         <Outlet />
       </main>
 
@@ -252,7 +268,6 @@ export default function Layout() {
                   </Link>
                 ))}
               </span>
-              <ThemeSwitch />
             </div>
           </div>
         </div>

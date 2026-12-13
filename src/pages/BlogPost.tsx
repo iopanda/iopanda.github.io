@@ -83,9 +83,6 @@ export default function BlogPost() {
       <div className="col">
         <article lang={post.translated ? undefined : 'zh-CN'}>
           <header className="article-head">
-            <p className="kicker">
-              <Link to={`${base}?c=${post.category}`}>{t.categories[post.category].name}</Link>
-            </p>
             <h1 className="article-title">{post.title}</h1>
             <div className="article-meta">
               <span>{formatDate(post.date, locale)}</span>

@@ -177,6 +177,13 @@ export default function Home() {
                     {t.homeLinks.code}
                   </a>
                 </li>
+                {site.links.linkedin ? (
+                  <li>
+                    <a href={site.links.linkedin} target="_blank" rel="noreferrer">
+                      LinkedIn
+                    </a>
+                  </li>
+                ) : null}
                 <li>
                   <Link to={`${localize('/blog', locale)}?c=ai-basics`}>{t.homeLinks.ai}</Link>
                 </li>
