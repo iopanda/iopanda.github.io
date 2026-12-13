@@ -5,7 +5,7 @@ import { projects } from '../content/projects';
 import { categories, site } from '../site.config';
 import { usePageMeta } from '../lib/meta';
 import { useTheme } from '../theme';
-import MatrixBanner from '../components/MatrixBanner';
+import MatrixOverlay from '../components/MatrixOverlay';
 
 type Entry =
   | { kind: 'internal'; to: string; label: string; desc: string; meta: string }
@@ -65,25 +65,23 @@ export default function Home() {
 
   return (
     <>
-      {egg ? <MatrixBanner onDismiss={dismissEgg} /> : null}
-
       <div className="wrap">
-        {egg ? null : (
-          <section className="hero">
-            <div className="hero-main">
-              <p className="eyebrow">{site.location} · 个人站点</p>
-              <h1 className="hero-name">{site.name}</h1>
-              <p className="hero-role">{site.role}</p>
+        <section className="hero">
+          <div className="hero-main">
+            <p className="eyebrow">
+              {site.location} · 个人站点
+            </p>
+            <h1 className="hero-name">{site.name}</h1>
+            <p className="hero-role">{site.role}</p>
+          </div>
+          <div className="hero-side">
+            <div className="hero-intro">
+              {site.intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
-            <div className="hero-side">
-              <div className="hero-intro">
-                {site.intro.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
+          </div>
+        </section>
 
         <nav className="entries" aria-label="站点入口">
           {entries.map((entry) => {
@@ -160,6 +158,8 @@ export default function Home() {
           </ul>
         </section>
       </div>
+
+      {egg ? <MatrixOverlay onDismiss={dismissEgg} /> : null}
     </>
   );
 }
