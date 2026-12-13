@@ -1613,14 +1613,36 @@ main {
   flex: 1;
   min-height: 0;
   display: flex;
+  width: 100%;
 }
 
 .graph-fill .graph-stage {
   flex: 1;
   min-height: 0;
+  width: 100%;
   height: auto;
   margin-top: 0;
+  border-right: 0;
   border-bottom: 0;
+  border-left: 0;
+}
+
+.graph-fill .graph-reset {
+  right: 1.5rem;
+}
+
+.graph-fill .graph-caption {
+  left: 1.5rem;
+}
+
+@media (max-width: 40rem) {
+  .graph-fill .graph-reset {
+    right: 0.9rem;
+  }
+
+  .graph-fill .graph-caption {
+    left: 0.9rem;
+  }
 }
 
 @media (max-height: 40rem) {

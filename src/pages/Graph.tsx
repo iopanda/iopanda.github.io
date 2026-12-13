@@ -48,7 +48,7 @@ export default function Graph() {
         </div>
       </header>
 
-      <div className="frame graph-fill">
+      <div className="graph-fill">
         <KnowledgeGraph
           nodes={nodes}
           links={links}
