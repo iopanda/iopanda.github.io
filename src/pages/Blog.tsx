@@ -4,6 +4,7 @@ import { postsFor } from '../content/posts';
 import { localize, useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
 import { PostRow } from '../components/Row';
+import SiteAside from '../components/SiteAside';
 
 const KNOWN_CATEGORIES = new Set<string>(categories);
 
@@ -27,7 +28,7 @@ export default function Blog() {
   const base = localize('/blog', locale);
 
   return (
-    <div className="frame">
+    <div className="frame home-frame">
       <div className="col">
         <header className="page-head">
           <p className="kicker">{t.blog.kicker}</p>
@@ -78,6 +79,10 @@ export default function Blog() {
 
         {filtered.length === 0 ? <p className="empty">{t.blog.empty}</p> : null}
       </div>
+
+      <aside className="home-side">
+        <SiteAside />
+      </aside>
     </div>
   );
 }
