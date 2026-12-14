@@ -33,7 +33,6 @@ export default function SiteAside() {
             {t.graph.open} {more}
           </Link>
         </div>
-        <p className="section-lede">{t.graph.teaserLede}</p>
         <Link className="graph-teaser-link" to={localize('/graph', locale)} aria-label={t.graph.open}>
           <KnowledgeGraph
             nodes={graph.nodes}

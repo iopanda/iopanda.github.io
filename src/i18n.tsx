@@ -80,7 +80,6 @@ type Strings = {
     local: string;
     localHint: string;
     teaser: string;
-    teaserLede: string;
     open: string;
     expand: string;
     close: string;
@@ -124,7 +123,7 @@ export const strings: Record<Locale, Strings> = {
     blog: {
       kicker: 'writing',
       title: '手记',
-      lede: (count) => `${count} 篇，按时间倒序。分类只是为了好找，不是为了划清界限。`,
+      lede: (count) => `${count} 篇，按时间倒序。`,
       all: '全部',
       filtersAria: '按分类筛选',
       empty: '这一栏还空着。',
@@ -152,15 +151,15 @@ export const strings: Record<Locale, Strings> = {
     projects: {
       kicker: 'making',
       title: '造物',
-      ledeBefore: '一些为了自己顺手而做的东西。代码在 ',
-      ledeAfter: ' 上，欢迎拿去改。',
+      ledeBefore: '代码在 ',
+      ledeAfter: ' 上。',
       badge: '示例',
       visit: '查看',
     },
     graph: {
       kicker: 'graph',
       title: '图谱',
-      lede: (posts, tags) => `${posts} 篇手记、${tags} 个标签，按话题连成一张图。`,
+      lede: (posts, tags) => `${posts} 篇手记、${tags} 个标签。`,
       hint: '拖动节点 · 滚轮缩放 · 点圆点打开',
       reset: '重新排布',
       legend: { post: '手记', tag: '标签' },
@@ -168,7 +167,6 @@ export const strings: Record<Locale, Strings> = {
       local: '本地图谱',
       localHint: '这一篇、它的标签，加上共享标签的手记；点节点就能跳过去。',
       teaser: '知识图谱',
-      teaserLede: '手记与标签连成一张网，点进去可以拖着看。',
       open: '打开完整图谱',
       expand: '点开大图，可拖动',
       close: '关闭',
@@ -222,7 +220,7 @@ export const strings: Record<Locale, Strings> = {
     blog: {
       kicker: 'writing',
       title: 'Writing',
-      lede: (count) => `${count} pieces, newest first. Categories are for finding things, not for drawing borders.`,
+      lede: (count) => `${count} pieces, newest first.`,
       all: 'All',
       filtersAria: 'Filter by category',
       empty: 'Nothing here yet.',
@@ -250,15 +248,15 @@ export const strings: Record<Locale, Strings> = {
     projects: {
       kicker: 'making',
       title: 'Making',
-      ledeBefore: 'Small things I built to make my own days easier. Code lives on ',
-      ledeAfter: ' — take it and change it.',
+      ledeBefore: 'Code lives on ',
+      ledeAfter: '.',
       badge: 'Sample',
       visit: 'Visit',
     },
     graph: {
       kicker: 'graph',
       title: 'Graph',
-      lede: (posts, tags) => `${posts} notes and ${tags} tags, linked by topic.`,
+      lede: (posts, tags) => `${posts} notes, ${tags} tags.`,
       hint: 'Drag nodes · scroll to zoom · click a dot to open',
       reset: 'Re-layout',
       legend: { post: 'Notes', tag: 'Tags' },
@@ -266,7 +264,6 @@ export const strings: Record<Locale, Strings> = {
       local: 'Local graph',
       localHint: 'This note, its tags, and the notes that share them. Click a node to jump.',
       teaser: 'Knowledge graph',
-      teaserLede: 'Notes and tags as one network you can drag around.',
       open: 'Open the full graph',
       expand: 'Open the big, draggable graph',
       close: 'Close',
