@@ -13,7 +13,7 @@
   --muted: #6b6b6b;
   --accent: #e7000b;
   --hairline: rgba(14, 14, 14, 0.14);
-  --edge: rgba(14, 14, 14, 0.55);
+  --edge: rgba(14, 14, 14, 0.2);
   --dot: rgba(14, 14, 14, 0.3);
   --panel: #f6f6f4;
 
@@ -44,7 +44,7 @@
   --muted: #919191;
   --accent: #ff3b30;
   --hairline: rgba(245, 245, 245, 0.16);
-  --edge: rgba(245, 245, 245, 0.6);
+  --edge: rgba(245, 245, 245, 0.22);
   --dot: rgba(245, 245, 245, 0.24);
   --panel: #101010;
 

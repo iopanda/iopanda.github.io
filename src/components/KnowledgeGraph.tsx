@@ -361,8 +361,8 @@ export default function KnowledgeGraph({
         // 静息态的线要能看见：颜色本身带足不透明度，再乘一层透明度
         ctx.strokeStyle = lit ? color.accent : color.edge;
         // 连线粗细跟着权重走：连到中心节点、或两端都不止一条线的更粗更实
-        ctx.globalAlpha = dim ? 0.16 : lit ? 1 : 0.85;
-        ctx.lineWidth = (lit ? 1.7 : 0.9 + edge.w * 0.3) / view.zoom;
+        ctx.globalAlpha = dim ? 0.12 : lit ? 1 : 0.8;
+        ctx.lineWidth = (lit ? 1.7 : 0.8 + edge.w * 0.25) / view.zoom;
         ctx.beginPath();
         ctx.moveTo(edge.a.x, edge.a.y);
         ctx.lineTo(edge.b.x, edge.b.y);
