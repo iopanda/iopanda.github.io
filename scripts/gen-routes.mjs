@@ -146,6 +146,16 @@ function routesFor(locale, sections) {
       type: 'website',
       description: locale.blog.description,
     },
+    {
+      // 栏目树的根：客户端会跳回 /blog?c=ai-basics，这里只需要一个可由 Pages 直接返回的 HTML
+      path: `${prefix}/blog/ai-basics`,
+      title: locale.code === 'zh' ? 'AI 基础' : 'AI Basics',
+      type: 'website',
+      description:
+        locale.code === 'zh'
+          ? '从模型、智能体、框架到工具与论文的 AI 笔记。'
+          : 'Notes on models, agents, frameworks, tooling and papers.',
+    },
     ...sections.map((section) => ({
       path: `${prefix}/blog/ai-basics/${section.path}`,
       title: name(section),
