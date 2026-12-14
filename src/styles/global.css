@@ -688,20 +688,26 @@ main {
 
 .post-nav {
   display: grid;
-  gap: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 2.5rem;
   margin-top: 4rem;
   border-top: 1px solid var(--hairline);
 }
 
 .post-nav a {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
   padding: 1rem 0;
   border-bottom: 1px solid var(--hairline);
   text-decoration: none;
   color: var(--ink);
+}
+
+.post-nav a.next {
+  grid-column: 2;
+  align-items: flex-end;
 }
 
 .post-nav .dir {
@@ -714,8 +720,12 @@ main {
 
 .post-nav .link {
   font-size: var(--text-ui);
-  text-align: right;
+  text-align: left;
   transition: color 0.16s ease;
+}
+
+.post-nav a.next .link {
+  text-align: right;
 }
 
 .post-nav a:hover .link {
