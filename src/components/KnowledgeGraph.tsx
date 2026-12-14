@@ -61,7 +61,6 @@ export default function KnowledgeGraph({
   height,
 }: Props) {
   const interactive = variant !== 'mini';
-  const labelMode = variant === 'mini' ? 'key' : 'all';
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const navigate = useNavigate();
@@ -86,9 +85,12 @@ export default function KnowledgeGraph({
       seenIds.add(node.id);
       return true;
     });
+    // 点越多，世界坐标里铺得越开：在缩放不变的前提下，屏幕上的密度才不会被稀释
+    const spread = variant === 'mini' ? 1 : Math.min(2.4, Math.max(1, Math.sqrt(uniqueNodes.length / 120)));
+
     const sim: SimNode[] = uniqueNodes.map((node, index) => {
       const angle = index * GOLDEN;
-      const radius = 70 + Math.sqrt(index + 1) * 34;
+      const radius = (70 + Math.sqrt(index + 1) * 34) * spread;
       return {
         ...node,
         x: Math.cos(angle) * radius,
@@ -114,7 +116,7 @@ export default function KnowledgeGraph({
         return {
           a,
           b,
-          rest: a.kind === 'post' || b.kind === 'post' ? 170 : 120,
+          rest: (a.kind === 'post' || b.kind === 'post' ? 170 : 120) * spread,
           w: link.weight ?? 1,
         };
       })
@@ -211,10 +213,27 @@ export default function KnowledgeGraph({
       const spanX = Math.max(1, maxX - minX);
       const spanY = Math.max(1, maxY - minY);
       const zoom = Math.min((width * 0.85) / spanX, (height * 0.85) / spanY, 2.2);
-      view.zoom = Math.max(0.5, zoom);
+      view.zoom = Math.max(0.1, zoom);
       view.px = -((minX + maxX) / 2) * view.zoom;
       view.py = -((minY + maxY) / 2) * view.zoom;
       canvas.dataset.fit = `${minX.toFixed(0)},${minY.toFixed(0)},${maxX.toFixed(0)},${maxY.toFixed(0)}`;
+      needsDraw = true;
+    };
+
+    /** 大图不硬塞进一屏：像 Obsidian 一样以 90% 缩放落在图的中心，看细节自己放大 */
+    const focusView = () => {
+      if (sim.length === 0) return;
+      let cx = 0;
+      let cy = 0;
+      for (const node of sim) {
+        cx += node.x;
+        cy += node.y;
+      }
+      cx /= sim.length;
+      cy /= sim.length;
+      view.zoom = 0.9;
+      view.px = -cx * view.zoom;
+      view.py = -cy * view.zoom;
       needsDraw = true;
     };
 
@@ -228,8 +247,8 @@ export default function KnowledgeGraph({
       const yFactor = Math.min(1.6, Math.max(0.32, 0.875 / Math.max(0.5, aspect)));
 
       for (const node of sim) {
-        node.vx -= node.x * 0.0018 * heat;
-        node.vy -= node.y * 0.003 * heat;
+        node.vx -= (node.x / spread) * 0.0018 * heat;
+        node.vy -= (node.y / spread) * 0.003 * heat;
       }
 
       for (let i = 0; i < sim.length; i += 1) {
@@ -241,7 +260,7 @@ export default function KnowledgeGraph({
           const distanceSq = dx * dx + dy * dy + 0.01;
           if (distanceSq > 200_000) continue;
           const distance = Math.sqrt(distanceSq);
-          const force = Math.min((6000 / distanceSq) * heat, 3 * heat);
+          const force = Math.min(((6000 * spread * spread) / distanceSq) * heat, 3 * spread * heat);
           // 纵向斥力按画布比例调整：横向画布让图横向铺开，竖屏让图纵向铺开
           const fx = (dx / distance) * force;
           const fy = (dy / distance) * force * yFactor;
@@ -310,9 +329,18 @@ export default function KnowledgeGraph({
       ctx.scale(view.zoom, view.zoom);
 
       // 供测试与调试读取屏幕坐标；节点多时每帧序列化太贵，限流到 500ms 一次
+      // 缩放决定细节层级：默认只画有分量的节点，放大之后才把「只被用过一次」的叶子标签放出来
+      const detail = variant === 'mini' || view.zoom >= 1.15;
+      const isVisible = (node: SimNode) =>
+        node.core || node.kind === 'post' || detail || (node.degree ?? 0) >= 2;
+      let drawn = 0;
+      for (const node of sim) if (isVisible(node)) drawn += 1;
+
       const writeDataset = now - lastDataset > 500;
       if (writeDataset) {
         lastDataset = now;
+        canvas.dataset.zoom = view.zoom.toFixed(2);
+        canvas.dataset.drawn = String(drawn);
         canvas.dataset.nodes = JSON.stringify(
           sim.map((node) => ({
             id: node.id,
@@ -327,6 +355,7 @@ export default function KnowledgeGraph({
       const sparseEdges = dense && view.zoom < 0.4;
       for (const edge of edges) {
         const lit = hover !== null && (edge.a === hover || edge.b === hover);
+        if (!lit && !(isVisible(edge.a) && isVisible(edge.b))) continue;
         if (sparseEdges && !lit) continue;
         const dim = hover !== null && !lit;
         // 静息态的线要能看见：颜色本身带足不透明度，再乘一层透明度
@@ -343,6 +372,7 @@ export default function KnowledgeGraph({
       const labelBoxes: Array<{ x: number; y: number; w: number; h: number }> = [];
 
       for (const node of sim) {
+        if (!isVisible(node) && node !== hover) continue;
         const isHover = node === hover;
         const isRelated = related.has(node.id);
         const dim = hover !== null && !isRelated;
@@ -407,13 +437,14 @@ export default function KnowledgeGraph({
         const degree = node.degree ?? 0;
         // 大图只标「值得标」的节点：悬停相关、分类、核心，以及连接最多的少数节点。
         // 图缩得越远，门槛越高——跟 Obsidian 一样，先看结构再看名字。
-        const keyThreshold = labelMode === 'key' ? 4 : dense ? (view.zoom >= 0.8 ? 6 : 12) : 2;
+        // 放大才显示细节标签：缩得远时只留最重的那些，避免糊成一片
+        const labelThreshold = view.zoom >= 1.3 ? 3 : view.zoom >= 0.9 ? 8 : 16;
         const showLabel =
           node.core ||
           isHover ||
           isRelated ||
           prominent.has(node.id) ||
-          degree >= keyThreshold;
+          degree >= labelThreshold;
         if (!showLabel) continue;
         if (labelBoxes.length >= 160) continue;
         const size = 10.5 + Math.min(degree, 6) * 0.35;
@@ -554,7 +585,7 @@ export default function KnowledgeGraph({
       const point = localPoint(event as unknown as PointerEvent);
       const before = toWorld(point.x, point.y);
       const factor = Math.exp(-event.deltaY * 0.0015);
-      view.zoom = Math.min(2.4, Math.max(0.4, view.zoom * factor));
+      view.zoom = Math.min(2.4, Math.max(0.12, view.zoom * factor));
       const after = toWorld(point.x, point.y);
       view.px += (after.x - before.x) * view.zoom;
       view.py += (after.y - before.y) * view.zoom;
@@ -576,14 +607,16 @@ export default function KnowledgeGraph({
       settled = false;
       needsDraw = true;
       fitTimer = window.setTimeout(() => {
-        fitView();
+        if (sim.length > 180 && variant !== 'mini') focusView();
+        else fitView();
       }, 900);
     };
     resetRef.current = reset;
 
     const observer = new ResizeObserver(() => {
       resize();
-      if (userAdjusted) return;
+      // 大图不自动重新取景：窗口一变化就把整张图硬塞回一屏，密度会瞬间变糊
+      if (userAdjusted || (sim.length > 180 && variant !== 'mini')) return;
       window.clearTimeout(fitTimer);
       fitTimer = window.setTimeout(() => {
         if (!userAdjusted) fitView();
@@ -615,10 +648,11 @@ export default function KnowledgeGraph({
 
     resize();
 
-    // 先把力导向空跑一段，再按内容范围取景：首帧就是稳定布局，不会乱跳
+    // 先把力导向空跑一段，再取景：首帧就是稳定布局，不会乱跳
     for (let i = 0; i < 320; i += 1) step();
     alpha = 0.25;
-    fitView();
+    if (sim.length > 180 && variant !== 'mini') focusView();
+    else fitView();
     settled = true;
 
     started = performance.now();
