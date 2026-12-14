@@ -10,7 +10,6 @@ import GraphModal from '../components/GraphModal';
 import Mermaid from '../components/Mermaid';
 import { buildGraph, buildLocalGraph } from '../lib/graph';
 import { loadBody } from '../content/bodies';
-import { sectionChain, sectionName } from '../content/sections';
 import { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -74,24 +73,12 @@ export default function BlogPost({ post }: { post: Post }) {
   const newer = index > 0 ? list[index - 1] : undefined;
   const older = index >= 0 && index < list.length - 1 ? list[index + 1] : undefined;
 
-  const chain = post.path.length > 2 ? sectionChain(post.path.slice(1, -1)) : [];
-
   return (
     <>
       <div className="frame article-frame">
         <div className="col">
           <article lang={post.translated ? undefined : 'zh-CN'}>
             <header className="article-head">
-              {chain.length > 0 ? (
-                <p className="kicker">
-                  {chain.map((section, position) => (
-                    <span key={section.path}>
-                      {position > 0 ? ' / ' : ''}
-                      {sectionName(section, locale)}
-                    </span>
-                  ))}
-                </p>
-              ) : null}
               <h1 className="article-title">{post.title}</h1>
               <div className="article-meta">
                 <span>{formatDate(post.date, locale)}</span>
