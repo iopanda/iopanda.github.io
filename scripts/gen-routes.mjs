@@ -81,17 +81,28 @@ function parseFrontmatter(raw) {
   return data;
 }
 
+async function walkMarkdown(dir, base = '') {
+  if (!existsSync(dir)) return [];
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const rel = base ? `${base}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) files.push(...(await walkMarkdown(path.join(dir, entry.name), rel)));
+    else if (entry.name.endsWith('.md')) files.push(rel);
+  }
+  return files;
+}
+
 async function readPosts(locale) {
   const dir = path.join(postsDir, locale);
-  if (!existsSync(dir)) return [];
-  const files = (await readdir(dir)).filter((file) => file.endsWith('.md'));
+  const files = await walkMarkdown(dir);
   const posts = [];
   for (const file of files) {
     const raw = await readFile(path.join(dir, file), 'utf8');
     const data = parseFrontmatter(raw);
     if (data.draft === true) continue;
     posts.push({
-      slug: file.replace(/\.md$/, ''),
+      url: `/blog/${file.replace(/\.md$/, '')}`,
       title: String(data.title ?? ''),
       summary: String(data.summary ?? ''),
       date: String(data.date ?? ''),
@@ -101,16 +112,26 @@ async function readPosts(locale) {
   return posts;
 }
 
+async function readSections() {
+  const file = path.join(root, 'src/content/sections.json');
+  if (!existsSync(file)) return [];
+  const data = JSON.parse(await readFile(file, 'utf8'));
+  return data.nodes.filter((node) => node.count > 0);
+}
+
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 const posts = {};
 for (const locale of LOCALES) posts[locale.code] = await readPosts(locale.code);
+const sections = await readSections();
 
 /** 每种语言的页面清单；英文站包含还没翻译、回落成中文的文章 */
-function routesFor(locale) {
-  const ownSlugs = new Set(posts[locale.code].map((post) => post.slug));
-  const fallback = locale.code === 'en' ? posts.zh.filter((post) => !ownSlugs.has(post.slug)) : [];
+function routesFor(locale, sections) {
+  const own = new Set(posts[locale.code].map((post) => post.url));
+  const fallback = locale.code === 'en' ? posts.zh.filter((post) => !own.has(post.url)) : [];
   const list = [...posts[locale.code], ...fallback];
   const prefix = locale.prefix;
+  const name = (section) => (locale.code === 'zh' ? section.zh_name : section.en_name);
+  const blurb = (section) => (locale.code === 'zh' ? section.zh_blurb : section.en_blurb);
 
   return [
     {
@@ -125,6 +146,12 @@ function routesFor(locale) {
       type: 'website',
       description: locale.blog.description,
     },
+    ...sections.map((section) => ({
+      path: `${prefix}/blog/ai-basics/${section.path}`,
+      title: name(section),
+      type: 'website',
+      description: blurb(section) || locale.blog.description,
+    })),
     {
       path: `${prefix}/projects`,
       title: locale.projects.title,
@@ -138,7 +165,7 @@ function routesFor(locale) {
       description: locale.graph.description,
     },
     ...list.map((post) => ({
-      path: `${prefix}/blog/${post.slug}`,
+      path: `${prefix}${post.url}`,
       title: post.title,
       type: 'article',
       description: post.summary || `${post.category} · ${post.date}`,
@@ -166,7 +193,7 @@ function counterpart(localeCode, routePath) {
 console.log(`==> 生成静态路由（zh / en）`);
 
 for (const locale of LOCALES) {
-  for (const route of routesFor(locale)) {
+  for (const route of routesFor(locale, sections)) {
     const fullTitle = route.title ? `${route.title} · iopanda` : 'iopanda';
     const url = `${ORIGIN}${route.path}`;
     const description = escapeHtml(route.description);

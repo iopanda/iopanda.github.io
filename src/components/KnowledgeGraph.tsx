@@ -79,7 +79,14 @@ export default function KnowledgeGraph({
     const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
     // ---------- 数据 ----------
-    const sim: SimNode[] = nodes.map((node, index) => {
+    // 同一 slug 的文章在旧版里会撞 id；这里按 id 去重，重复的节点只画一次
+    const seenIds = new Set<string>();
+    const uniqueNodes = nodes.filter((node) => {
+      if (seenIds.has(node.id)) return false;
+      seenIds.add(node.id);
+      return true;
+    });
+    const sim: SimNode[] = uniqueNodes.map((node, index) => {
       const angle = index * GOLDEN;
       const radius = 70 + Math.sqrt(index + 1) * 34;
       return {
@@ -92,7 +99,14 @@ export default function KnowledgeGraph({
       };
     });
     const byId = new Map(sim.map((node) => [node.id, node]));
+    const seenEdges = new Set<string>();
     const edges: Edge[] = links
+      .filter((link) => {
+        const key = link.source < link.target ? `${link.source}|${link.target}` : `${link.target}|${link.source}`;
+        if (seenEdges.has(key)) return false;
+        seenEdges.add(key);
+        return true;
+      })
       .map((link) => {
         const a = byId.get(link.source);
         const b = byId.get(link.target);
@@ -100,11 +114,20 @@ export default function KnowledgeGraph({
         return {
           a,
           b,
-          rest: a.kind === 'category' || b.kind === 'category' ? 92 : 58,
+          rest: a.kind === 'category' || b.kind === 'category' ? 300 : 150,
           w: link.weight ?? 1,
         };
       })
       .filter((edge): edge is Edge => edge !== null);
+
+    // 标签太多会糊成一片：按连接数取前 N 个，缩略图里再少一些
+    const labelBudget = variant === 'mini' ? 10 : sim.length > 140 ? 70 : sim.length;
+    const prominent = new Set(
+      [...sim]
+        .sort((a, b) => (b.degree ?? 0) - (a.degree ?? 0))
+        .slice(0, labelBudget)
+        .map((node) => node.id),
+    );
 
     // ---------- 画布 ----------
     let width = 0;
@@ -116,8 +139,9 @@ export default function KnowledgeGraph({
     let fitTimer = 0;
     let frame = 0;
     let started = performance.now();
-    let last = performance.now();
     let needsDraw = true;
+    let lastDataset = 0;
+    let settled = false;
 
     let hover: SimNode | null = null;
     let moved = false;
@@ -194,13 +218,18 @@ export default function KnowledgeGraph({
       needsDraw = true;
     };
 
-    const step = (dt: number) => {
-      const cooling = reduceMotion ? 0.6 : 0.985;
+    /**
+     * 一步力导向。所有力都乘 alpha（d3-force 的做法）：温度降下来，布局就冻住，
+     * 不会因为斥力持续注入能量而「炸开」——节点一多，这一点比力的大小更重要。
+     */
+    const step = () => {
+      const heat = Math.max(alpha, 0.02);
       const aspect = width / Math.max(1, height);
       const yFactor = Math.min(1.6, Math.max(0.32, 0.875 / Math.max(0.5, aspect)));
+
       for (const node of sim) {
-        node.vx -= node.x * 0.0022;
-        node.vy -= node.y * 0.0036;
+        node.vx -= node.x * 0.0018 * heat;
+        node.vy -= node.y * 0.003 * heat;
       }
 
       for (let i = 0; i < sim.length; i += 1) {
@@ -210,9 +239,9 @@ export default function KnowledgeGraph({
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const distanceSq = dx * dx + dy * dy + 0.01;
-          if (distanceSq > 90_000) continue;
+          if (distanceSq > 200_000) continue;
           const distance = Math.sqrt(distanceSq);
-          const force = Math.min(2400 / distanceSq, 3.2);
+          const force = Math.min((6000 / distanceSq) * heat, 3 * heat);
           // 纵向斥力按画布比例调整：横向画布让图横向铺开，竖屏让图纵向铺开
           const fx = (dx / distance) * force;
           const fy = (dy / distance) * force * yFactor;
@@ -227,7 +256,7 @@ export default function KnowledgeGraph({
         const dx = edge.b.x - edge.a.x;
         const dy = edge.b.y - edge.a.y;
         const distance = Math.hypot(dx, dy) || 0.01;
-        const pull = (distance - edge.rest) * 0.012;
+        const pull = (distance - edge.rest) * 0.02 * heat;
         const fx = (dx / distance) * pull;
         const fy = (dy / distance) * pull;
         edge.a.vx += fx;
@@ -244,14 +273,20 @@ export default function KnowledgeGraph({
         drag.node.vy = 0;
       }
 
+      const maxSpeed = 14;
       for (const node of sim) {
-        node.vx *= 0.86;
-        node.vy *= 0.86;
-        node.x += node.vx * dt * 0.06;
-        node.y += node.vy * dt * 0.06;
+        node.vx *= 0.72;
+        node.vy *= 0.72;
+        const speed = Math.hypot(node.vx, node.vy);
+        if (speed > maxSpeed) {
+          node.vx = (node.vx / speed) * maxSpeed;
+          node.vy = (node.vy / speed) * maxSpeed;
+        }
+        node.x += node.vx;
+        node.y += node.vy;
       }
 
-      alpha *= cooling;
+      alpha += (0 - alpha) * 0.025;
     };
 
     const draw = (now: number) => {
@@ -274,17 +309,25 @@ export default function KnowledgeGraph({
       ctx.translate(width / 2 + view.px, height / 2 + view.py);
       ctx.scale(view.zoom, view.zoom);
 
-      // 供测试与调试读取屏幕坐标（节点很少，开销可忽略）
-      canvas.dataset.nodes = JSON.stringify(
-        sim.map((node) => ({
-          id: node.id,
-          x: Math.round(width / 2 + view.px + node.x * view.zoom),
-          y: Math.round(height / 2 + view.py + node.y * view.zoom),
-        })),
-      );
+      // 供测试与调试读取屏幕坐标；节点多时每帧序列化太贵，限流到 500ms 一次
+      const writeDataset = now - lastDataset > 500;
+      if (writeDataset) {
+        lastDataset = now;
+        canvas.dataset.nodes = JSON.stringify(
+          sim.map((node) => ({
+            id: node.id,
+            x: Math.round(width / 2 + view.px + node.x * view.zoom),
+            y: Math.round(height / 2 + view.py + node.y * view.zoom),
+          })),
+        );
+      }
 
+      // 节点很多、又缩得很远时，普通连线会糊成一片：只留悬停相关的那几条
+      const dense = sim.length > 140;
+      const sparseEdges = dense && view.zoom < 0.4;
       for (const edge of edges) {
         const lit = hover !== null && (edge.a === hover || edge.b === hover);
+        if (sparseEdges && !lit) continue;
         const dim = hover !== null && !lit;
         // 静息态的线要能看见：颜色本身带足不透明度，再乘一层透明度
         ctx.strokeStyle = lit ? color.accent : color.edge;
@@ -303,13 +346,17 @@ export default function KnowledgeGraph({
         const isHover = node === hover;
         const isRelated = related.has(node.id);
         const dim = hover !== null && !isRelated;
-        const radius = node.r * (isHover ? pulse : 1) * (0.6 + 0.4 * ease);
+        // 半径不能是 0 或负数（canvas 会抛 IndexSizeError，整个重绘就断了）
+        // 缩远之后，圆点至少保持 ~2.6px 的屏幕尺寸，否则整张图只剩雾
+        const visualRadius = Math.max(node.r, 2.6 / view.zoom);
+        const radius = Math.max(1.2, visualRadius * (isHover ? pulse : 1) * (0.6 + 0.4 * ease));
 
         ctx.globalAlpha = dim ? 0.18 : ease;
 
-        // Obsidian 那种轻微发光：暗色下尤其明显，亮色下只是让点更实
+        // Obsidian 那种轻微发光：暗色下尤其明显，亮色下只是让点更实。
+        // 节点一多就只给悬停节点发光，逐点 shadowBlur 是这里最贵的一笔。
         ctx.shadowColor = isHover || node.core ? color.accent : color.ink;
-        ctx.shadowBlur = node.kind === 'post' ? 14 : node.kind === 'category' ? 10 : 0;
+        ctx.shadowBlur = dense && !isHover && !node.core ? 0 : node.kind === 'post' ? 14 : node.kind === 'category' ? 10 : 0;
 
         if (node.kind === 'category') {
           ctx.fillStyle = color.panel;
@@ -342,7 +389,7 @@ export default function KnowledgeGraph({
           ctx.lineWidth = 1.2 / view.zoom;
           ctx.setLineDash([3 / view.zoom, 4 / view.zoom]);
           ctx.beginPath();
-          ctx.arc(node.x, node.y, radius + 7 / view.zoom, 0, Math.PI * 2);
+          ctx.arc(node.x, node.y, Math.max(1.5, radius + 7 / view.zoom), 0, Math.PI * 2);
           ctx.stroke();
           ctx.setLineDash([]);
         }
@@ -352,20 +399,24 @@ export default function KnowledgeGraph({
           ctx.globalAlpha = 0.5;
           ctx.lineWidth = 1 / view.zoom;
           ctx.beginPath();
-          ctx.arc(node.x, node.y, radius + 6 / view.zoom, 0, Math.PI * 2);
+          ctx.arc(node.x, node.y, Math.max(1.5, radius + 6 / view.zoom), 0, Math.PI * 2);
           ctx.stroke();
         }
 
         // 标签字号随连接数变化；小尺寸下只标出关键节点，避免糊成一团
         const degree = node.degree ?? 0;
+        // 大图只标「值得标」的节点：悬停相关、分类、核心，以及连接最多的少数节点。
+        // 图缩得越远，门槛越高——跟 Obsidian 一样，先看结构再看名字。
+        const keyThreshold = labelMode === 'key' ? 4 : dense ? (view.zoom >= 0.8 ? 6 : 12) : 2;
         const showLabel =
-          labelMode === 'all' ||
           node.kind === 'category' ||
           node.core ||
           isHover ||
           isRelated ||
-          degree >= (labelMode === 'key' ? 4 : 2);
+          prominent.has(node.id) ||
+          degree >= keyThreshold;
         if (!showLabel) continue;
+        if (labelBoxes.length >= 160) continue;
         const size = (node.kind === 'category' ? 11.5 : 10.5) + Math.min(degree, 6) * 0.35;
         ctx.globalAlpha = dim ? 0.12 : ease;
         ctx.fillStyle = node.kind === 'category' || node.core ? color.ink : color.body;
@@ -399,18 +450,22 @@ export default function KnowledgeGraph({
 
       ctx.restore();
       ctx.globalAlpha = 1;
-      canvas.dataset.labels = JSON.stringify(labelBoxes);
+      if (writeDataset) canvas.dataset.labels = JSON.stringify(labelBoxes);
     };
 
     const loop = (now: number) => {
       frame = window.requestAnimationFrame(loop);
-      const dt = Math.min(48, now - last);
-      last = now;
 
       const active = drag !== null || pan !== null;
       if (alpha > 0.008 || active) {
-        step(dt);
+        // 开局多跑几步，让七八百个节点在 1–2 秒内摊开，而不是慢慢爬
+        const iterations = active ? 1 : alpha > 0.3 ? 3 : alpha > 0.06 ? 2 : 1;
+        for (let index = 0; index < iterations; index += 1) step();
         needsDraw = true;
+      } else if (!userAdjusted && !settled) {
+        // 温度降到位、用户又没动过视野：这时候再对准整张图才准
+        settled = true;
+        fitView();
       }
       // 悬停时圆环在呼吸，需要持续重绘（尊重「减少动态效果」）
       if (hover && !reduceMotion) needsDraw = true;
@@ -519,6 +574,7 @@ export default function KnowledgeGraph({
       }
       alpha = 1;
       userAdjusted = false;
+      settled = false;
       needsDraw = true;
       fitTimer = window.setTimeout(() => {
         fitView();
@@ -561,12 +617,12 @@ export default function KnowledgeGraph({
     resize();
 
     // 先把力导向空跑一段，再按内容范围取景：首帧就是稳定布局，不会乱跳
-    for (let i = 0; i < 240; i += 1) step(16);
-    alpha = 0.3;
+    for (let i = 0; i < 320; i += 1) step();
+    alpha = 0.25;
     fitView();
+    settled = true;
 
     started = performance.now();
-    last = started;
     frame = window.requestAnimationFrame(loop);
 
     return () => {

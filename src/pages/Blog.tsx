@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { categories } from '../site.config';
 import { postsFor } from '../content/posts';
+import { rootSections, sectionBlurb, sectionName } from '../content/sections';
 import { localize, useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
 import { PostRow } from '../components/Row';
@@ -26,6 +27,45 @@ export default function Blog() {
 
   const filtered = active === 'all' ? all : (groups.find((group) => group.slug === active)?.list ?? []);
   const base = localize('/blog', locale);
+
+  // AI 基础已经是课程式的栏目树，不再按平铺的文章列表展示
+  const sectionList = (
+    <ul className="subsections">
+      {rootSections.map((section) => (
+        <li key={section.path}>
+          <Link className="subsection" to={`${base}/ai-basics/${section.path}`}>
+            <span className="subsection-number">{section.number}</span>
+            <span className="subsection-body">
+              <span className="subsection-name">{sectionName(section, locale)}</span>
+              {sectionBlurb(section, locale) ? (
+                <span className="subsection-blurb">{sectionBlurb(section, locale)}</span>
+              ) : null}
+            </span>
+            <span className="subsection-count">{String(section.count).padStart(2, '0')}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const hasSections = active === 'ai-basics' || active === 'all';
+
+  // AI 基础有 400+ 篇，列表页只给最近十篇做入口，其余走栏目树
+  const aiList = groups.find((group) => group.slug === 'ai-basics')?.list ?? [];
+  const aiPreview = aiList.slice(0, 10);
+  const aiRows = (
+    <>
+      <div className="cat-head">
+        <h2 className="cat-name">{t.blog.latest}</h2>
+        <span className="cat-count">{String(aiList.length).padStart(2, '0')}</span>
+      </div>
+      <ul className="cat-rows">
+        {aiPreview.map((post) => (
+          <PostRow key={post.id} post={post} />
+        ))}
+      </ul>
+    </>
+  );
 
   return (
     <div className="frame home-frame">
@@ -62,22 +102,38 @@ export default function Blog() {
                   </h2>
                   <span className="cat-count">{String(group.list.length).padStart(2, '0')}</span>
                 </div>
-                <ul className="cat-rows">
-                  {group.list.map((post) => (
-                    <PostRow key={post.slug} post={post} />
-                  ))}
-                </ul>
+                {group.slug === 'ai-basics' ? (
+                  <>
+                    {sectionList}
+                    {aiRows}
+                  </>
+                ) : (
+                  <ul className="cat-rows">
+                    {group.list.map((post) => (
+                      <PostRow key={post.id} post={post} />
+                    ))}
+                  </ul>
+                )}
               </section>
             ))
         ) : (
-          <ul className="cat-rows">
-            {filtered.map((post) => (
-              <PostRow key={post.slug} post={post} />
-            ))}
-          </ul>
+          <>
+            {active === 'ai-basics' ? (
+              <>
+                {sectionList}
+                {aiRows}
+              </>
+            ) : (
+              <ul className="cat-rows">
+                {filtered.map((post) => (
+                  <PostRow key={post.id} post={post} />
+                ))}
+              </ul>
+            )}
+          </>
         )}
 
-        {filtered.length === 0 ? <p className="empty">{t.blog.empty}</p> : null}
+        {filtered.length === 0 && !hasSections ? <p className="empty">{t.blog.empty}</p> : null}
       </div>
 
       <aside className="home-side">

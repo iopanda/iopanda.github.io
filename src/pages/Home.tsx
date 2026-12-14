@@ -94,7 +94,7 @@ export default function Home() {
             </div>
             <ul className="rows">
               {latest.map((post) => (
-                <PostRow key={post.slug} post={post} />
+                <PostRow key={post.id} post={post} />
               ))}
             </ul>
           </section>

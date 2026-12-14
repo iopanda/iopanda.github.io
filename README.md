@@ -26,11 +26,16 @@ src/
   site.config.ts          # 站点名、社交链接、四个分类的 slug 与顺序
   i18n.tsx                # 中英文案（导航、标题、简介、分类名、页脚…）
   theme.tsx               # 主题状态（系统 / 明亮 / 黑暗）
-  env.d.ts                # __GIT_SHA__ 的类型声明（页脚 Rev 用）
+  env.d.ts                # __GIT_SHA__ 与 virtual:posts-meta 的类型声明
   content/
-    posts.ts              # 读取 posts/<lang>/*.md，解析 frontmatter，按语言合并
+    frontmatter.ts        # 极简 frontmatter 解析器（构建期与运行期共用）
+    posts.ts              # 从虚拟模块读全部文章的元数据，按路径配对中英
+    bodies.ts             # 正文按需动态 import（每篇一个 chunk，列表页不下正文）
+    sections.ts           # 读 sections.json，栏目树的名称、简介、文章数
+    sections.json         # 「AI 基础」的栏目树（由 Obsidian 知识库生成）
     posts/zh/*.md         # 中文文章，一个文件一篇
-    posts/en/*.md         # 英文文章，同名 slug 视为同一篇的译文
+    posts/zh/ai-basics/** # 「AI 基础」按栏目分目录，文件名是两位序号（01.md）
+    posts/en/*.md         # 英文译文，路径与中文一一对应
     projects.ts           # 开源项目数据（tagline / description 分语言）
   lib/
     meta.ts               # 设置 title / description / og 等（按语言前缀取路由）
@@ -45,13 +50,18 @@ src/
     GraphPeek.tsx         # 文章侧栏的图谱缩略图按钮
     GraphModal.tsx        # 图谱大号模态框（本地 / 全站切换）
   lib/graph.ts            # 图谱数据：全站图与「本地图谱」的节点、权重
-  pages/                  # Home / Blog / BlogPost / Projects / Graph / NotFound
+  pages/                  # Home / Blog / BlogRoute / SectionPage / BlogPost / Projects / Graph / NotFound
   styles/global.css       # 设计令牌与全部样式
 public/
   media/projects/*        # 项目截图
   404.html                # GitHub Pages 的 SPA 深链接回退
 scripts/
   gen-routes.mjs          # 为两种语言的每个路由生成静态 HTML（title / hreflang / OG）
+
+「AI 基础」目前有 6 个栏目、400+ 篇文章（中英各一份），最终一级栏目页在 `/blog/ai-basics`，
+文章地址形如 `/blog/ai-basics/frameworks/agent-frameworks/langgraph/01`。
+文章的 frontmatter 由 `vite.config.ts` 里的 `postsMeta()` 插件在构建期抽成元数据，
+正文由 `bodies.ts` 按需加载——所以首页和列表页不会下载 400 篇正文。
 ```
 
 ## 设计要点
@@ -87,7 +97,9 @@ scripts/
 
 ### 2. 写文章
 
-中文写在 `src/content/posts/zh/<slug>.md`，英文写在 `src/content/posts/en/<slug>.md`，同名 slug 视为同一篇的译文。文件名就是 URL：`zh/my-note.md` → `/blog/my-note`，`en/my-note.md` → `/en/blog/my-note`。
+中文写在 `src/content/posts/zh/<slug>.md`，英文写在 `src/content/posts/en/<slug>.md`，同路径视为同一篇的译文。文件名就是 URL：`zh/my-note.md` → `/blog/my-note`，`en/my-note.md` → `/en/blog/my-note`。
+
+「AI 基础」是课程式的三层结构，中文放在 `src/content/posts/zh/ai-basics/<栏目>/<NN>.md`，URL 是 `/blog/ai-basics/<栏目>/<NN>`；栏目页由 `src/content/sections.json` 驱动，增删栏目时同步改这个文件（或重跑生成脚本）。文章 frontmatter 多一个 `keywords` 字段（行内数组），会显示在正文末尾。
 
 英文缺失也能发布：英文站会回落到中文原文，并在正文上方标一条「还没翻译」的提示（见 `BlogPost.tsx` 的 `.translated-note`）。
 

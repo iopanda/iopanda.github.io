@@ -853,7 +853,10 @@ main {
 }
 
 .prose table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   font-size: 0.95rem;
 }
@@ -2047,3 +2050,145 @@ main {
   color: #4a9e73;
 }
 
+
+/* ---------- 栏目树（AI 基础） ---------- */
+.subsections {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.subsections li {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.subsection {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 0.95rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.subsection:hover .subsection-name {
+  color: var(--accent);
+}
+
+.subsection-number,
+.subsection-count {
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.subsection-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.subsection-name {
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  transition: color 120ms ease;
+}
+
+.subsection-blurb {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.section-stat {
+  margin-top: 1rem;
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-articles {
+  margin-top: 2.75rem;
+}
+
+.section-back {
+  margin-top: 2.5rem;
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+}
+
+.row-numbered {
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+}
+
+.row-number {
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.keywords li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- 正文里的公式与 mermaid ---------- */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+.mermaid {
+  margin: 2rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-pending {
+  height: 10rem;
+}
+
+.mermaid-fallback {
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 640px) {
+  .subsection {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 0.7rem;
+  }
+
+  .subsection-blurb {
+    font-size: 0.8125rem;
+  }
+}

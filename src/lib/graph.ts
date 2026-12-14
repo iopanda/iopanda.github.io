@@ -44,12 +44,12 @@ export function buildGraph(
   const tagIds = new Map<string, string>();
 
   for (const note of notes) {
-    const id = `post:${note.slug}`;
+    const id = `post:${note.id}`;
     nodes.push({
       id,
       kind: 'post',
       label: note.title,
-      href: `${base}/${note.slug}`,
+      href: `${base}/${note.id}`,
       weight: note.readingMinutes,
       degree: 0,
     });
@@ -80,9 +80,9 @@ export function buildLocalGraph(
   names: CategoryNames,
   base: string,
 ): { nodes: GraphNode[]; links: GraphLink[]; neighbours: number } {
-  const coreId = `post:${note.slug}`;
+  const coreId = `post:${note.id}`;
   const nodes: GraphNode[] = [
-    { id: coreId, kind: 'post', label: note.title, href: `${base}/${note.slug}`, weight: note.readingMinutes, degree: 0 },
+    { id: coreId, kind: 'post', label: note.title, href: `${base}/${note.id}`, weight: note.readingMinutes, degree: 0 },
     {
       id: `cat:${note.category}`,
       kind: 'category',
@@ -106,13 +106,13 @@ export function buildLocalGraph(
 
   let neighbours = 0;
   for (const other of notes) {
-    if (other.slug === note.slug) continue;
+    if (other.id === note.id) continue;
     const shared = other.tags.filter((tag) => coreTags.has(tag.toLowerCase()));
     const sameCategory = other.category === note.category;
     if (shared.length === 0 && !sameCategory) continue;
     neighbours += 1;
-    const id = `post:${other.slug}`;
-    nodes.push({ id, kind: 'post', label: other.title, href: `${base}/${other.slug}`, weight: other.readingMinutes, degree: 0 });
+    const id = `post:${other.id}`;
+    nodes.push({ id, kind: 'post', label: other.title, href: `${base}/${other.id}`, weight: other.readingMinutes, degree: 0 });
     if (sameCategory) links.push({ source: id, target: `cat:${note.category}` });
     for (const tag of shared) {
       links.push({ source: id, target: tagIds.get(tag.toLowerCase()) ?? `tag:${tag.toLowerCase()}` });

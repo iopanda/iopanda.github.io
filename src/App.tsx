@@ -6,7 +6,7 @@ import { ThemeProvider } from './theme';
 
 const Home = lazy(() => import('./pages/Home'));
 const Blog = lazy(() => import('./pages/Blog'));
-const BlogPost = lazy(() => import('./pages/BlogPost'));
+const BlogRoute = lazy(() => import('./pages/BlogRoute'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Graph = lazy(() => import('./pages/Graph'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -27,7 +27,7 @@ const pages = (
   <>
     <Route index element={<Home />} />
     <Route path="blog" element={<Blog />} />
-    <Route path="blog/:slug" element={<BlogPost />} />
+    <Route path="blog/*" element={<BlogRoute />} />
     <Route path="projects" element={<Projects />} />
     <Route path="graph" element={<Graph />} />
     <Route path="*" element={<NotFound />} />

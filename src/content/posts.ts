@@ -1,7 +1,14 @@
+import { postMeta } from 'virtual:posts-meta';
 import { allStrings, LOCALES, type Locale } from '../i18n';
 import { categories, type CategorySlug } from '../site.config';
+import type { Frontmatter } from './frontmatter';
 
 export type Post = {
+  /** 相对 posts/<locale>/ 的路径，例如 models/foundations/01 */
+  id: string;
+  /** id 拆成段，最后一段是 slug */
+  path: string[];
+  /** 文件名，例如 01 或 rag-vs-finetune */
   slug: string;
   /** 这篇正文实际使用的语言（缺翻译时会回落到中文） */
   locale: Locale;
@@ -13,89 +20,13 @@ export type Post = {
   category: CategorySlug;
   summary: string;
   tags: string[];
+  /** 文章里提炼出的关键词，比 tags 更贴近正文 */
+  keywords: string[];
   draft: boolean;
-  body: string;
   readingMinutes: number;
 };
 
-type Frontmatter = Record<string, string | string[] | boolean>;
-
 const FALLBACK_CATEGORY: CategorySlug = 'musings';
-
-/**
- * 极简 frontmatter 解析：只支持本站用到的子集
- *   key: value
- *   key: [a, b, c]
- *   key:
- *     - a
- *     - b
- * 不引第三方 YAML 库，避免把 Node 端依赖带进浏览器包。
- */
-function parseFrontmatter(raw: string, file: string): { data: Frontmatter; body: string } {
-  if (!raw.startsWith('---')) {
-    throw new Error(`[posts] ${file} 缺少 frontmatter，请以 --- 开头`);
-  }
-  const end = raw.indexOf('\n---', 3);
-  if (end === -1) {
-    throw new Error(`[posts] ${file} 的 frontmatter 没有闭合的 ---`);
-  }
-
-  const head = raw.slice(3, end).trim();
-  const body = raw.slice(end + 4).replace(/^\n+/, '');
-  const data: Frontmatter = {};
-  let pendingListKey: string | null = null;
-
-  for (const line of head.split('\n')) {
-    if (!line.trim() || line.trim().startsWith('#')) continue;
-
-    const listItem = /^\s*-\s+(.*)$/.exec(line);
-    if (listItem && pendingListKey) {
-      const current = data[pendingListKey];
-      const value = unquote(listItem[1] ?? '');
-      data[pendingListKey] = Array.isArray(current) ? [...current, value] : [value];
-      continue;
-    }
-
-    const pair = /^([A-Za-z0-9_-]+)\s*:\s*(.*)$/.exec(line);
-    if (!pair) {
-      throw new Error(`[posts] ${file} 的 frontmatter 有无法解析的行：${line}`);
-    }
-    const key = pair[1]!;
-    const rawValue = (pair[2] ?? '').trim();
-
-    if (rawValue === '') {
-      pendingListKey = key;
-      data[key] = [];
-      continue;
-    }
-    pendingListKey = null;
-
-    if (rawValue.startsWith('[') && rawValue.endsWith(']')) {
-      data[key] = rawValue
-        .slice(1, -1)
-        .split(',')
-        .map((item) => unquote(item.trim()))
-        .filter(Boolean);
-    } else if (rawValue === 'true' || rawValue === 'false') {
-      data[key] = rawValue === 'true';
-    } else {
-      data[key] = unquote(rawValue);
-    }
-  }
-
-  return { data, body };
-}
-
-function unquote(value: string): string {
-  const trimmed = value.trim();
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1);
-  }
-  return trimmed;
-}
 
 /** frontmatter 里可以写 slug（ai-basics），也可以写任一语言下的分类名 */
 const categoryLookup = new Map<string, CategorySlug>();
@@ -115,51 +46,48 @@ function toCategory(raw: string | string[] | boolean | undefined, file: string):
   return found;
 }
 
-function estimateReadingMinutes(text: string): number {
-  const cjk = (text.match(/[\u4e00-\u9fff]/g) ?? []).length;
-  const words = text.replace(/[\u4e00-\u9fff]/g, ' ').split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(cjk / 350 + words / 200));
-}
+/** key 形如 zh/models/foundations/01，语言从第一段读 */
+function buildOne(key: string): Post {
+  const segments = key.split('/');
+  const locale = (segments[0] === 'en' ? 'en' : 'zh') as Locale;
+  const path = segments.slice(1);
+  const slug = path[path.length - 1] ?? '';
+  const entry = postMeta[key];
+  if (!entry) throw new Error(`[posts] 缺少构建期元数据：${key}`);
 
-const modules = import.meta.glob('./posts/*/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>;
-
-function buildOne(path: string, raw: string, locale: Locale): Post {
-  const file = path.split('/').pop() ?? path;
-  const slug = file.replace(/\.md$/, '');
-  const { data, body } = parseFrontmatter(raw, `${locale}/${file}`);
-
+  const data = entry.data as Frontmatter;
   const date = typeof data.date === 'string' ? data.date : '';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    throw new Error(`[posts] ${locale}/${file} 的 date 需要写成 YYYY-MM-DD，当前是「${date}」`);
+    throw new Error(`[posts] ${locale}/${path.join('/')} 的 date 需要写成 YYYY-MM-DD，当前是「${date}」`);
   }
 
   return {
+    id: path.join('/'),
+    path,
     slug,
     locale,
     translated: true,
     title: typeof data.title === 'string' && data.title ? data.title : slug,
     date,
-    category: data.category ? toCategory(data.category, `${locale}/${file}`) : FALLBACK_CATEGORY,
+    category: data.category ? toCategory(data.category, `${locale}/${path.join('/')}`) : FALLBACK_CATEGORY,
     summary: typeof data.summary === 'string' ? data.summary : '',
     tags: Array.isArray(data.tags) ? data.tags : [],
+    keywords: Array.isArray(data.keywords) ? data.keywords : [],
     draft: data.draft === true,
-    body,
-    readingMinutes: estimateReadingMinutes(body),
+    readingMinutes: entry.readingMinutes,
   };
 }
 
-/** 目录结构是 posts/<locale>/<slug>.md，语言从路径里读 */
-function localeOfModule(path: string): Locale {
-  return path.includes('/posts/en/') ? 'en' : 'zh';
-}
+const collator = new Intl.Collator('en');
 
 function sortPosts(a: Post, b: Post): number {
   if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-  return a.slug.localeCompare(b.slug);
+  return collator.compare(a.id, b.id);
+}
+
+/** 栏目内的文章按路径（01、02…）排，不按日期 */
+function sortInSection(a: Post, b: Post): number {
+  return collator.compare(a.id, b.id);
 }
 
 const rawPosts: Record<Locale, Map<string, Post>> = {
@@ -167,14 +95,13 @@ const rawPosts: Record<Locale, Map<string, Post>> = {
   en: new Map(),
 };
 
-for (const [path, raw] of Object.entries(modules)) {
-  const locale = localeOfModule(path);
-  const post = buildOne(path, raw, locale);
-  const bucket = rawPosts[locale];
-  if (bucket.has(post.slug)) {
-    throw new Error(`[posts] ${locale} 下有两篇同名的 ${post.slug}.md`);
+for (const key of Object.keys(postMeta)) {
+  const post = buildOne(key);
+  const bucket = rawPosts[post.locale];
+  if (bucket.has(post.id)) {
+    throw new Error(`[posts] ${post.locale} 下有两篇同路径的文章：${post.id}.md`);
   }
-  bucket.set(post.slug, post);
+  bucket.set(post.id, post);
 }
 
 /**
@@ -186,7 +113,7 @@ function collect(locale: Locale): Post[] {
   if (locale === 'zh') return own.sort(sortPosts);
 
   const untranslated = [...rawPosts.zh.values()]
-    .filter((post) => !post.draft && !rawPosts.en.has(post.slug))
+    .filter((post) => !post.draft && !rawPosts.en.has(post.id))
     .map((post) => ({ ...post, locale, translated: false }));
 
   return [...own, ...untranslated].sort(sortPosts);
@@ -194,8 +121,8 @@ function collect(locale: Locale): Post[] {
 
 const published: Record<Locale, Post[]> = { zh: collect('zh'), en: collect('en') };
 const indexes: Record<Locale, Map<string, Post>> = {
-  zh: new Map(published.zh.map((post) => [post.slug, post])),
-  en: new Map(published.en.map((post) => [post.slug, post])),
+  zh: new Map(published.zh.map((post) => [post.id, post])),
+  en: new Map(published.en.map((post) => [post.id, post])),
 };
 
 export function postsFor(locale: Locale): Post[] {
@@ -205,8 +132,26 @@ export function postsFor(locale: Locale): Post[] {
 /** 兼容默认语言的中文列表（首屏首页用） */
 export const posts = published.zh;
 
+/** 兼容旧的 /blog/<slug>：单段路径直接按 slug 找 */
 export function postFor(locale: Locale, slug: string | undefined): Post | undefined {
   return slug ? indexes[locale].get(slug) : undefined;
+}
+
+/** 按完整路径找文章，例如 ['models', 'foundations', '01'] */
+export function postByPath(locale: Locale, path: string[]): Post | undefined {
+  if (path.length === 0) return undefined;
+  return indexes[locale].get(path.join('/'));
+}
+
+/** 某个栏目下（不含更深层子栏目）的文章，按编号排序 */
+export function postsUnder(locale: Locale, sectionPath: string[]): Post[] {
+  return published[locale]
+    .filter(
+      (post) =>
+        post.path.length === sectionPath.length + 2 &&
+        sectionPath.every((seg, index) => post.path[index + 1] === seg),
+    )
+    .sort(sortInSection);
 }
 
 export function postsByCategory(locale: Locale): Map<CategorySlug, Post[]> {

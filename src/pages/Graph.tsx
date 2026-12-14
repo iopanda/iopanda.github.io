@@ -60,8 +60,8 @@ export default function Graph() {
 
       <ul className="sr-only">
         {notes.map((note) => (
-          <li key={note.slug}>
-            <Link to={`${base}/${note.slug}`}>{note.title}</Link>
+          <li key={note.id}>
+            <Link to={`${base}/${note.id}`}>{note.title}</Link>
           </li>
         ))}
       </ul>

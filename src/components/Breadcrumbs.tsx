@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
-import { postFor } from '../content/posts';
+import { postByPath } from '../content/posts';
+import { sectionChain, sectionFor, sectionName } from '../content/sections';
 import { categories, type CategorySlug } from '../site.config';
 import { localize, useLocale, useStrings } from '../i18n';
 
@@ -11,9 +12,7 @@ function isCategory(value: string): value is CategorySlug {
 
 /**
  * 全局面包屑：永远从 Home 开始，逐级到当前页面。
- *
- * 路由和内容都已经是编译期确定的，所以这里只做纯函数式的拼装，
- * 不额外维护一份「页面层级」配置。
+ * 栏目层级直接从内容路径推出来，不额外维护一份页面树。
  */
 export default function Breadcrumbs() {
   const { pathname, search } = useLocation();
@@ -25,17 +24,36 @@ export default function Breadcrumbs() {
 
   const blogBase = localize('/blog', locale);
   const crumbs: Crumb[] = [{ label: t.crumbs.home, to: localize('/', locale) }];
+  const pushSections = (path: string[]) => {
+    for (const section of sectionChain(path)) {
+      crumbs.push({
+        label: sectionName(section, locale),
+        to: `${blogBase}/ai-basics/${section.path}`,
+      });
+    }
+  };
 
   if (bare === '/blog') {
     crumbs.push({ label: t.nav.blog, to: blogBase });
     const filter = new URLSearchParams(search).get('c');
     if (filter && isCategory(filter)) crumbs.push({ label: t.categories[filter].name });
   } else if (bare.startsWith('/blog/')) {
-    const post = postFor(locale, decodeURIComponent(bare.slice('/blog/'.length)));
+    const rest = decodeURIComponent(bare.slice('/blog/'.length))
+      .split('/')
+      .filter(Boolean);
     crumbs.push({ label: t.nav.blog, to: blogBase });
+
+    const post = postByPath(locale, rest);
     if (post) {
-      crumbs.push({ label: t.categories[post.category].name, to: `${blogBase}?c=${post.category}` });
+      crumbs.push({
+        label: t.categories[post.category].name,
+        to: `${blogBase}?c=${post.category}`,
+      });
+      if (post.path.length > 2) pushSections(post.path.slice(1, -1));
       crumbs.push({ label: post.title });
+    } else if (rest[0] === 'ai-basics' && rest.length > 1 && sectionFor(rest.slice(1))) {
+      crumbs.push({ label: t.categories['ai-basics'].name, to: `${blogBase}?c=ai-basics` });
+      pushSections(rest.slice(1));
     } else {
       crumbs.push({ label: t.post.missing.title });
     }

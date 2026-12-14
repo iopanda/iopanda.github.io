@@ -45,6 +45,7 @@ type Strings = {
     all: string;
     filtersAria: string;
     empty: string;
+    latest: string;
   };
   post: {
     minutes: (count: number) => string;
@@ -54,6 +55,11 @@ type Strings = {
     onlyZh: string;
     readZh: string;
     missing: { kicker: string; title: string; lede: string; back: string };
+  };
+  section: {
+    articles: (count: number) => string;
+    subsections: (count: number) => string;
+    keywords: string;
   };
   projects: {
     kicker: string;
@@ -122,6 +128,7 @@ export const strings: Record<Locale, Strings> = {
       all: '全部',
       filtersAria: '按分类筛选',
       empty: '这一栏还空着。',
+      latest: '最新十篇',
     },
     post: {
       minutes: (count) => `${count} 分钟阅读`,
@@ -136,6 +143,11 @@ export const strings: Record<Locale, Strings> = {
         lede: '可能是链接写错了，也可能它还在草稿里。',
         back: '回到手记列表',
       },
+    },
+    section: {
+      articles: (count) => `${count} 篇`,
+      subsections: (count) => `${count} 个栏目`,
+      keywords: '关键词',
     },
     projects: {
       kicker: 'making',
@@ -214,6 +226,7 @@ export const strings: Record<Locale, Strings> = {
       all: 'All',
       filtersAria: 'Filter by category',
       empty: 'Nothing here yet.',
+      latest: 'Latest ten',
     },
     post: {
       minutes: (count) => `${count} min read`,
@@ -228,6 +241,11 @@ export const strings: Record<Locale, Strings> = {
         lede: 'The link may be wrong, or the note is still a draft.',
         back: 'Back to writing',
       },
+    },
+    section: {
+      articles: (count) => `${count} notes`,
+      subsections: (count) => `${count} sections`,
+      keywords: 'Keywords',
     },
     projects: {
       kicker: 'making',
