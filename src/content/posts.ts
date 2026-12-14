@@ -1,6 +1,7 @@
 import { postMeta } from 'virtual:posts-meta';
 import { allStrings, LOCALES, type Locale } from '../i18n';
 import { categories, type CategorySlug } from '../site.config';
+import { sectionFor } from './sections';
 import type { Frontmatter } from './frontmatter';
 
 export type Post = {
@@ -152,6 +153,49 @@ export function postsUnder(locale: Locale, sectionPath: string[]): Post[] {
         sectionPath.every((seg, index) => post.path[index + 1] === seg),
     )
     .sort(sortInSection);
+}
+
+/**
+ * 「上一篇/下一篇」的阅读顺序：按书的结构走，而不是按日期。
+ * ai-basics 用栏目编号（01.02.03）+ 文章编号（01、02…）拼出的键；
+ * 其他分类没有编号，按日期从早到晚。
+ */
+function readingKey(post: Post): number[] {
+  if (post.category !== 'ai-basics') {
+    const day = Number(post.date.replaceAll('-', ''));
+    return [categories.indexOf(post.category), day, 0];
+  }
+  const sections = post.path.slice(1, -1);
+  const key: number[] = [categories.indexOf(post.category)];
+  for (let depth = 1; depth <= sections.length; depth += 1) {
+    const number = sectionFor(sections.slice(0, depth))?.number ?? '';
+    const part = Number(number.split('.').pop());
+    key.push(Number.isFinite(part) ? part : 9999);
+  }
+  const slugNumber = Number(post.slug);
+  key.push(Number.isFinite(slugNumber) && /^\d+$/.test(post.slug) ? slugNumber : 9999);
+  return key;
+}
+
+const readingOrders: Record<Locale, Post[]> = {
+  zh: [...published.zh].sort(compareReading),
+  en: [...published.en].sort(compareReading),
+};
+
+function compareReading(a: Post, b: Post): number {
+  const left = readingKey(a);
+  const right = readingKey(b);
+  const length = Math.max(left.length, right.length);
+  for (let index = 0; index < length; index += 1) {
+    const diff = (left[index] ?? -1) - (right[index] ?? -1);
+    if (diff !== 0) return diff;
+  }
+  return collator.compare(a.id, b.id);
+}
+
+/** 「上一篇/下一篇」用的顺序：01 → 02 → …，栏目之间按栏目编号接续 */
+export function readingOrder(locale: Locale): Post[] {
+  return readingOrders[locale];
 }
 
 export function postsByCategory(locale: Locale): Map<CategorySlug, Post[]> {

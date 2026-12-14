@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { postByPath, postsFor } from '../content/posts';
+import { postByPath, readingOrder } from '../content/posts';
 import type { Post } from '../content/posts';
 import { formatDate, localize, switchLocalePath, useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
@@ -21,7 +21,7 @@ import 'katex/dist/katex.min.css';
 export default function BlogPost({ post }: { post: Post }) {
   const locale = useLocale();
   const t = useStrings();
-  const list = postsFor(locale);
+  const list = readingOrder(locale);
   const base = localize('/blog', locale);
   usePageMeta(post.title, post.summary);
 
@@ -70,8 +70,8 @@ export default function BlogPost({ post }: { post: Post }) {
   }, [headings]);
 
   const index = list.findIndex((candidate) => candidate.id === post.id);
-  const newer = index > 0 ? list[index - 1] : undefined;
-  const older = index >= 0 && index < list.length - 1 ? list[index + 1] : undefined;
+  const prev = index > 0 ? list[index - 1] : undefined;
+  const next = index >= 0 && index < list.length - 1 ? list[index + 1] : undefined;
 
   return (
     <>
@@ -146,17 +146,17 @@ export default function BlogPost({ post }: { post: Post }) {
             </footer>
           </article>
 
-          <nav className="post-nav" aria-label={t.post.older}>
-            {older ? (
-              <Link to={`${base}/${older.id}`}>
-                <span className="dir">← {t.post.older}</span>
-                <span className="link">{older.title}</span>
+          <nav className="post-nav" aria-label={t.post.prev}>
+            {prev ? (
+              <Link to={`${base}/${prev.id}`}>
+                <span className="dir">← {t.post.prev}</span>
+                <span className="link">{prev.title}</span>
               </Link>
             ) : null}
-            {newer ? (
-              <Link to={`${base}/${newer.id}`} className="next">
-                <span className="dir">{t.post.newer} →</span>
-                <span className="link">{newer.title}</span>
+            {next ? (
+              <Link to={`${base}/${next.id}`} className="next">
+                <span className="dir">{t.post.next} →</span>
+                <span className="link">{next.title}</span>
               </Link>
             ) : null}
           </nav>

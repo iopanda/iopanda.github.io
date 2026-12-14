@@ -50,8 +50,8 @@ type Strings = {
   post: {
     minutes: (count: number) => string;
     back: string;
-    older: string;
-    newer: string;
+    prev: string;
+    next: string;
     onlyZh: string;
     readZh: string;
     missing: { kicker: string; title: string; lede: string; back: string };
@@ -133,8 +133,8 @@ export const strings: Record<Locale, Strings> = {
     post: {
       minutes: (count) => `${count} 分钟阅读`,
       back: '全部手记',
-      older: '更早',
-      newer: '更新',
+      prev: '上一篇',
+      next: '下一篇',
       onlyZh: '这篇还没有英文版，先显示中文原文。',
       readZh: '读中文版',
       missing: {
@@ -231,8 +231,8 @@ export const strings: Record<Locale, Strings> = {
     post: {
       minutes: (count) => `${count} min read`,
       back: 'All writing',
-      older: 'Earlier',
-      newer: 'Later',
+      prev: 'Previous',
+      next: 'Next',
       onlyZh: 'This note has not been translated yet — showing the Chinese original.',
       readZh: 'Read the Chinese version',
       missing: {
