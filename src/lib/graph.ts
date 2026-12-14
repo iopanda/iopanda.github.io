@@ -1,8 +1,5 @@
 import type { Post } from '../content/posts';
-import type { CategorySlug } from '../site.config';
 import type { GraphLink, GraphNode } from '../components/KnowledgeGraph';
-
-type CategoryNames = Record<CategorySlug, { name: string }>;
 
 /** 标签、分类被多少篇手记用到：用来给连线配权重，也让中心节点亮得更重 */
 function weighLinks(nodes: GraphNode[], links: GraphLink[], coreId?: string): { nodes: GraphNode[]; links: GraphLink[] } {
@@ -24,22 +21,15 @@ function weighLinks(nodes: GraphNode[], links: GraphLink[], coreId?: string): { 
   };
 }
 
-/** 全站图谱：手记、分类、标签连成一张图，结构完全来自 frontmatter */
+/**
+ * 全站图谱：只有手记与标签。分类是「放这个抽屉」，不是知识本身，
+ * 所以图上不出现分类节点——两张手记连起来，靠的是它们共享的词。
+ */
 export function buildGraph(
   notes: Post[],
-  categories: readonly CategorySlug[],
-  names: CategoryNames,
   base: string,
 ): { nodes: GraphNode[]; links: GraphLink[]; tagCount: number } {
-  const nodes: GraphNode[] = categories.map((slug) => ({
-    id: `cat:${slug}`,
-    kind: 'category',
-    label: names[slug].name,
-    href: `${base}?c=${slug}`,
-    weight: 0,
-    degree: 0,
-  }));
-
+  const nodes: GraphNode[] = [];
   const links: GraphLink[] = [];
   const tagIds = new Map<string, string>();
 
@@ -53,7 +43,6 @@ export function buildGraph(
       weight: note.readingMinutes,
       degree: 0,
     });
-    links.push({ source: id, target: `cat:${note.category}` });
 
     for (const tag of note.tags) {
       const key = tag.toLowerCase();
@@ -71,28 +60,19 @@ export function buildGraph(
 }
 
 /**
- * 本地图谱：只留当前这篇、它的分类与标签，再加上与它共享标签的手记。
+ * 本地图谱：只留当前这篇和它的标签，再加上与它共享标签的手记。
  * 相当于 Obsidian 的 Local Graph，点任意节点都能跳过去。
  */
 export function buildLocalGraph(
   note: Post,
   notes: Post[],
-  names: CategoryNames,
   base: string,
 ): { nodes: GraphNode[]; links: GraphLink[]; neighbours: number } {
   const coreId = `post:${note.id}`;
   const nodes: GraphNode[] = [
     { id: coreId, kind: 'post', label: note.title, href: `${base}/${note.id}`, weight: note.readingMinutes, degree: 0 },
-    {
-      id: `cat:${note.category}`,
-      kind: 'category',
-      label: names[note.category].name,
-      href: `${base}?c=${note.category}`,
-      weight: 0,
-      degree: 0,
-    },
   ];
-  const links: GraphLink[] = [{ source: coreId, target: `cat:${note.category}` }];
+  const links: GraphLink[] = [];
 
   const coreTags = new Set(note.tags.map((tag) => tag.toLowerCase()));
   const tagIds = new Map<string, string>();
@@ -108,12 +88,10 @@ export function buildLocalGraph(
   for (const other of notes) {
     if (other.id === note.id) continue;
     const shared = other.tags.filter((tag) => coreTags.has(tag.toLowerCase()));
-    const sameCategory = other.category === note.category;
-    if (shared.length === 0 && !sameCategory) continue;
+    if (shared.length === 0) continue;
     neighbours += 1;
     const id = `post:${other.id}`;
     nodes.push({ id, kind: 'post', label: other.title, href: `${base}/${other.id}`, weight: other.readingMinutes, degree: 0 });
-    if (sameCategory) links.push({ source: id, target: `cat:${note.category}` });
     for (const tag of shared) {
       links.push({ source: id, target: tagIds.get(tag.toLowerCase()) ?? `tag:${tag.toLowerCase()}` });
     }

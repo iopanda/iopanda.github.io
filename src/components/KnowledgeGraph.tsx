@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 export type GraphNode = {
   id: string;
-  kind: 'post' | 'category' | 'tag';
+  kind: 'post' | 'tag';
   label: string;
   href?: string;
   /** 手记用它放大圆点（按阅读时长），分类与标签固定 */
@@ -41,7 +41,7 @@ const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
 function radiusOf(node: GraphNode): number {
   const base =
-    node.kind === 'category' ? 9 : node.kind === 'post' ? 4 + Math.min(node.weight, 12) * 0.45 : 3.4;
+    node.kind === 'post' ? 4 + Math.min(node.weight, 12) * 0.45 : 3.4;
   return node.core ? base * 1.35 + 1 : base;
 }
 
@@ -114,7 +114,7 @@ export default function KnowledgeGraph({
         return {
           a,
           b,
-          rest: a.kind === 'category' || b.kind === 'category' ? 300 : 150,
+          rest: a.kind === 'post' || b.kind === 'post' ? 170 : 120,
           w: link.weight ?? 1,
         };
       })
@@ -356,9 +356,9 @@ export default function KnowledgeGraph({
         // Obsidian 那种轻微发光：暗色下尤其明显，亮色下只是让点更实。
         // 节点一多就只给悬停节点发光，逐点 shadowBlur 是这里最贵的一笔。
         ctx.shadowColor = isHover || node.core ? color.accent : color.ink;
-        ctx.shadowBlur = dense && !isHover && !node.core ? 0 : node.kind === 'post' ? 14 : node.kind === 'category' ? 10 : 0;
+        ctx.shadowBlur = dense && !isHover && !node.core ? 0 : node.kind === 'post' ? 14 : 0;
 
-        if (node.kind === 'category') {
+        if (node.core) {
           ctx.fillStyle = color.panel;
           ctx.strokeStyle = isHover || isRelated ? color.accent : color.ink;
           ctx.lineWidth = 1.6 / view.zoom;
@@ -409,7 +409,6 @@ export default function KnowledgeGraph({
         // 图缩得越远，门槛越高——跟 Obsidian 一样，先看结构再看名字。
         const keyThreshold = labelMode === 'key' ? 4 : dense ? (view.zoom >= 0.8 ? 6 : 12) : 2;
         const showLabel =
-          node.kind === 'category' ||
           node.core ||
           isHover ||
           isRelated ||
@@ -417,9 +416,9 @@ export default function KnowledgeGraph({
           degree >= keyThreshold;
         if (!showLabel) continue;
         if (labelBoxes.length >= 160) continue;
-        const size = (node.kind === 'category' ? 11.5 : 10.5) + Math.min(degree, 6) * 0.35;
+        const size = 10.5 + Math.min(degree, 6) * 0.35;
         ctx.globalAlpha = dim ? 0.12 : ease;
-        ctx.fillStyle = node.kind === 'category' || node.core ? color.ink : color.body;
+        ctx.fillStyle = node.core ? color.ink : color.body;
         ctx.font = `${node.core ? 600 : 500} ${size}px ${mono}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';

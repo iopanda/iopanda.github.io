@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { categories, site } from '../site.config';
+import { site } from '../site.config';
 import { postsFor } from '../content/posts';
 import { localize, useLocale, useStrings } from '../i18n';
 import KnowledgeGraph from './KnowledgeGraph';
@@ -18,8 +18,8 @@ export default function SiteAside() {
   const t = useStrings();
 
   const graph = useMemo(
-    () => buildGraph(postsFor(locale), categories, t.categories, localize('/blog', locale)),
-    [locale, t],
+    () => buildGraph(postsFor(locale), localize('/blog', locale)),
+    [locale],
   );
 
   return (

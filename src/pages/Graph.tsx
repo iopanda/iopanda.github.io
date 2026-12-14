@@ -1,13 +1,12 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { categories } from '../site.config';
 import { postsFor } from '../content/posts';
 import { localize, useLocale, useStrings } from '../i18n';
 import { usePageMeta } from '../lib/meta';
 import KnowledgeGraph from '../components/KnowledgeGraph';
 import { buildGraph } from '../lib/graph';
 
-/** 手记、分类、标签连成一张图：结构来自 frontmatter，不额外维护数据。 */
+/** 手记与标签连成一张图：结构来自 frontmatter，不额外维护数据。 */
 export default function Graph() {
   const locale = useLocale();
   const t = useStrings();
@@ -15,8 +14,8 @@ export default function Graph() {
   const base = localize('/blog', locale);
 
   const { nodes, links, tagCount } = useMemo(
-    () => buildGraph(notes, categories, t.categories, base),
-    [notes, t, base],
+    () => buildGraph(notes, base),
+    [notes, base],
   );
 
   usePageMeta(t.graph.title, t.graph.lede(notes.length, tagCount));
@@ -35,10 +34,6 @@ export default function Graph() {
             <li>
               <span className="legend-dot is-post" />
               {t.graph.legend.post}
-            </li>
-            <li>
-              <span className="legend-dot is-category" />
-              {t.graph.legend.category}
             </li>
             <li>
               <span className="legend-dot is-tag" />

@@ -75,7 +75,7 @@ type Strings = {
     lede: (posts: number, tags: number) => string;
     hint: string;
     reset: string;
-    legend: { post: string; category: string; tag: string };
+    legend: { post: string; tag: string };
     aria: string;
     local: string;
     localHint: string;
@@ -163,12 +163,12 @@ export const strings: Record<Locale, Strings> = {
       lede: (posts, tags) => `${posts} 篇手记、${tags} 个标签，按话题连成一张图。`,
       hint: '拖动节点 · 滚轮缩放 · 点圆点打开',
       reset: '重新排布',
-      legend: { post: '手记', category: '分类', tag: '标签' },
-      aria: '知识图谱：手记、分类与标签之间的关联',
+      legend: { post: '手记', tag: '标签' },
+      aria: '知识图谱：手记与标签之间的关联',
       local: '本地图谱',
-      localHint: '这一篇、它的分类与标签，加上同分类或共享标签的手记；点节点就能跳过去。',
+      localHint: '这一篇、它的标签，加上共享标签的手记；点节点就能跳过去。',
       teaser: '知识图谱',
-      teaserLede: '手记、分类、标签连成一张网，点进去可以拖着看。',
+      teaserLede: '手记与标签连成一张网，点进去可以拖着看。',
       open: '打开完整图谱',
       expand: '点开大图，可拖动',
       close: '关闭',
@@ -261,12 +261,12 @@ export const strings: Record<Locale, Strings> = {
       lede: (posts, tags) => `${posts} notes and ${tags} tags, linked by topic.`,
       hint: 'Drag nodes · scroll to zoom · click a dot to open',
       reset: 'Re-layout',
-      legend: { post: 'Notes', category: 'Category', tag: 'Tags' },
-      aria: 'Knowledge graph of notes, categories and tags',
+      legend: { post: 'Notes', tag: 'Tags' },
+      aria: 'Knowledge graph of notes and tags',
       local: 'Local graph',
-      localHint: 'This note, its category and tags, plus notes in the same category or sharing a tag. Click a node to jump.',
+      localHint: 'This note, its tags, and the notes that share them. Click a node to jump.',
       teaser: 'Knowledge graph',
-      teaserLede: 'Notes, categories and tags as one network you can drag around.',
+      teaserLede: 'Notes and tags as one network you can drag around.',
       open: 'Open the full graph',
       expand: 'Open the big, draggable graph',
       close: 'Close',

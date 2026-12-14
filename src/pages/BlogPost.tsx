@@ -10,7 +10,6 @@ import GraphModal from '../components/GraphModal';
 import Mermaid from '../components/Mermaid';
 import { buildGraph, buildLocalGraph } from '../lib/graph';
 import { loadBody } from '../content/bodies';
-import { categories } from '../site.config';
 import { sectionChain, sectionName } from '../content/sections';
 import { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -47,9 +46,9 @@ export default function BlogPost({ post }: { post: Post }) {
   const headings = useMemo(() => collectHeadings(body), [body]);
 
   // 本地图谱：当前这篇 + 分类 + 标签 + 同分类或共享标签的手记
-  const local = useMemo(() => buildLocalGraph(post, list, t.categories, base), [post, list, t, base]);
+  const local = useMemo(() => buildLocalGraph(post, list, base), [post, list, base]);
   // 模态框里的「全站」视图与 /graph 同源
-  const full = useMemo(() => buildGraph(list, categories, t.categories, base), [list, t, base]);
+  const full = useMemo(() => buildGraph(list, base), [list, base]);
   const [graphOpen, setGraphOpen] = useState(false);
 
   // 换文章时把滚动位置重置到标题
