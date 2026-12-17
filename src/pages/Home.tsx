@@ -72,11 +72,11 @@ export default function Home() {
               {locale === 'en' ? ' ' : ''}
               {t.introTail.lead}
               <Link className="link-prose" to={localize('/blog', locale)}>
-                {t.nav.blog}
+                {t.introTail.blog ?? t.nav.blog}
               </Link>
               {t.introTail.mid}
               <Link className="link-prose" to={localize('/projects', locale)}>
-                {t.nav.projects}
+                {t.introTail.projects ?? t.nav.projects}
               </Link>
               {t.introTail.tail}
             </p>

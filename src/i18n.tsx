@@ -31,7 +31,7 @@ type Strings = {
   role: string;
   location: string;
   intro: [string, string];
-  introTail: { lead: string; mid: string; tail: string };
+  introTail: { lead: string; mid: string; tail: string; blog?: string; projects?: string };
   homeLinks: { writing: string; making: string; code: string; ai: string };
   siteMap: string;
   crumbs: { home: string; aria: string };
@@ -110,7 +110,7 @@ export const strings: Record<Locale, Strings> = {
     role: '工程师，写系统，也写文字',
     location: '东京',
     intro: [
-      '我在东京做后端与基础设施，日常和分布式系统、数据库、AI 应用打交道。',
+      '我在东京做企业架构与后端基础设施，日常和云原生设计、分布式系统、数据平台打交道，也做过大型系统的现代化改造与迁移。带过约 15 人的敏捷团队，持有 PMP 与 PMI-ACP 认证；比起堆技术，我更在意把复杂需求拆成清晰、可演进的方案。',
       '这里记录我学习与做事的过程：读过的、写过的、以及想明白的。',
     ],
     introTail: { lead: '更系统的记录收在', mid: '，动手做的东西放在', tail: '。' },
@@ -207,10 +207,16 @@ export const strings: Record<Locale, Strings> = {
     role: 'Engineer — systems by day, sentences by night',
     location: 'Tokyo',
     intro: [
-      'I work on backend and infrastructure in Tokyo — distributed systems, databases, and AI products.',
-      'This is where I keep the process: what I read, what I build, and what finally clicked.',
+      'I\'m an enterprise architect based in Tokyo, working on cloud-native design, distributed systems, and data platforms, including large-scale modernization and migration. I\'ve led Agile teams of around 15 engineers and hold PMP and PMI-ACP certifications; more than stacking technology, I care about turning complex requirements into clear, evolvable designs.',
+      'This site is where I record how I learn and build: what I\'ve read, written, and figured out.',
     ],
-    introTail: { lead: 'Longer notes live in ', mid: ', and the things I make in ', tail: '.' },
+    introTail: {
+      lead: 'Longer notes live in the ',
+      mid: '; things I\'ve made live in the ',
+      tail: '.',
+      blog: 'journal',
+      projects: 'workshop',
+    },
     homeLinks: { writing: 'Writing', making: 'Making', code: 'Code', ai: 'AI basics' },
     siteMap: 'Site map',
     crumbs: { home: 'Home', aria: 'Breadcrumb' },
