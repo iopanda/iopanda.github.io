@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoGen 的会话层与路由层：AgentChat、RoutedAgent 与消息协议 · iopanda</title>
+    <meta name="description" content="分析 AutoGen 将 AgentChat 会话层与 Core 事件路由层分离的设计，以及 handler 签名与 topic 订阅如何共同定义协作协议。" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // 在首屏渲染前决定主题，避免闪白/闪黑。
+      (function () {
+        try {
+          var pref = localStorage.getItem('iopanda-theme') || 'system';
+          var dark =
+            pref === 'dark' ||
+            (pref === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+      // GitHub Pages 的 SPA 回退：404.html 把路径塞进 ?/xxx，这里还原。
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BAW4iUbG.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C2sbBJ19.css">
+    <link rel="canonical" href="https://iopanda.github.io/blog/ai-basics/frameworks/agent-frameworks/autogen/03" />
+    <link rel="alternate" hreflang="zh-CN" href="https://iopanda.github.io/blog/ai-basics/frameworks/agent-frameworks/autogen/03" />
+    <link rel="alternate" hreflang="en" href="https://iopanda.github.io/en/blog/ai-basics/frameworks/agent-frameworks/autogen/03" />
+    <link rel="alternate" hreflang="x-default" href="https://iopanda.github.io/blog/ai-basics/frameworks/agent-frameworks/autogen/03" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="iopanda" />
+    <meta property="og:title" content="AutoGen 的会话层与路由层：AgentChat、RoutedAgent 与消息协议 · iopanda" />
+    <meta property="og:description" content="分析 AutoGen 将 AgentChat 会话层与 Core 事件路由层分离的设计，以及 handler 签名与 topic 订阅如何共同定义协作协议。" />
+    <meta property="og:url" content="https://iopanda.github.io/blog/ai-basics/frameworks/agent-frameworks/autogen/03" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://iopanda.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
