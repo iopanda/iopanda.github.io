@@ -66,7 +66,7 @@ type Strings = {
     title: string;
     ledeBefore: string;
     ledeAfter: string;
-    badge: string;
+    empty: string;
     visit: string;
   };
   graph: {
@@ -154,7 +154,7 @@ export const strings: Record<Locale, Strings> = {
       title: '造物',
       ledeBefore: '代码在 ',
       ledeAfter: ' 上。',
-      badge: '示例',
+      empty: '正在打磨中，敬请期待。',
       visit: '查看',
     },
     graph: {
@@ -258,7 +258,7 @@ export const strings: Record<Locale, Strings> = {
       title: 'Making',
       ledeBefore: 'Code lives on ',
       ledeAfter: '.',
-      badge: 'Sample',
+      empty: 'In the workshop — coming soon.',
       visit: 'Visit',
     },
     graph: {

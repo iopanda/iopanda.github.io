@@ -109,26 +109,30 @@ export default function Home() {
                 {t.viewAll} {more}
               </Link>
             </div>
-            <ul className="rows">
-              {works.map((project) => (
-                <li key={project.slug}>
-                  <Link className="row" to={localize('/projects', locale)}>
-                    <svg
-                      className="row-arrow"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.3"
-                      aria-hidden="true"
-                    >
-                      <path d="M1.5 6h9M6.6 2.4 10.2 6l-3.6 3.6" />
-                    </svg>
-                    <span className="row-title">{project.tagline[locale]}</span>
-                    <span className="row-meta">{project.year ?? '—'}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {works.length === 0 ? (
+              <p className="empty">{t.projects.empty}</p>
+            ) : (
+              <ul className="rows">
+                {works.map((project) => (
+                  <li key={project.slug}>
+                    <Link className="row" to={localize('/projects', locale)}>
+                      <svg
+                        className="row-arrow"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.3"
+                        aria-hidden="true"
+                      >
+                        <path d="M1.5 6h9M6.6 2.4 10.2 6l-3.6 3.6" />
+                      </svg>
+                      <span className="row-title">{project.tagline[locale]}</span>
+                      <span className="row-meta">{project.year ?? '—'}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         </div>
 

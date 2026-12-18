@@ -977,16 +977,6 @@ main {
   color: var(--muted);
 }
 
-.badge {
-  padding: 0.1em 0.4em;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: var(--text-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .project-tagline {
   margin-top: 0.8rem;
   font-size: 1.0625rem;

@@ -150,7 +150,7 @@ draft: false
 }
 ```
 
-> 当前三个项目（atlas / kettle / tangram）是占位示例，带 `placeholder: true` 会显示「示例」角标。换成真实项目时删掉该字段即可。
+> 目前 `projects` 数组为空，造物页和首页「造物」区块会显示占位文案（`projects.empty`）。加入真实项目后按上面格式填进数组即可。
 
 ### 4. 截图与图片
 
@@ -197,5 +197,5 @@ npm run deploy   # 构建后强制推送到 gh-pages
 ## 已知待补
 
 - [ ] 用真实自我介绍替换 `src/i18n.tsx` 里的占位文案（中英各一份）
-- [ ] 提供三个真实项目（repo + 截图），替换 `projects.ts` 的示例数据并删除 `placeholder`
+- [ ] 提供真实项目（repo + 截图），填进 `projects.ts`
 - [ ] 可选：头像 / OG 预览图 / RSS

@@ -23,41 +23,44 @@ export default function Projects() {
           </p>
         </header>
 
-        {projects.map((project) => (
-          <article key={project.slug} className="project">
-            <div className="project-head">
-              <h2 className="project-name">{project.name}</h2>
-              <div className="project-side">
-                {project.placeholder ? <span className="badge">{t.projects.badge}</span> : null}
-                {project.year ? <span className="project-year">{project.year}</span> : null}
+        {projects.length === 0 ? (
+          <p className="empty">{t.projects.empty}</p>
+        ) : (
+          projects.map((project) => (
+            <article key={project.slug} className="project">
+              <div className="project-head">
+                <h2 className="project-name">{project.name}</h2>
+                <div className="project-side">
+                  {project.year ? <span className="project-year">{project.year}</span> : null}
+                </div>
               </div>
-            </div>
 
-            <p className="project-tagline">{project.tagline[locale]}</p>
-            <p className="project-desc">{project.description[locale]}</p>
+              <p className="project-tagline">{project.tagline[locale]}</p>
+              <p className="project-desc">{project.description[locale]}</p>
 
-            <div className="project-meta">
-              <a href={`https://github.com/${project.repo}`} target="_blank" rel="noreferrer">
-                {project.repo}
-              </a>
-              {project.url ? (
-                <a href={project.url} target="_blank" rel="noreferrer">
-                  {t.projects.visit}
+              <div className="project-meta">
+                <a href={`https://github.com/${project.repo}`} target="_blank" rel="noreferrer">
+                  {project.repo}
                 </a>
-              ) : null}
-              <span className="tag-list">{project.tags[locale].join(' · ')}</span>
-            </div>
+                {project.url ? (
+                  <a href={project.url} target="_blank" rel="noreferrer">
+                    {t.projects.visit}
+                  </a>
+                ) : null}
+                <span className="tag-list">{project.tags[locale].join(' · ')}</span>
+              </div>
 
-            <a
-              className="project-cover"
-              href={`https://github.com/${project.repo}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src={project.cover} alt={project.coverAlt[locale]} loading="lazy" decoding="async" />
-            </a>
-          </article>
-        ))}
+              <a
+                className="project-cover"
+                href={`https://github.com/${project.repo}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img src={project.cover} alt={project.coverAlt[locale]} loading="lazy" decoding="async" />
+              </a>
+            </article>
+          ))
+        )}
       </div>
     </div>
   );
