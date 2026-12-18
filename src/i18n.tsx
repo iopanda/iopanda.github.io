@@ -30,7 +30,7 @@ type Strings = {
   toc: string;
   role: string;
   location: string;
-  intro: [string, string];
+  intro: [string, string, string];
   introTail: { lead: string; mid: string; tail: string; blog?: string; projects?: string };
   homeLinks: { writing: string; making: string; code: string; ai: string };
   siteMap: string;
@@ -110,10 +110,11 @@ export const strings: Record<Locale, Strings> = {
     role: '工程师，写系统，也写文字',
     location: '东京',
     intro: [
-      '我在东京做企业架构与后端基础设施，日常和云原生设计、分布式系统、数据平台打交道，也做过大型系统的现代化改造与迁移。带过约 15 人的敏捷团队，持有 PMP 与 PMI-ACP 认证；比起堆技术，我更在意把复杂需求拆成清晰、可演进的方案。',
+      '企业架构师，长期做云原生设计、分布式系统与数据平台，也主导过大型系统的现代化改造。带过约 15 人的敏捷团队，持有 PMP 与 PMI-ACP 认证。',
+      '如今我把大部分精力投入 AI Agent 的研究与构建：一个面向非技术人员的通用 Agent，让不懂技术的人也能把事情交给 AI 办；一个面向技术人员的 DevOps 专用 Agent，把运维的重复劳动自动化。',
       '这里记录我学习与做事的过程：读过的、写过的、以及想明白的。',
     ],
-    introTail: { lead: '更系统的记录收在', mid: '，动手做的东西放在', tail: '。' },
+    introTail: { lead: '更系统的记录收在', mid: '，动手做的东西放在', tail: '。欢迎同行交流。' },
     homeLinks: { writing: '手记', making: '造物', code: '源码', ai: 'AI 基础' },
     siteMap: '站点地图',
     crumbs: { home: '首页', aria: '面包屑' },
@@ -207,13 +208,14 @@ export const strings: Record<Locale, Strings> = {
     role: 'Engineer — systems by day, sentences by night',
     location: 'Tokyo',
     intro: [
-      'I\'m an enterprise architect based in Tokyo, working on cloud-native design, distributed systems, and data platforms, including large-scale modernization and migration. I\'ve led Agile teams of around 15 engineers and hold PMP and PMI-ACP certifications; more than stacking technology, I care about turning complex requirements into clear, evolvable designs.',
-      'This site is where I record how I learn and build: what I\'ve read, written, and figured out.',
+      'Enterprise architect working on cloud-native design, distributed systems, and data platforms, including large-scale modernization. I\'ve led Agile teams of around 15 engineers and hold PMP and PMI-ACP certifications.',
+      'These days most of my energy goes into researching and building AI agents: a general-purpose agent for non-technical users, so anyone can hand work to AI; and a DevOps agent for engineers, automating the repetitive parts of operations.',
+      'This site records how I learn and build: what I\'ve read, written, and figured out.',
     ],
     introTail: {
       lead: 'Longer notes live in the ',
       mid: '; things I\'ve made live in the ',
-      tail: '.',
+      tail: '. Fellow builders are welcome to reach out.',
       blog: 'journal',
       projects: 'workshop',
     },

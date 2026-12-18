@@ -67,8 +67,9 @@ export default function Home() {
 
           <div className="home-intro">
             <p>{t.intro[0]}</p>
+            <p>{t.intro[1]}</p>
             <p>
-              {t.intro[1]}
+              {t.intro[2]}
               {locale === 'en' ? ' ' : ''}
               {t.introTail.lead}
               <Link className="link-prose" to={localize('/blog', locale)}>
