@@ -1,6 +1,6 @@
 ---
 title: Ctrl+C 的那一刻，系统做了什么
-date: 2026-08-31
+date: 2026-05-25
 category: musings
 summary: 从格式协商、延迟渲染与类型体系讲清Ctrl+C背后的剪贴板机制，对比Windows与macOS实现并提醒相关安全风险。
 tags: [操作系统, 剪贴板, 系统原理, 信息安全]

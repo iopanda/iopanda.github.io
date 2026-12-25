@@ -1,6 +1,6 @@
 ---
 title: Claude Code 任务管理机制深度解析
-date: 2026-08-31
+date: 2026-04-08
 category: musings
 summary: 解析Claude Code的两层任务体系、四个核心工具、状态与依赖模型、文件锁并发控制及多智能体团队协作机制。
 tags: [Claude Code, 任务管理, 多智能体, 源码分析]

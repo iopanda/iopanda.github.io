@@ -1,6 +1,6 @@
 ---
 title: 你在构建Harness，还是在消费Harness？
-date: 2026-05-16
+date: 2026-05-17
 category: musings
 summary: 区分使用框架消费Harness与亲手构建Harness Engineering的本质差异，指出只有解决框架未覆盖的问题才算真正构建，并提醒对自身位置保持清醒。
 tags: [AI Agent, Harness Engineering, 工程师成长, 框架]

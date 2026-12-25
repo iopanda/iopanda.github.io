@@ -1,6 +1,6 @@
 ---
 title: 2026年AI行业，真正的战场在哪里
-date: 2026-08-31
+date: 2026-06-19
 category: musings
 summary: 从Diffusion Gap、Agent落地、机器人、垂直行业与监管五个维度，判断2026年AI行业真正的战场是把模型能力转化为企业可用系统的渗透能力。
 tags: [AI趋势, 行业观察, Agent, 企业落地]

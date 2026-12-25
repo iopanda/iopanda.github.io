@@ -1,6 +1,6 @@
 ---
 title: Claude Code 上下文管理机制深度解析
-date: 2026-08-31
+date: 2026-04-07
 category: musings
 summary: 基于源码解析Claude Code如何通过初始上下文、Token计量、自动压缩、会话记忆与子智能体隔离来管理有限上下文窗口。
 tags: [Claude Code, 上下文管理, AI Agent, 源码分析]

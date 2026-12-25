@@ -1,6 +1,6 @@
 ---
 title: 大型企业的架构图，为什么越画越乱
-date: 2026-08-31
+date: 2026-05-18
 category: architecture
 summary: 分析大型企业架构图越画越乱的根源，提出划定边界、先画现状等转变，并比较主流建模工具及 Diagram as Code 在 AI 时代的价值。
 tags: [架构图, 企业架构, 工具, AI]

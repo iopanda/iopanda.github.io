@@ -1,6 +1,6 @@
 ---
 title: 在被蒸馏成skill之前，我蒸馏了我的老板
-date: 2026-08-31
+date: 2026-04-11
 category: musings
 summary: 讲述作者尝试用LoRA微调、RAG和Skill三种方式复刻老板思维的经历，探讨神态模仿与思维方式模仿的差异，以及人类复杂性的不可拟合。
 tags: [AI实践, Skill, 知识蒸馏, 思考]

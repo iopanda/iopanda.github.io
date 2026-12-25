@@ -1,6 +1,6 @@
 ---
 title: 黄仁勋输掉了那场辩论，但输的不是关键的那个问题
-date: 2026-08-31
+date: 2026-04-25
 category: musings
 summary: 复盘黄仁勋与 Dwarkesh Patel 关于 GPU 禁运的访谈，指出争论停留在战术层面，真正的战略问题是构建持续创造的能力与人才。
 tags: [AI产业, 芯片禁运, 技术竞争, 访谈]

@@ -1,6 +1,6 @@
 ---
 title: 我是怎么用 AI 帮我读论文的
-date: 2026-08-31
+date: 2026-04-20
 category: musings
 summary: 分享用 AI 将 arXiv 论文从压缩摘要改写为面向应用的“翻译版”，并自动推送到 Slack，以每天二十分钟保持对 AI 前沿的感知。
 tags: [AI, 论文阅读, 自动化, 工作流]

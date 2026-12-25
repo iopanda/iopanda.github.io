@@ -1,6 +1,6 @@
 ---
 title: 给世界造一个副本，然后推演未来
-date: 2026-08-31
+date: 2026-05-12
 category: musings
 summary: 介绍开源项目 MiroFish 如何用大模型智能体构建平行数字世界来推演政策、金融与舆情，并讨论这种预测范式的潜力与未解问题。
 tags: [AI智能体, 社会模拟, MiroFish, 预测]

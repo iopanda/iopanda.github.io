@@ -1,6 +1,6 @@
 ---
 title: 顶配机器跑 MySQL，性能反而更差：一次根因追查全记录
-date: 2026-08-31
+date: 2026-05-08
 category: musings
 summary: 复盘一次从 MySQL 慢查询追到内核 IOMMU 的性能排查，揭示高核数 CPU、海量小包与 IOMMU 开启叠加导致锁竞争，并给出验证结果。
 tags: [MySQL, 性能排查, IOMMU, 故障复盘]

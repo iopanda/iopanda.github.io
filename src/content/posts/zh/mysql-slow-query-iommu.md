@@ -1,6 +1,6 @@
 ---
 title: 顶配机器上的 MySQL 慢查询：追了三个月，根因藏在 IOMMU 里
-date: 2026-08-31
+date: 2026-05-08
 category: musings
 summary: 记录一次顶配 MySQL 机器在高并发下变慢的排查，通过 perf 火焰图定位到 IOMMU 地址映射自旋锁竞争，切换 passthrough 模式后恢复。
 tags: [MySQL, 性能优化, IOMMU, 内核排查]

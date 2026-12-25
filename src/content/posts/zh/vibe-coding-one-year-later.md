@@ -1,6 +1,6 @@
 ---
 title: Vibe Coding 一年后，软件质量在下降吗
-date: 2026-08-31
+date: 2026-06-13
 category: musings
 summary: 从功能正确性、架构判断与测试覆盖率等维度分析Vibe Coding一年后的软件质量变化，认为整体未下降但风险向架构决策与长期可维护性集中。
 tags: [AI编程, 软件质量, 架构设计, 工程实践]

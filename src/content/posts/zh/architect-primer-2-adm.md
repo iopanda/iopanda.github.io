@@ -1,6 +1,6 @@
 ---
 title: 架构师启蒙系列（二）—— ADM，以及它在 AI 时代的新用法
-date: 2026-08-31
+date: 2026-04-29
 category: architecture
 summary: 讲解 TOGAF 的架构开发方法 ADM 如何以循环迭代推动架构工作，用电商案例串起各阶段，并讨论 AI 在现状分析、文档维护和治理中的辅助作用。
 tags: [TOGAF, ADM, 企业架构, AI]
