@@ -1,7 +1,7 @@
 ---
 title: 架构师启蒙系列（四）—— 如何画好架构图
 date: 2026-08-31
-category: musings
+category: architecture
 summary: 结合 TOGAF 视点思想与 C4 分层模型，说明如何按受众和目标画好上下文图、容器图等架构图，并指出混层、无标注箭头和长期不更新等常见错误。
 tags: [架构图, C4, TOGAF, 沟通]
 keywords: [视点, 上下文图, 容器图, 组件图, 抽象层次]

@@ -1,7 +1,7 @@
 ---
 title: 架构师启蒙系列（一）—— 企业架构
 date: 2026-08-31
-category: musings
+category: architecture
 summary: 介绍 TOGAF 企业架构框架的四个域（业务、数据、应用、技术）以及视点与视图思想，强调架构工作的起点是明确沟通对象与信息需求。
 tags: [企业架构, TOGAF, 架构师, 方法论]
 keywords: [BDAT, 视点, 视图, ADM, 利益相关方]

@@ -1,7 +1,7 @@
 ---
 title: 架构原则、团队与系统
 date: 2026-08-31
-category: musings
+category: architecture
 summary: 探讨人员流动如何带走系统中的隐性设计与团队共识，提出用 ADR 外化架构原则、主动重建共识并把关键沟通机制化。
 tags: [架构设计, 团队管理, 知识管理, ADR]
 keywords: [架构决策记录, 团队共识, 人员流动, 沟通链路, 工程流程]
