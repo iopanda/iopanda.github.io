@@ -1,6 +1,6 @@
 ---
 title: 闯大祸系列：AI比我更靠谱
-date: 2026-08-31
+date: 2026-08-05
 category: musings
 summary: 作者手动批量操作 Jira 误关全部工单，最终靠 AI 分五步恢复数据，由此反思人的操作可靠性与对 AI 出错的过度担忧。
 tags: [AI实践, 运维事故, Jira, 复盘]
