@@ -1,6 +1,6 @@
 ---
 title: 用了十年 MySQL，我为什么换到了 PostgreSQL
-date: 2026-08-31
+date: 2026-05-14
 category: musings
 summary: 从 SQL 标准遵循、扩展生态和复杂查询性能三方面比较 MySQL 与 PostgreSQL，并说明 AI 消除了 PostgreSQL 过去的学习门槛。
 tags: [数据库, PostgreSQL, MySQL, 技术选型]
