@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unsloth · iopanda</title>
+    <meta name="description" content="Kernel-level optimization that cuts memory and time, making LoRA and QLoRA practical on a single consumer GPU." />
+    <meta name="color-scheme" content="light dark" />
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="92ff5125-c212-430d-b822-a46383c22a9d"></script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // 在首屏渲染前决定主题，避免闪白/闪黑。
+      (function () {
+        try {
+          var pref = localStorage.getItem('iopanda-theme') || 'system';
+          var dark =
+            pref === 'dark' ||
+            (pref === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+      // GitHub Pages 的 SPA 回退：404.html 把路径塞进 ?/xxx，这里还原。
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-C3nFrDMC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BUbyKg_R.css">
+    <link rel="canonical" href="https://iopanda.github.io/en/blog/ai-basics/frameworks/training-and-fine-tuning-frameworks/unsloth" />
+    <link rel="alternate" hreflang="zh-CN" href="https://iopanda.github.io/blog/ai-basics/frameworks/training-and-fine-tuning-frameworks/unsloth" />
+    <link rel="alternate" hreflang="en" href="https://iopanda.github.io/en/blog/ai-basics/frameworks/training-and-fine-tuning-frameworks/unsloth" />
+    <link rel="alternate" hreflang="x-default" href="https://iopanda.github.io/blog/ai-basics/frameworks/training-and-fine-tuning-frameworks/unsloth" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="iopanda" />
+    <meta property="og:title" content="Unsloth · iopanda" />
+    <meta property="og:description" content="Kernel-level optimization that cuts memory and time, making LoRA and QLoRA practical on a single consumer GPU." />
+    <meta property="og:url" content="https://iopanda.github.io/en/blog/ai-basics/frameworks/training-and-fine-tuning-frameworks/unsloth" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:image" content="https://iopanda.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
