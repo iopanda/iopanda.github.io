@@ -830,6 +830,11 @@ main {
   margin: 3em 0;
 }
 
+/* 旧稿在 h2 前写了 ---，而 h2 自带顶部分割线：隐藏紧邻 h2 的 hr，避免双线 */
+.prose hr:has(+ h2) {
+  display: none;
+}
+
 .prose img {
   margin-top: 1.6em;
   border: 1px solid var(--hairline);
