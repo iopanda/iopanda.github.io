@@ -186,8 +186,11 @@ export default function KnowledgeGraph({
 
     const resize = () => {
       const box = wrap.getBoundingClientRect();
-      width = Math.max(1, Math.round(box.width));
-      height = Math.max(1, Math.round(box.height));
+      // 用内容盒尺寸（clientWidth/Height 不含 1px 边框），让画布严格贴合舞台
+      const measuredWidth = wrap.clientWidth || box.width;
+      const measuredHeight = wrap.clientHeight || box.height;
+      width = Math.max(1, Math.round(measuredWidth));
+      height = Math.max(1, Math.round(measuredHeight));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -239,20 +242,25 @@ export default function KnowledgeGraph({
       needsDraw = true;
     };
 
-    /** 大图不硬塞进一屏：像 Obsidian 一样以 90% 缩放落在图的中心，看细节自己放大 */
+    /** 大图不硬塞进一屏：按舞台尺寸以接近 90% 的缩放落在图的包围盒中心，看细节自己放大 */
     const focusView = () => {
       if (sim.length === 0) return;
-      let cx = 0;
-      let cy = 0;
+      let minX = Infinity;
+      let minY = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
       for (const node of sim) {
-        cx += node.x;
-        cy += node.y;
+        minX = Math.min(minX, node.x - node.r);
+        minY = Math.min(minY, node.y - node.r);
+        maxX = Math.max(maxX, node.x + node.r);
+        maxY = Math.max(maxY, node.y + node.r);
       }
-      cx /= sim.length;
-      cy /= sim.length;
-      view.zoom = 0.9;
-      view.px = -cx * view.zoom;
-      view.py = -cy * view.zoom;
+      const centerX = (minX + maxX) / 2;
+      const centerY = (minY + maxY) / 2;
+      const focusZoom = Math.max(0.3, Math.min(1.1, 0.9 * Math.min(width / 1160, height / 700)));
+      view.zoom = focusZoom;
+      view.px = -centerX * view.zoom;
+      view.py = -centerY * view.zoom;
       needsDraw = true;
     };
 

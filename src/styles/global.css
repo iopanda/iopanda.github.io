@@ -1595,40 +1595,17 @@ main {
   text-transform: uppercase;
 }
 
-/* ---------- /graph：画布填满整屏 ---------- */
-
-.shell.is-graph {
-  height: 100dvh;
-  overflow: hidden;
-}
+/* ---------- /graph：图谱舞台 ---------- */
 
 .shell.is-graph main {
-  flex: 1;
-  min-height: 0;
   padding-top: calc(var(--bar) + 1.5rem);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
 }
 
 .shell.is-graph main > .crumbs {
-  flex: none;
   padding-bottom: 1.5rem;
 }
 
-.shell.is-graph .site-footer {
-  display: none;
-}
-
-.graph-page {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .graph-page-head {
-  flex: none;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -1684,39 +1661,31 @@ main {
 }
 
 .graph-fill {
-  flex: 1;
-  min-height: 0;
-  display: flex;
+  display: block;
   width: 100%;
 }
 
 .graph-fill .graph-frame {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
+  display: block;
 }
 
 .graph-fill .graph-col {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  display: block;
 }
 
 .graph-fill .graph-stage {
-  flex: 1;
-  min-height: 0;
+  position: relative;
   width: 100%;
+  height: min(720px, 65dvh);
+  margin-top: 0;
   background: color-mix(in srgb, var(--bg) 32%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent);
-  height: auto;
-  margin-top: 0;
   border: 1px solid var(--hairline);
-  border-radius: 2px;
+  border-radius: 4px;
   overflow: hidden;
 }
 
@@ -1803,6 +1772,10 @@ main {
 
   .graph-fill .graph-caption {
     left: 0.9rem;
+  }
+
+  .graph-fill .graph-stage {
+    height: 60dvh;
   }
 }
 
