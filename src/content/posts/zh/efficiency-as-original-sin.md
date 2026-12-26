@@ -1,7 +1,7 @@
 ---
 title: 效率提升，怎么就成了原罪？
 date: 2026-04-18
-category: musings
+category: management
 summary: 剖析企业把AI提效误判为偷懒背后的投入崇拜，指出管理者应关注产出价值，并判断技术门槛下降后创意与判断力才是核心稀缺。
 tags: [AI协作, 管理思维, 效率, 组织文化]
 keywords: [效率提升, 工作饱和度, 判断力, 产出评价]

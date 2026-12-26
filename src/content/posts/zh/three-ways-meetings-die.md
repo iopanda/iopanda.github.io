@@ -1,7 +1,7 @@
 ---
 title: 会议的三种死法
 date: 2026-05-19
-category: musings
+category: management
 summary: 归纳对齐会、头脑风暴与决策会三种会议常见的失效方式，分别给出轮流复述、守住不评判边界与明确责任人时间盒等可操作的改进做法。
 tags: [会议管理, 团队协作, 沟通, 工作效率]
 keywords: [对齐会, 头脑风暴, 决策会, 主持人]

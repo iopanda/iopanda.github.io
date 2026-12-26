@@ -1,7 +1,7 @@
 ---
 title: 一个好的创新漏斗，长什么样
 date: 2026-06-07
-category: musings
+category: management
 summary: 拆解创新漏斗的前后端结构与运行机制，说明低摩擦想法入口、原型筛选、短周期推进及早期决策者人选为何决定创新能否真正落地。
 tags: [创新管理, 产品管理, 组织机制, 原型验证]
 keywords: [创新漏斗, 早期筛选, 试错机制, ROI]

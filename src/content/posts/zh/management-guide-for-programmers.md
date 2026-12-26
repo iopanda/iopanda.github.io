@@ -1,7 +1,7 @@
 ---
 title: 写给程序员的管理指南
 date: 2026-08-31
-category: musings
+category: management
 summary: 将编程视为流程设计，借精益与敏捷的照搬失败说明管理框架只是模板，并提出以沟通成本、可观测性和低存在感三要素设计好流程。
 tags: [管理, 流程设计, 软件工程, 方法论]
 keywords: [高内聚低耦合, 可观测性, KISS, DRY, 设计模式]
