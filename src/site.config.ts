@@ -14,6 +14,6 @@ export const site = {
 } as const;
 
 /** 分类顺序即页面上的分组顺序 */
-export const categories = ['ai-basics', 'architecture', 'management', 'musings'] as const;
+export const categories = ['ai-basics', 'architecture', 'tech-notes', 'management', 'musings'] as const;
 
 export type CategorySlug = (typeof categories)[number];

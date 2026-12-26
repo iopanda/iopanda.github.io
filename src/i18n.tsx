@@ -192,6 +192,7 @@ export const strings: Record<Locale, Strings> = {
     categories: {
       'ai-basics': { name: 'AI 基础', blurb: '模型、训练、推理与那些绕不开的原理。' },
       architecture: { name: '架构方法', blurb: '系统怎么拆、怎么连、怎么在真实世界里活下来。' },
+      'tech-notes': { name: '技术手记', blurb: '把一个技术问题讲清楚。' },
       management: { name: '企业管理', blurb: '组织、流程、决策，以及技术之外的部分。' },
       musings: { name: '碎碎念', blurb: '不成体系的观察，随手记下。' },
     },
@@ -299,6 +300,7 @@ export const strings: Record<Locale, Strings> = {
         name: 'Architecture',
         blurb: 'How systems split, connect, and survive contact with reality.',
       },
+      'tech-notes': { name: 'Tech Notes', blurb: 'Making a technical problem clear.' },
       management: { name: 'Management', blurb: 'Orgs, process, decisions — everything outside the code.' },
       musings: { name: 'Musings', blurb: 'Unsystematic observations, written down before they fade.' },
     },

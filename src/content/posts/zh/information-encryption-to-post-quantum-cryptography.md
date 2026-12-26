@@ -1,7 +1,7 @@
 ---
 title: 信息加密：从对称加密到后量子密码学
 date: 2026-12-26
-category: architecture
+category: tech-notes
 summary: 从对称加密、非对称密码学到后量子密码学：一文看懂现代加密技术各自解决什么问题，以及 AI 与量子计算带来的新挑战。
 tags: [加密, 密码学, 后量子, 信息安全]
 keywords: [对称加密, 非对称加密, AES, RSA, 后量子密码学, 密钥管理]

@@ -18,7 +18,7 @@ const LOCALES = [
     prefix: '',
     blog: {
       title: '手记',
-      description: '按类别归档的学习与做事记录：AI 基础、架构方法、企业管理、碎碎念。',
+      description: '按类别归档的学习与做事记录：AI 基础、架构方法、技术手记、企业管理、碎碎念。',
     },
     projects: {
       title: '造物',
@@ -40,7 +40,7 @@ const LOCALES = [
     prefix: '/en',
     blog: {
       title: 'Writing',
-      description: 'Notes on AI, architecture, and engineering management, grouped by category.',
+      description: 'Notes on AI, architecture, tech notes, and engineering management, grouped by category.',
     },
     projects: {
       title: 'Making',

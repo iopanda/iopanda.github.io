@@ -120,7 +120,7 @@ draft: false
 正文用 Markdown 写，支持 GFM 表格与代码高亮。
 ```
 
-- `category` 写 slug（`ai-basics` / `architecture` / `management` / `musings`）或任一语言下的分类名（`AI 基础`、`AI Basics`……）都行；写错会直接构建失败并提示可选值（这是故意的，避免文章悄悄归错类）。
+- `category` 写 slug（`ai-basics` / `architecture` / `tech-notes` / `management` / `musings`）或任一语言下的分类名（`AI 基础`、`AI Basics`……）都行；写错会直接构建失败并提示可选值（这是故意的，避免文章悄悄归错类）。
 - `date` 必须是 `YYYY-MM-DD`，列表按它倒序。
 - `draft: true` 的文章不会出现在站点上，方便先写一半。
 - 分类的 slug 与顺序在 `src/site.config.ts` 的 `categories`，两种语言的名字与说明在 `src/i18n.tsx`。
