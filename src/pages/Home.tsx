@@ -19,7 +19,7 @@ const more = (
 export default function Home() {
   const locale = useLocale();
   const t = useStrings();
-  usePageMeta(t.role, t.intro[0]);
+  usePageMeta(undefined, t.intro[0]);
 
   const { theme } = useTheme();
   const latest = postsFor(locale).slice(0, 5);

@@ -746,7 +746,7 @@ main {
 }
 
 .prose p {
-  max-width: 36em;
+  max-width: 40em;
 }
 
 .prose h2 {
@@ -1197,8 +1197,10 @@ main {
 /* ---------- 文章目录 ---------- */
 
 .article-frame {
+  /* 文章页正文列比全站默认的 600px 宽 20%（720px），其余页面保持 600px */
+  --col: 720px;
   display: grid;
-  grid-template-columns: minmax(0, var(--col)) 400px;
+  grid-template-columns: minmax(0, var(--col)) minmax(16rem, 1fr);
   gap: clamp(2rem, 4vw, 3rem);
   justify-content: space-between;
   align-items: start;
