@@ -29,8 +29,8 @@
   --text-meta: 0.75rem;
   --text-micro: 0.625rem;
 
-  --frame: 1200px;
-  --col: 600px;
+  --frame: 1320px;
+  --col: 720px;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --bar: 4rem;
 
@@ -1197,8 +1197,6 @@ main {
 /* ---------- 文章目录 ---------- */
 
 .article-frame {
-  /* 文章页正文列比全站默认的 600px 宽 20%（720px），其余页面保持 600px */
-  --col: 720px;
   display: grid;
   grid-template-columns: var(--col) minmax(0, 1fr);
   gap: clamp(2rem, 4vw, 3rem);
