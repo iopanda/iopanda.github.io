@@ -1,7 +1,7 @@
 ---
 title: 为什么两周一发布，比三个月一发布更安全
 date: 2026-05-30
-category: musings
+category: tech-notes
 summary: 从多团队并行、重复测试、需求蔓延与指标采集等场景出发，说明固定时间盒与渐进式发布为何通过缩小批量来降低风险并提升交付效率。
 tags: [敏捷开发, 发布管理, 风险管理, 软件工程]
 keywords: [固定时间盒, 小批量发布, 渐进式发布, Story Point]

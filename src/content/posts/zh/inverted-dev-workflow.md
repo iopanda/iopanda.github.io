@@ -1,7 +1,7 @@
 ---
 title: 开发流程倒置，会不会成为软件研发新范式？
 date: 2026-04-23
-category: musings
+category: tech-notes
 summary: 讨论AI大幅降低编码成本后，传统瀑布流的前提是否动摇，提出需求到测试用例再到AI实现与文档的倒置流程，并辨析预判式设计与设计收尾的区别。
 tags: [软件工程, AI编程, 研发流程, TDD]
 keywords: [开发流程, 测试驱动开发, 瀑布流, 设计收尾]

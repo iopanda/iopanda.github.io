@@ -1,7 +1,7 @@
 ---
 title: 你和AI，其实在用同一种方式学习
 date: 2026-06-08
-category: musings
+category: tech-notes
 summary: 从组块化、模式压缩与训练过程对比人类学习和AI训练，解释两者如何把高能耗推理转为低能耗模式匹配，以及能力差异的来源。
 tags: [认知科学, 学习方法, 大模型, 神经网络]
 keywords: [组块化, 模式识别, 反向传播, 泛化能力]

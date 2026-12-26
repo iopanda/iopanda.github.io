@@ -1,7 +1,7 @@
 ---
 title: Open CoDesign：AI 设计工具的另一种答案
 date: 2026-05-05
-category: musings
+category: tech-notes
 summary: 介绍本地运行、开源且不绑定模型的AI设计工具Open CoDesign，对比云端订阅产品并讨论其本地优先路线对数据控制权与成本的意义。
 tags: [AI设计, 开源, 本地优先, 产品分析]
 keywords: [Open CoDesign, 设计工具, 数据隐私, 模型选择]

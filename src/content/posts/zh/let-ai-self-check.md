@@ -1,7 +1,7 @@
 ---
 title: 不要检查AI的输出，让它自己检查
 date: 2026-08-31
-category: musings
+category: tech-notes
 summary: 借管理学中的宏观管理思想，解释为何应让AI在交付前自查而非人工逐行检查，并从生成与验证的差异、概率收敛、奉承性与成本角度给出方法。
 tags: [AI使用, 质量管理, 工程思维, 提示词]
 keywords: [自查循环, 生成与验证, 奉承性, 宏观管理]

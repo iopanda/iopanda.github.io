@@ -1,7 +1,7 @@
 ---
 title: Agent 的护城河，不是模型，是记忆
 date: 2026-04-26
-category: musings
+category: tech-notes
 summary: 论证模型能力趋于同质化后，Agent的护城河来自RAG承载的私有记忆，其粘性与迁移成本随时间形成正向飞轮。
 tags: [AI Agent, RAG, 护城河, 产品思考]
 keywords: [记忆, 知识库, 迁移成本, 模型同质化]

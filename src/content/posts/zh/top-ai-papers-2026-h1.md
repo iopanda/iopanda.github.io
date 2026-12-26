@@ -1,7 +1,7 @@
 ---
 title: 前沿学术圈在搞什么名堂？2026 上半年最值得关注的 AI 论文
 date: 2026-05-01
-category: musings
+category: tech-notes
 summary: 梳理2026年上半年Hugging Face热门AI论文，涵盖Agent经验积累、GUI自动化评测框架、机器人VLA与编程Agent工程架构等方向及其现实意义。
 tags: [AI论文, Agent, 具身智能, 前沿研究]
 keywords: [Memento-Skills, ClawGUI, OpenDEV, 机器人学习]

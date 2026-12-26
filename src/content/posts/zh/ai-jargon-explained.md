@@ -1,7 +1,7 @@
 ---
 title: 那些让你头大的 AI 术语，拆开来看其实就三件事
 date: 2026-04-10
-category: musings
+category: tech-notes
 summary: 以输入、处理、输出三步框架梳理提示词、上下文、多模态、推理等常见 AI 术语，帮助读者理解原理而非死记名词。
 tags: [AI术语, 大模型, 技术科普, 提示词]
 keywords: [输入处理输出, 上下文窗口, 系统提示词, 推理模型, 多模态]

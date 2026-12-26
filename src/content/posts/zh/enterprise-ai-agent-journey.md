@@ -1,7 +1,7 @@
 ---
 title: 一个企业级AI Agent的落地历程
 date: 2026-04-13
-category: musings
+category: tech-notes
 summary: 回顾FrankAI企业级AI Agent从深夜原型到平台的演进历程，详解去MCP、对话级沙箱、自进化知识库、密钥管理、可观测性与多租户等设计决策。
 tags: [AI Agent, 企业架构, 工程实践, 产品演进]
 keywords: [FrankAI, MCP, 沙箱隔离, 可观测性, 多租户]

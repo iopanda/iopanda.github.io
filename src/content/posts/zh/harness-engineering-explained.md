@@ -1,7 +1,7 @@
 ---
 title: 一篇文章搞懂Harness Engineering
 date: 2026-05-13
-category: musings
+category: tech-notes
 summary: 梳理从提示词工程、上下文工程到Harness Engineering的演进，解释Agent系统中上下文管理、工具、编排、记忆、评估与恢复等层次及一线实践。
 tags: [AI Agent, Harness Engineering, 上下文工程, 提示词]
 keywords: [Harness, Context Engineering, 渐进式披露, 评估机制]

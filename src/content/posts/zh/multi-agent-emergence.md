@@ -1,7 +1,7 @@
 ---
 title: 涌现，而非设计：Multi-Agent 的下一个突破口
 date: 2026-04-24
-category: musings
+category: tech-notes
 summary: 借鉴人类组织最终收敛于树状层级的历史经验，提出 Multi-Agent 系统应设计稀缺、冲突与优胜劣汰等底层规则，让组织结构自主涌现。
 tags: [Multi-Agent, AI, 涌现, 组织]
 keywords: [树状层级, 分布式, 稀缺, 优胜劣汰, 系统设计]

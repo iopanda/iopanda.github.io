@@ -1,7 +1,7 @@
 ---
 title: 从寄存器说起：AI 记忆的物理学类比
 date: 2026-08-31
-category: musings
+category: tech-notes
 summary: 借DRAM漏电与SRAM自锁结构类比AI上下文遗忘，提出多Agent互相持有信息以稳定记忆的设想，并讨论冗余、正反馈风险与持久化存储的边界。
 tags: [AI Agent, 记忆机制, 系统设计, 类比思维]
 keywords: [DRAM, SRAM, 上下文窗口, 正反馈, 多Agent]

@@ -1,7 +1,7 @@
 ---
 title: MySQL 一直在帮你做决定，只是没告诉你
 date: 2026-08-31
-category: musings
+category: tech-notes
 summary: 梳理MySQL在sql_mode、TIMESTAMP、NOT IN、REPLACE INTO、DDL隐式提交及整型宽度上的非标准行为，揭示其静默决策的排查风险。
 tags: [MySQL, 数据库, SQL, 踩坑]
 keywords: [sql_mode, 隐式提交, 三值逻辑, TIMESTAMP, REPLACE INTO]

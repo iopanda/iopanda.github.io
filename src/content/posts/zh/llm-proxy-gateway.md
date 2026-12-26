@@ -1,7 +1,7 @@
 ---
 title: LLM Proxy：一个配置驱动的大模型 API 代理网关
 date: 2026-04-06
-category: musings
+category: tech-notes
 summary: 介绍配置驱动的LLM代理网关LLM Proxy，说明其如何统一API密钥、重写模型名并完成多协议翻译，附本地与Kubernetes部署及使用案例。
 tags: [AI基础设施, API网关, 开源项目, Go]
 keywords: [LLM Proxy, 协议翻译, 配置驱动, Claude Code, 模型路由]

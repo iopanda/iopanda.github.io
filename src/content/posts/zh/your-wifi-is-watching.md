@@ -1,7 +1,7 @@
 ---
 title: 你家的WiFi，正在悄悄观察你
 date: 2026-06-01
-category: musings
+category: tech-notes
 summary: 介绍WiFi感知的技术原理、开源方案与养老救援等应用，同时警示其无感监控特性带来的隐私风险与监管空白。
 tags: [WiFi感知, 隐私安全, 技术伦理, 开源]
 keywords: [CSI, RuView, 无感监控, 隐私监管]

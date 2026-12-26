@@ -1,7 +1,7 @@
 ---
 title: 代码即数据：AI重新激活的半世纪构想
 date: 2026-07-23
-category: musings
+category: tech-notes
 summary: 从冯·诺依曼架构下程序与数据的边界谈起，回顾低代码与IBM平台的尝试，说明AI与解释型语言如何让代码成为可生成传输执行的轻量对象。
 tags: [AI编程, 软件架构, 低代码, 计算机历史]
 keywords: [代码即数据, 冯·诺依曼, 动态执行, WebAssembly]
