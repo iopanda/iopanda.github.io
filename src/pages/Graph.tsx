@@ -44,13 +44,20 @@ export default function Graph() {
       </header>
 
       <div className="graph-fill">
-        <KnowledgeGraph
-          nodes={nodes}
-          links={links}
-          resetLabel={t.graph.reset}
-          ariaLabel={t.graph.aria}
-          kindLabels={t.graph.legend}
-        />
+        <div className="frame graph-frame">
+          <div className="col graph-col">
+            <KnowledgeGraph
+              nodes={nodes}
+              links={links}
+              resetLabel={t.graph.reset}
+              ariaLabel={t.graph.aria}
+              kindLabels={t.graph.legend}
+              allowFullscreen
+              fullscreenLabel={t.graph.fullscreen}
+              exitFullscreenLabel={t.graph.exitFullscreen}
+            />
+          </div>
+        </div>
       </div>
 
       <ul className="sr-only">

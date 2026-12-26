@@ -75,6 +75,8 @@ type Strings = {
     lede: (posts: number, tags: number) => string;
     hint: string;
     reset: string;
+    fullscreen: string;
+    exitFullscreen: string;
     legend: { post: string; tag: string };
     aria: string;
     local: string;
@@ -163,6 +165,8 @@ export const strings: Record<Locale, Strings> = {
       lede: (posts, tags) => `${posts} 篇手记、${tags} 个标签。`,
       hint: '拖动节点 · 滚轮缩放 · 点圆点打开',
       reset: '重新排布',
+      fullscreen: '全屏',
+      exitFullscreen: '退出全屏',
       legend: { post: '手记', tag: '标签' },
       aria: '知识图谱：手记与标签之间的关联',
       local: '本地图谱',
@@ -268,6 +272,8 @@ export const strings: Record<Locale, Strings> = {
       lede: (posts, tags) => `${posts} notes, ${tags} tags.`,
       hint: 'Drag nodes · scroll to zoom · click a dot to open',
       reset: 'Re-layout',
+      fullscreen: 'Full screen',
+      exitFullscreen: 'Exit full screen',
       legend: { post: 'Notes', tag: 'Tags' },
       aria: 'Knowledge graph of notes and tags',
       local: 'Local graph',

@@ -25,6 +25,10 @@ type Props = {
   /** full = 整页；local = 文章页的邻域；mini = 首页入口 */
   variant?: 'full' | 'local' | 'mini';
   height?: number;
+  /** 只有 /graph 整页开启全屏按钮 */
+  allowFullscreen?: boolean;
+  fullscreenLabel?: string;
+  exitFullscreenLabel?: string;
 };
 
 type SimNode = GraphNode & {
@@ -59,6 +63,9 @@ export default function KnowledgeGraph({
   kindLabels,
   variant = 'full',
   height,
+  allowFullscreen = false,
+  fullscreenLabel = 'Full screen',
+  exitFullscreenLabel = 'Exit full screen',
 }: Props) {
   const interactive = variant !== 'mini';
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -66,6 +73,10 @@ export default function KnowledgeGraph({
   const navigate = useNavigate();
   const [hovered, setHovered] = useState<GraphNode | null>(null);
   const resetRef = useRef<() => void>(() => {});
+  const [fullscreenMode, setFullscreenMode] = useState<'native' | 'fallback' | null>(null);
+  const fullscreenModeRef = useRef<'native' | 'fallback' | null>(null);
+  const fullscreenApiRef = useRef<{ prepare: () => void; sync: () => void } | null>(null);
+  const requestTokenRef = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -144,6 +155,14 @@ export default function KnowledgeGraph({
     let needsDraw = true;
     let lastDataset = 0;
     let settled = false;
+    let fullscreenLayout = false;
+    let fullscreenSaved: {
+      view: { zoom: number; px: number; py: number };
+      width: number;
+      height: number;
+    } | null = null;
+    let lastRestoredSize: { width: number; height: number } | null = null;
+    let suppressFitUntil = 0;
 
     let hover: SimNode | null = null;
     let moved = false;
@@ -495,7 +514,9 @@ export default function KnowledgeGraph({
       } else if (!userAdjusted && !settled) {
         // 温度降到位、用户又没动过视野：这时候再对准整张图才准
         settled = true;
-        fitView();
+        if (!fullscreenLayout && !inFullscreen() && performance.now() >= suppressFitUntil) {
+          fitView();
+        }
       }
       // 悬停时圆环在呼吸，需要持续重绘（尊重「减少动态效果」）
       if (hover && !reduceMotion) needsDraw = true;
@@ -613,8 +634,104 @@ export default function KnowledgeGraph({
     };
     resetRef.current = reset;
 
+    const inFullscreen = () =>
+      document.fullscreenElement === wrap ||
+      wrap.classList.contains('is-fullscreen') ||
+      wrap.classList.contains('is-fullscreen-fallback');
+
+    const suppressAutoFit = (ms: number) => {
+      window.clearTimeout(fitTimer);
+      fitTimer = 0;
+      suppressFitUntil = performance.now() + ms;
+    };
+
+    const prepareFullscreen = () => {
+      if (fullscreenLayout || inFullscreen()) return;
+      suppressAutoFit(600);
+      fullscreenSaved = {
+        view: { zoom: view.zoom, px: view.px, py: view.py },
+        width,
+        height,
+      };
+    };
+
+    const enterFullscreenLayout = () => {
+      if (fullscreenLayout) return;
+      fullscreenLayout = true;
+      suppressAutoFit(600);
+      if (!fullscreenSaved) return;
+      const scale = Math.min(
+        width / Math.max(1, fullscreenSaved.width),
+        height / Math.max(1, fullscreenSaved.height),
+      );
+      // 全屏里只把视口比例缩放系数限制在 1~2.2 倍，保留用户原有缩放；结果再套全局缩放范围
+      const ratio = Math.max(1, Math.min(2.2, scale));
+      view.zoom = Math.max(0.12, Math.min(2.4, fullscreenSaved.view.zoom * ratio));
+      view.px = fullscreenSaved.view.px;
+      view.py = fullscreenSaved.view.py;
+      needsDraw = true;
+    };
+
+    const exitFullscreenLayout = () => {
+      if (!fullscreenLayout) return;
+      fullscreenLayout = false;
+      suppressAutoFit(250);
+      lastRestoredSize = { width, height };
+      if (!fullscreenSaved) return;
+      view.zoom = fullscreenSaved.view.zoom;
+      view.px = fullscreenSaved.view.px;
+      view.py = fullscreenSaved.view.py;
+      fullscreenSaved = null;
+      needsDraw = true;
+    };
+
+    const syncFullscreen = () => {
+      resize();
+      const nowFullscreen = inFullscreen();
+      if (nowFullscreen && !fullscreenLayout) enterFullscreenLayout();
+      else if (!nowFullscreen && fullscreenLayout) exitFullscreenLayout();
+    };
+
+    const fullscreenApi = { prepare: prepareFullscreen, sync: syncFullscreen };
+    fullscreenApiRef.current = fullscreenApi;
+
     const observer = new ResizeObserver(() => {
       resize();
+      const nowFullscreen = inFullscreen();
+      if (nowFullscreen) {
+        if (!fullscreenLayout) enterFullscreenLayout();
+        return;
+      }
+      if (fullscreenLayout) {
+        exitFullscreenLayout();
+        return;
+      }
+      if (performance.now() < suppressFitUntil) {
+        if (
+          lastRestoredSize &&
+          width === lastRestoredSize.width &&
+          height === lastRestoredSize.height
+        ) {
+          return;
+        }
+        if (userAdjusted || (sim.length > 180 && variant !== 'mini')) return;
+        // 过渡窗口内如果确实发生了普通 resize，等窗口结束后补一次取景
+        window.clearTimeout(fitTimer);
+        fitTimer = window.setTimeout(
+          () => {
+            if (
+              !inFullscreen() &&
+              !fullscreenLayout &&
+              !userAdjusted &&
+              !(sim.length > 180 && variant !== 'mini')
+            ) {
+              fitView();
+            }
+          },
+          Math.max(0, suppressFitUntil - performance.now()) + 20,
+        );
+        return;
+      }
       // 大图不自动重新取景：窗口一变化就把整张图硬塞回一屏，密度会瞬间变糊
       if (userAdjusted || (sim.length > 180 && variant !== 'mini')) return;
       window.clearTimeout(fitTimer);
@@ -663,6 +780,7 @@ export default function KnowledgeGraph({
       window.clearTimeout(fitTimer);
       observer.disconnect();
       themeObserver.disconnect();
+      if (fullscreenApiRef.current === fullscreenApi) fullscreenApiRef.current = null;
       if (interactive) {
         canvas.removeEventListener('pointerdown', onPointerDown);
         canvas.removeEventListener('pointermove', onPointerMove);
@@ -675,17 +793,192 @@ export default function KnowledgeGraph({
     };
   }, [nodes, links, navigate, interactive]);
 
+  const enterFullscreen = () => {
+    const stage = wrapRef.current;
+    if (!stage || !allowFullscreen || fullscreenModeRef.current) return;
+    fullscreenApiRef.current?.prepare();
+    const token = ++requestTokenRef.current;
+    const enterFallback = () => {
+      if (requestTokenRef.current !== token || fullscreenModeRef.current) return;
+      fullscreenModeRef.current = 'fallback';
+      setFullscreenMode('fallback');
+    };
+    const canNative =
+      typeof stage.requestFullscreen === 'function' && document.fullscreenEnabled !== false;
+    if (!canNative) {
+      enterFallback();
+      return;
+    }
+    try {
+      const result = stage.requestFullscreen();
+      if (result && typeof result.then === 'function') {
+        result.then(
+          () => {
+            if (requestTokenRef.current !== token || fullscreenModeRef.current) return;
+            fullscreenModeRef.current = 'native';
+            setFullscreenMode('native');
+          },
+          () => enterFallback(),
+        );
+      }
+    } catch {
+      enterFallback();
+    }
+  };
+
+  const exitFullscreen = () => {
+    const mode = fullscreenModeRef.current;
+    if (!mode) return;
+    requestTokenRef.current += 1;
+    if (mode === 'native') {
+      const stage = wrapRef.current;
+      if (
+        stage &&
+        document.fullscreenElement === stage &&
+        typeof document.exitFullscreen === 'function'
+      ) {
+        try {
+          const result = document.exitFullscreen();
+          if (result && typeof result.then === 'function') {
+            result.then(
+              () => {
+                if (fullscreenModeRef.current === 'native' && document.fullscreenElement !== stage) {
+                  fullscreenModeRef.current = null;
+                  setFullscreenMode(null);
+                }
+              },
+              () => {},
+            );
+          } else {
+            fullscreenModeRef.current = null;
+            setFullscreenMode(null);
+          }
+        } catch {
+          fullscreenModeRef.current = null;
+          setFullscreenMode(null);
+        }
+        return;
+      }
+    }
+    fullscreenModeRef.current = null;
+    setFullscreenMode(null);
+  };
+
+  // 原生全屏：由 fullscreenchange 同步 React 状态（包括用户按 Esc 退出）
+  useEffect(() => {
+    if (!allowFullscreen) return;
+    const stage = wrapRef.current;
+    if (!stage) return;
+    const onChange = () => {
+      if (document.fullscreenElement === stage) {
+        if (fullscreenModeRef.current !== 'native') {
+          fullscreenModeRef.current = 'native';
+          setFullscreenMode('native');
+        }
+      } else if (fullscreenModeRef.current === 'native') {
+        requestTokenRef.current += 1;
+        fullscreenModeRef.current = null;
+        setFullscreenMode(null);
+      }
+    };
+    document.addEventListener('fullscreenchange', onChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange);
+      requestTokenRef.current += 1;
+      if (document.fullscreenElement === stage && typeof document.exitFullscreen === 'function') {
+        try {
+          const result = document.exitFullscreen();
+          if (result && typeof result.catch === 'function') result.catch(() => {});
+        } catch {
+          // 卸载时退出失败无需处理
+        }
+      }
+    };
+  }, [allowFullscreen]);
+
+  // 降级全屏：锁 body 滚动，Esc 退出
+  useEffect(() => {
+    if (fullscreenMode !== 'fallback') return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      exitFullscreen();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [fullscreenMode]);
+
+  // 状态与 DOM 同步后立即量尺寸，避免只依赖 ResizeObserver 的时序
+  useEffect(() => {
+    fullscreenApiRef.current?.sync();
+  }, [fullscreenMode]);
+
+  const stageClass = [
+    'graph-stage',
+    `graph-stage-${variant}`,
+    fullscreenMode ? 'is-fullscreen' : '',
+    fullscreenMode === 'fallback' ? 'is-fullscreen-fallback' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <div
-      className={`graph-stage graph-stage-${variant}`}
+      className={stageClass}
       ref={wrapRef}
       style={height ? { height } : undefined}
     >
       <canvas ref={canvasRef} role="img" aria-label={ariaLabel} />
       {interactive ? (
-        <button type="button" className="graph-reset" onClick={() => resetRef.current()}>
-          {resetLabel}
-        </button>
+        <div className="graph-tools">
+          {fullscreenMode ? (
+            allowFullscreen ? (
+              <button
+                type="button"
+                className="graph-fullscreen-exit"
+                onClick={exitFullscreen}
+                aria-label={exitFullscreenLabel}
+                title={exitFullscreenLabel}
+              >
+                ×
+              </button>
+            ) : null
+          ) : (
+            <>
+              <button type="button" className="graph-reset" onClick={() => resetRef.current()}>
+                {resetLabel}
+              </button>
+              {allowFullscreen ? (
+                <button
+                  type="button"
+                  className="graph-fullscreen-toggle"
+                  onClick={enterFullscreen}
+                  aria-label={fullscreenLabel}
+                  title={fullscreenLabel}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+                  </svg>
+                </button>
+              ) : null}
+            </>
+          )}
+        </div>
       ) : null}
       {interactive ? (
         <p className="graph-caption" aria-live="polite">
