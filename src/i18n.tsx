@@ -113,7 +113,7 @@ export const strings: Record<Locale, Strings> = {
     location: '东京',
     intro: [
       '这里是我的个人站点。公众号上发过的文章都会同步一份到这里，按主题归好，配图也在——想找旧文的时候，不用再一页一页往下划。',
-      '内容大体分四类：技术手记把一个技术问题讲透，架构方法聊系统怎么拆、怎么连，企业管理写带团队、做产品，碎碎念装剩下的一切。还有一张图谱，把文章和标签织成网，算是我这些年思考轨迹的一张地图。最近写的，多是 AI 实战前沿的探索。',
+      '内容大体分五类：AI 基础是四百多篇每日笔记整理出来的，技术手记把一个技术问题讲透，架构方法聊系统怎么拆、怎么连，企业管理写带团队、做产品，碎碎念装剩下的一切。还有一张图谱，把文章和标签织成网，算是我这些年思考轨迹的一张地图。最近写的，多是 AI 实战前沿的探索。',
       '至于作者本人：古法编程爱好者、囤书爱好者、GTA 旅游观光大使。',
     ],
     introTail: { lead: '想读文章去', mid: '，想看我动手做了什么去', tail: '。' },
@@ -214,7 +214,7 @@ export const strings: Record<Locale, Strings> = {
     location: 'Tokyo',
     intro: [
       'This is my personal site. Everything I publish on my WeChat account is mirrored here, filed by topic with its images — so old posts can actually be found again.',
-      'Four sections, roughly: tech notes that take one problem apart properly, architecture methods, notes on running teams and products, and musings for everything else. There is also a graph that weaves posts and tags into a web — a map of how my thinking connects. Lately, most of it explores the frontier of practical AI.',
+      'Five sections, roughly: AI basics (400-plus reorganized daily notes), tech notes that take one problem apart properly, architecture methods, notes on running teams and products, and musings for everything else. There is also a graph that weaves posts and tags into a web — a map of how my thinking connects. Lately, most of it explores the frontier of practical AI.',
       'As for the author: old-school programming enthusiast, compulsive book hoarder, and GTA sightseeing ambassador.',
     ],
     introTail: {
