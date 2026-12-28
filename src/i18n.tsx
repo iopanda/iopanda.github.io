@@ -19,6 +19,13 @@ export const localeHtmlLang: Record<Locale, string> = {
 
 type CategoryCopy = { name: string; blurb: string };
 
+export type AboutPart = string | { to: string; label: string };
+
+export type AboutBlock =
+  | { kind: 'p'; parts: AboutPart[] }
+  | { kind: 'h2'; text: string }
+  | { kind: 'list'; items: { lead: string; parts: AboutPart[] }[] };
+
 type Strings = {
   /** 语言切换按钮上显示的「另一种语言」的名字 */
   switchTo: string;
@@ -26,7 +33,7 @@ type Strings = {
   langAria: string;
   skip: string;
   navAria: string;
-  nav: { blog: string; projects: string; graph: string; source: string };
+  nav: { blog: string; projects: string; graph: string; about: string; source: string };
   toc: string;
   role: string;
   location: string;
@@ -69,6 +76,12 @@ type Strings = {
     empty: string;
     visit: string;
   };
+  about: {
+    kicker: string;
+    title: string;
+    description: string;
+    blocks: AboutBlock[];
+  };
   graph: {
     kicker: string;
     title: string;
@@ -107,14 +120,14 @@ export const strings: Record<Locale, Strings> = {
     langAria: '语言',
     skip: '跳到正文',
     navAria: '主导航',
-    nav: { blog: '手记', projects: '造物', graph: '图谱', source: '源码' },
+    nav: { blog: '手记', projects: '造物', graph: '图谱', about: '关于', source: '源码' },
     toc: '目录',
     role: '工程师，写系统，也写文字',
     location: '东京',
     intro: [
-      '这里是我的个人站点。公众号上发过的文章都会同步一份到这里，按主题归好，配图也在——想找旧文的时候，不用再一页一页往下划。',
-      '内容大体分五类：AI 基础是四百多篇每日笔记整理出来的，技术手记把一个技术问题讲透，架构方法聊系统怎么拆、怎么连，企业管理写带团队、做产品，碎碎念装剩下的一切。还有一张图谱，把文章和标签织成网，算是我这些年思考轨迹的一张地图。最近写的，多是 AI 实战前沿的探索。',
-      '至于作者本人：古法编程爱好者、囤书爱好者、GTA 旅游观光大使。',
+      '这是我的个人站点，也是一个长期维护的知识仓库。公众号上写过的文章都会同步收录到这里，保留原文和配图——旧文章在公众号里很难找，有些思考也值得反复整理、补充和沉淀。',
+      '内容分五类：AI 基础是四百多篇每日笔记整理出来的，技术手记拆解具体问题，架构方法聊系统怎么拆、怎么连，企业管理绕不开人，碎碎念装剩下的一切。还有一张知识图谱，把文章、主题和标签关联起来。最近注意力更多放在 AI 上，尤其是它在真实业务里的落地。',
+      '作者是个喜欢折腾技术的人：古法编程爱好者、囤书爱好者、GTA 旅游观光大使。不太确定这里最终会变成什么样子，没关系，慢慢来。',
     ],
     introTail: { lead: '想读文章去', mid: '，想看我动手做了什么去', tail: '。' },
     homeLinks: { writing: '手记', making: '造物', code: '源码', ai: 'AI 基础' },
@@ -158,6 +171,124 @@ export const strings: Record<Locale, Strings> = {
       ledeAfter: ' 上。',
       empty: '正在打磨中，敬请期待。',
       visit: '查看',
+    },
+    about: {
+      kicker: 'about',
+      title: '关于这里',
+      description: '关于这个站点：它是什么、这里有什么、关于作者，以及从哪里开始。',
+      blocks: [
+        { kind: 'p', parts: ['这是我的个人站点，也是一个长期维护的知识仓库。'] },
+        {
+          kind: 'p',
+          parts: [
+            '平时会在公众号上写一些文章，涉及技术、架构、产品、管理，以及各种不太容易归类的思考。写过的东西，如果只留在公众号里，总觉得有些可惜。一方面，旧文章很难找；另一方面，很多知识和思考本来就值得反复整理、补充和沉淀。',
+          ],
+        },
+        { kind: 'p', parts: ['所以有了这个站点。'] },
+        {
+          kind: 'p',
+          parts: [
+            '这里会同步收录公众号发布过的文章，尽可能保留原文、配图和完整的阅读体验。同时，也会放一些不适合写成公众号文章的东西。它不只是一个文章的备份站，更像是一个持续生长的个人知识库。希望若干年后再回头看，还能找到当时思考问题的方式，也能看看自己究竟走了多远。',
+          ],
+        },
+        { kind: 'h2', text: '这里有什么？' },
+        { kind: 'p', parts: ['目前，内容主要分为几个方向：'] },
+        {
+          kind: 'list',
+          items: [
+            {
+              lead: '技术手记',
+              parts: [
+                '：记录技术实践，拆解具体问题。既有基础知识，也有一些踩坑经验。比起罗列概念，我更喜欢把一个问题的来龙去脉弄明白。',
+              ],
+            },
+            {
+              lead: '架构方法',
+              parts: [
+                '：关于系统设计、软件架构、技术选型，以及复杂系统如何拆解、组织和协作。关注的不只是技术本身，还有技术背后的取舍。',
+              ],
+            },
+            {
+              lead: '企业管理',
+              parts: [
+                '：关于团队、组织、产品和管理的一些观察与实践。技术最终是由人创造、使用和维护的，所以有些问题，终究绕不开人。',
+              ],
+            },
+            {
+              lead: '碎碎念',
+              parts: [
+                '：一个不太讲分类的地方。可能是某个突然冒出来的想法，也可能是对一件事情的观察、质疑，或者纯粹想把脑子里的东西写下来。',
+              ],
+            },
+          ],
+        },
+        { kind: 'p', parts: ['除此之外，还有一张持续更新的知识图谱。'] },
+        {
+          kind: 'p',
+          parts: [
+            '它把文章、主题和标签关联起来。你可以从一篇文章出发，沿着相关概念继续探索，也可以从一个主题反过来寻找所有相关内容。比起一份简单的目录，我更希望它能呈现不同知识之间的联系，以及这些年思考逐渐形成的脉络。',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            '最近一段时间，我的注意力更多放在 AI 上。尤其是 AI 在真实业务场景中的应用、工程实践、自动化，以及它可能给软件开发和企业运作方式带来的改变。这部分内容还在持续探索和积累中。',
+          ],
+        },
+        { kind: 'h2', text: '关于作者' },
+        { kind: 'p', parts: ['一个喜欢折腾技术的人。'] },
+        {
+          kind: 'p',
+          parts: [
+            '对新技术保持好奇，但不太喜欢为了新而新。相比追逐概念，我更关心一项技术究竟能解决什么问题，能不能真正落地，以及落地之后会带来什么新的问题。',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            '喜欢古法编程，也喜欢研究新工具；喜欢买书、囤书，至于读完多少，那是另一回事。',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            '另外，还是一位 GTA 旅游观光大使。比起完成任务，有时候我更喜欢在游戏里开着车到处闲逛，看看风景。',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            '我不太确定这里最终会变成什么样子。可能会越来越像一本技术笔记，也可能会逐渐演变成一个装着各种奇怪想法的个人档案。',
+          ],
+        },
+        { kind: 'p', parts: ['没关系，慢慢来。'] },
+        { kind: 'h2', text: '从哪里开始？' },
+        {
+          kind: 'p',
+          parts: [
+            '如果你是来找知识和文章的，可以从',
+            { to: '/blog', label: '手记' },
+            '开始。',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            '如果你想看看我做过哪些项目、工具和有意思的尝试，可以去',
+            { to: '/projects', label: '造物' },
+            '逛逛。',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            '如果你还没想好看什么，不妨从',
+            { to: '/graph', label: '知识图谱' },
+            '开始，随便点开一个感兴趣的主题。',
+          ],
+        },
+        { kind: 'p', parts: ['希望这里能有一些东西，恰好对你有用。'] },
+      ],
     },
     graph: {
       kicker: 'graph',
@@ -208,14 +339,14 @@ export const strings: Record<Locale, Strings> = {
     langAria: 'Language',
     skip: 'Skip to content',
     navAria: 'Main',
-    nav: { blog: 'Writing', projects: 'Making', graph: 'Graph', source: 'Code' },
+    nav: { blog: 'Writing', projects: 'Making', graph: 'Graph', about: 'About', source: 'Code' },
     toc: 'Contents',
     role: 'Engineer — systems by day, sentences by night',
     location: 'Tokyo',
     intro: [
-      'This is my personal site. Everything I publish on my WeChat account is mirrored here, filed by topic with its images — so old posts can actually be found again.',
-      'Five sections, roughly: AI basics (400-plus reorganized daily notes), tech notes that take one problem apart properly, architecture methods, notes on running teams and products, and musings for everything else. There is also a graph that weaves posts and tags into a web — a map of how my thinking connects. Lately, most of it explores the frontier of practical AI.',
-      'As for the author: old-school programming enthusiast, compulsive book hoarder, and GTA sightseeing ambassador.',
+      'This is my personal site, and a knowledge base I maintain for the long term. Everything I publish on my WeChat account is mirrored here with its images — old posts are hard to find there, and some ideas are worth revisiting, refining, and keeping.',
+      'Five sections: AI basics (400-plus reorganized daily notes), tech notes that take concrete problems apart, architecture methods, notes on teams and management, and musings for everything else. A knowledge graph links posts, topics, and tags. Lately most of my attention is on AI, especially where it meets real work.',
+      'The author likes tinkering: old-school programming enthusiast, compulsive book hoarder, GTA sightseeing ambassador. Not sure what this place will become. That is fine — slowly does it.',
     ],
     introTail: {
       lead: 'For reading, head to the ',
@@ -265,6 +396,124 @@ export const strings: Record<Locale, Strings> = {
       ledeAfter: '.',
       empty: 'In the workshop — coming soon.',
       visit: 'Visit',
+    },
+    about: {
+      kicker: 'about',
+      title: 'About this place',
+      description: 'About this site: what it is, what you will find here, the author, and where to start.',
+      blocks: [
+        { kind: 'p', parts: ['This is my personal site, and a knowledge repository maintained over the long term.'] },
+        {
+          kind: 'p',
+          parts: [
+            'I normally write articles on my WeChat official account, covering technology, architecture, product, management, and all kinds of thoughts that are not so easy to categorize. When something I have written only stays on the account, I always feel it is a bit of a shame. On the one hand, old articles are hard to find; on the other hand, much knowledge and thinking is worth revisiting, supplementing, and letting settle.',
+          ],
+        },
+        { kind: 'p', parts: ['So this site came to be.'] },
+        {
+          kind: 'p',
+          parts: [
+            'Here I mirror articles published on the account, preserving the original text, images, and the full reading experience as far as possible. I also put some things here that do not suit being written as WeChat articles. It is not just a backup site for articles; it is more like a personal knowledge base that keeps growing. I hope that when I look back years from now, I can still find the way I thought about problems back then, and also see just how far I have really come.',
+          ],
+        },
+        { kind: 'h2', text: "What's here?" },
+        { kind: 'p', parts: ['For now, the content mainly falls into a few directions:'] },
+        {
+          kind: 'list',
+          items: [
+            {
+              lead: 'Tech notes',
+              parts: [
+                ': records of technical practice and breakdowns of specific problems. There are both fundamentals and some lessons learned from pitfalls. Rather than listing concepts, I prefer to get to the bottom of how a problem came about.',
+              ],
+            },
+            {
+              lead: 'Architecture',
+              parts: [
+                ': on system design, software architecture, technology selection, and how complex systems are broken down, organized, and made to collaborate. The focus is not only the technology itself, but also the trade-offs behind it.',
+              ],
+            },
+            {
+              lead: 'Management',
+              parts: [
+                ': some observations and practices around teams, organizations, products, and management. Technology is ultimately created, used, and maintained by people, so some questions inevitably come back to people.',
+              ],
+            },
+            {
+              lead: 'Musings',
+              parts: [
+                ': a place that does not care much about categories. It might be a thought that pops up suddenly, or an observation or question about something, or simply wanting to write down what is in my head.',
+              ],
+            },
+          ],
+        },
+        { kind: 'p', parts: ['Besides that, there is also a knowledge graph that is continuously updated.'] },
+        {
+          kind: 'p',
+          parts: [
+            'It links articles, topics, and tags. You can start from an article and keep exploring along related concepts, or start from a topic and go the other way to find all related content. Compared with a simple table of contents, I hope it can show the connections between different pieces of knowledge, as well as the threads that my thinking has gradually formed over these years.',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            'Recently, my attention has been more on AI. Especially AI applications in real business scenarios, engineering practice, automation, and the changes it may bring to software development and how companies operate. This area is still being explored and accumulated.',
+          ],
+        },
+        { kind: 'h2', text: 'About the author' },
+        { kind: 'p', parts: ['Someone who likes to tinker with technology.'] },
+        {
+          kind: 'p',
+          parts: [
+            'Curious about new technology, but not too fond of being new for the sake of being new. Rather than chasing concepts, I care more about what problem a technology can actually solve, whether it can truly be put into practice, and what new problems it brings after it lands.',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            'I like old-school programming, and I also like studying new tools; I like buying books and hoarding books — as for how many I have actually read, that is another matter.',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            'Also, I am a GTA sightseeing ambassador. Rather than completing missions, sometimes I prefer to drive around in the game and look at the scenery.',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            'I am not quite sure what this place will eventually become. It may look more and more like a technical notebook, or it may gradually evolve into a personal archive holding all sorts of strange ideas.',
+          ],
+        },
+        { kind: 'p', parts: ['It is fine. Take it slow.'] },
+        { kind: 'h2', text: 'Where to start?' },
+        {
+          kind: 'p',
+          parts: [
+            'If you are here for knowledge and articles, you can start with ',
+            { to: '/blog', label: 'Writing' },
+            '.',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            'If you want to see what projects, tools, and interesting experiments I have made, you can wander over to ',
+            { to: '/projects', label: 'Making' },
+            '.',
+          ],
+        },
+        {
+          kind: 'p',
+          parts: [
+            'If you have not decided what to read yet, you might as well start with the ',
+            { to: '/graph', label: 'Knowledge graph' },
+            ' and click on any topic that interests you.',
+          ],
+        },
+        { kind: 'p', parts: ['I hope there will be something here that happens to be useful to you.'] },
+      ],
     },
     graph: {
       kicker: 'graph',

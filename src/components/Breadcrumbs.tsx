@@ -61,6 +61,8 @@ export default function Breadcrumbs() {
     crumbs.push({ label: t.nav.projects });
   } else if (bare === '/graph') {
     crumbs.push({ label: t.nav.graph });
+  } else if (bare === '/about') {
+    crumbs.push({ label: t.nav.about });
   } else {
     crumbs.push({ label: '404' });
   }

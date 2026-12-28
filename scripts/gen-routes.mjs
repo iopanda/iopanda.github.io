@@ -28,6 +28,10 @@ const LOCALES = [
       title: '图谱',
       description: '手记、分类与标签连成一张可拖动、可缩放的知识图谱。',
     },
+    about: {
+      title: '关于这里',
+      description: '关于这个站点：它是什么、这里有什么、关于作者，以及从哪里开始。',
+    },
     home: {
       description: '在东京做后端与基础设施。这里记录读过、写过、以及想明白的。',
     },
@@ -49,6 +53,10 @@ const LOCALES = [
     graph: {
       title: 'Graph',
       description: 'Notes, categories and tags linked into one draggable, zoomable graph.',
+    },
+    about: {
+      title: 'About this place',
+      description: 'About this site: what it is, what you will find here, the author, and where to start.',
     },
     home: {
       description: 'Backend and infrastructure in Tokyo. Notes on what I read, what I build, and what clicked.',
@@ -173,6 +181,12 @@ function routesFor(locale, sections) {
       title: locale.graph.title,
       type: 'website',
       description: locale.graph.description,
+    },
+    {
+      path: `${prefix}/about`,
+      title: locale.about.title,
+      type: 'website',
+      description: locale.about.description,
     },
     ...list.map((post) => ({
       path: `${prefix}${post.url}`,

@@ -9,6 +9,7 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogRoute = lazy(() => import('./pages/BlogRoute'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Graph = lazy(() => import('./pages/Graph'));
+const About = lazy(() => import('./pages/About'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function Shell({ locale }: { locale: Locale }) {
@@ -30,6 +31,7 @@ const pages = (
     <Route path="blog/*" element={<BlogRoute />} />
     <Route path="projects" element={<Projects />} />
     <Route path="graph" element={<Graph />} />
+    <Route path="about" element={<About />} />
     <Route path="*" element={<NotFound />} />
   </>
 );
