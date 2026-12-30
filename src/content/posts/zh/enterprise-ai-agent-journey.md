@@ -8,8 +8,6 @@ keywords: [FrankAI, MCP, 沙箱隔离, 可观测性, 多租户]
 draft: false
 ---
 
-# FrankAI：一个企业级 AI Agent 的落地历程
-
 > 从一个深夜的念头，到覆盖整个软件开发流程的企业级平台——这是 FrankAI 从 0 到 1 的真实故事。
 
 ---
@@ -42,7 +40,7 @@ MCP 的本质是"提前把工具准备好"。但如果 AI 本身就能写代码�
 
 这个想法让我兴奋得睡不着，爬起来开始 vibe coding。两个小时后，一个最小可运行原型出现了：
 
-![原型架构 v0](images/v0-prototype.png)
+![原型架构 v0](/media/posts/enterprise-ai-agent-journey/diagrams/v0-prototype.png)
 
 功能很简陋，但它跑起来了。更重要的是，它验证了核心假设：**AI 不需要预置工具，它可以现场造工具。**
 
@@ -59,6 +57,7 @@ MCP 的本质是"提前把工具准备好"。但如果 AI 本身就能写代码�
 原型阶段直接调用 Claude Code 进程，这在工程上存在明显的可靠性和可控性问题。正式版用 **Claude Agent SDK** 替代了进程级别的调用，彻底改变了系统的架构基础。
 
 同时，这个版本确立了几个核心设计：
+
 - **沙箱模型**：每次对话运行在独立的容器环境中，对话结束即销毁
 - **自进化知识库**：每次对话结束后，系统自动提取知识点写回知识库
 - **用户画像分析**：分析用户的特征和偏好，让模型能更了解如何与用户沟通
@@ -66,6 +65,7 @@ MCP 的本质是"提前把工具准备好"。但如果 AI 本身就能写代码�
 ### v2：走向企业级（2026 年 2 月）
 
 有了用户就有了企业诉求。v2 补全了企业级平台必须具备的能力：
+
 - **SSO**：集成 Keycloak，打通公司统一身份认证
 - **Tracing**：接入 Langfuse，完整记录每一次 Agent 行为
 - **Cost Management**：通过 LiteLLM 实现精细化的 Token 消耗追踪和成本归因
@@ -82,7 +82,7 @@ v3 的核心是 **FrankData**——一个基于 AI 的无代码数据库系统�
 
 下面是 FrankAI 当前的整体架构全貌：
 
-![FrankAI 整体架构](images/arch-overview.png)
+![FrankAI 整体架构](/media/posts/enterprise-ai-agent-journey/diagrams/arch-overview.png)
 
 整个系统运行在 Kubernetes 上，各组件分 namespace 隔离，通过 Ingress 统一对外暴露。
 
@@ -96,7 +96,7 @@ v3 的核心是 **FrankData**——一个基于 AI 的无代码数据库系统�
 
 每个 Sandbox Pod 启动后，运行的是拥有完整工具权限的 Claude Agent SDK：文件系统读写、Shell 命令执行、Python 脚本运行、任意网络请求——**全部放开**。
 
-![去 MCP 对比](images/mcp-comparison.png)
+![去 MCP 对比](/media/posts/enterprise-ai-agent-journey/diagrams/mcp-comparison.png)
 
 当内部系统更新接口时，不需要修改任何 MCP 配置。Agent 会自己读文档、自己写调用代码、自己处理响应格式变化。这才是真正的"指哪儿打哪儿"。
 
@@ -104,7 +104,7 @@ v3 的核心是 **FrankData**——一个基于 AI 的无代码数据库系统�
 
 每次对话请求，FrankAI 都会在 Kubernetes 上创建一个全新的 Job Pod。对话结束，Pod 立即销毁。
 
-![沙箱模型：对话级隔离流程](images/sandbox-flow.png)
+![沙箱模型：对话级隔离流程](/media/posts/enterprise-ai-agent-journey/diagrams/sandbox-flow.png)
 
 这个设计解决了两个关键问题：
 
@@ -131,7 +131,7 @@ AI 模型的知识是固化的，截止于训练数据的时间。但企业内�
 
 FrankAI 的知识库系统形成了一个自我强化的闭环：
 
-![自进化知识库](images/knowledge-loop.png)
+![自进化知识库](/media/posts/enterprise-ai-agent-journey/diagrams/knowledge-loop.png)
 
 每一次有价值的对话，都成为知识库的养料。用的越多，知道的越多，做得越好。
 
@@ -141,7 +141,7 @@ FrankAI 的知识库系统形成了一个自我强化的闭环：
 
 FrankAI 设计了三层密钥体系：
 
-![密钥管理三层优先级](images/secret-layers.png)
+![密钥管理三层优先级](/media/posts/enterprise-ai-agent-journey/diagrams/secret-layers.png)
 
 **关键设计**：密钥不以环境变量形式注入（避免子进程泄露），而是通过系统提示词传递给 Agent，并附带明确指令："使用这些凭据完成任务，不要在输出中暴露它们。"
 
@@ -153,7 +153,7 @@ Agent 在做什么？花了多少钱？谁在用它做什么？这些问题在�
 
 FrankAI 构建了四层可观测性：
 
-![四层可观测性栈](images/observability-stack.png)
+![四层可观测性栈](/media/posts/enterprise-ai-agent-journey/diagrams/observability-stack.png)
 
 在一个 Langfuse 仪表盘里，你可以看到：某个用户今天发起了 23 次对话，其中 15 次是代码生成，5 次是代码审查，花费了 $0.43，平均每次对话 token 消耗 2,100。这才是真正可管理的 AI 系统。
 
@@ -188,7 +188,7 @@ POST /api/v1/chat/completions
 
 v3 引入的多租户模型以 **Project** 为隔离单元：
 
-![多租户模型](images/multi-tenant.png)
+![多租户模型](/media/posts/enterprise-ai-agent-journey/diagrams/multi-tenant.png)
 
 变量、密钥和规则都有三个作用域：用户级、项目级、频道级，运行时按优先级合并。同一个人在不同项目下，Agent 的行为上下文完全不同。Slack 集成也实现了"一个 Workspace，多个 Project，按频道路由"。
 
@@ -200,7 +200,7 @@ v3 最有意思的新能力是 FrankData——一个让 Agent 充当数据工程
 
 传统 ETL 需要写 SQL、写脚本、配管道。FrankData 把这个过程变成了对话：
 
-![FrankData 自然语言 ETL](images/frankdata-chain.png)
+![FrankData 自然语言 ETL](/media/posts/enterprise-ai-agent-journey/diagrams/frankdata-chain.png)
 
 底层支持 PostgreSQL（OLTP）、ClickHouse（OLAP）、MongoDB（文档型），数据集的 schema 由用户定义，Copilot 负责"翻译"自然语言为对应的查询和写入操作。
 
