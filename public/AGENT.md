@@ -65,13 +65,17 @@ lives at /skills/<name>/SKILL.md. Some skills also include references/
 files under /skills/<name>/references/ to load on demand — load only the
 ones the task needs; each skill's SKILL.md lists them.
 
-To install all skills into ./.agents/skills:
+To install this file into the current directory:
 
     curl -fsSL https://iopanda.github.io/skills/install.sh | bash
 
-Pass skill names to install a subset:
+To install it as CLAUDE.md instead, pass --claude:
 
-    curl -fsSL https://iopanda.github.io/skills/install.sh | bash -s -- coding architecture
+    curl -fsSL https://iopanda.github.io/skills/install.sh | bash -s -- --claude
+
+The script installs only AGENTS.md (or CLAUDE.md with --claude). Skills are
+not copied locally: they are referenced by URL and read live from this site,
+so your agent always sees the current version.
 
 - coding: https://iopanda.github.io/skills/coding/SKILL.md
   How the author wants coding work done: Trellis-managed projects,
