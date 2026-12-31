@@ -1,5 +1,5 @@
 ---
-title: 2027 年第一篇：我把我的 skills 开源了
+title: 2027，保持好奇，保持创造
 date: 2027-01-01
 category: musings
 summary: 元旦开年第一篇：开源五个 skills，两个愿力——帮新手度过被 AI 冲击的新手期；深入各行业，学一个领域就做成一个 skill。网上 skill 太多，我来做严选。
@@ -8,7 +8,7 @@ keywords: [agent skills, 开源, design-principles, project-goals, empirical-res
 draft: false
 ---
 
-![2027 年第一篇：我把我的 skills 开源了](/media/posts/open-sourcing-my-skills-2027/cover.png)
+![2027，保持好奇，保持创造](/media/posts/open-sourcing-my-skills-2027/cover.png)
 
 首先，给大家拜个年。
 
