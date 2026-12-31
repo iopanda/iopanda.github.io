@@ -1,0 +1,4 @@
+[submodule "public/skills"]
+	path = public/skills
+	url = https://github.com/iopanda/iopanda-skills.git
+	branch = master

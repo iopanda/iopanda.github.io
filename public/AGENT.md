@@ -60,6 +60,8 @@ Categories (Chinese names as shown on the site):
 
 ## Skills published here
 
+Source repo: https://github.com/iopanda/iopanda-skills (synced here as a submodule; this site serves the same files).
+
 Skills are plain-text playbooks an agent can fetch and follow. Each skill
 lives at /skills/<name>/SKILL.md. Some skills also include references/
 files under /skills/<name>/references/ to load on demand — load only the
