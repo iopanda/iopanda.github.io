@@ -64,9 +64,10 @@ Skills are plain-text playbooks an agent can fetch and follow. Each skill
 lives at /skills/<name>/SKILL.md.
 
 - coding: https://iopanda.github.io/skills/coding/SKILL.md
-  How the author wants coding work done: scope first, sync before
-  starting, small verifiable steps, evidence over claims, and how to
-  report back.
+  How the author wants coding work done: Trellis-managed projects,
+  align before building, spec then plan, test-first feedback loops,
+  sync before starting, small verifiable steps, evidence over claims,
+  and how to report back.
 
 More skills will be added over time. Fetch this file again to see the
 current list.
