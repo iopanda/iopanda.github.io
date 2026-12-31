@@ -68,6 +68,8 @@ lives at /skills/<name>/SKILL.md.
   align before building, spec then plan, test-first feedback loops,
   sync before starting, small verifiable steps, evidence over claims,
   and how to report back.
+- architecture: https://iopanda.github.io/skills/architecture/SKILL.md
+  System design and architecture: requirements and trade-offs first, domain language, deep modules, C4 diagrams, ADRs, failure modes, SLOs, evidence-based reviews.
 
 More skills will be added over time. Fetch this file again to see the
 current list.
