@@ -65,6 +65,14 @@ lives at /skills/<name>/SKILL.md. Some skills also include references/
 files under /skills/<name>/references/ to load on demand — load only the
 ones the task needs; each skill's SKILL.md lists them.
 
+To install all skills into ./.agents/skills:
+
+    curl -fsSL https://iopanda.github.io/skills/install.sh | bash
+
+Pass skill names to install a subset:
+
+    curl -fsSL https://iopanda.github.io/skills/install.sh | bash -s -- coding architecture
+
 - coding: https://iopanda.github.io/skills/coding/SKILL.md
   How the author wants coding work done: Trellis-managed projects,
   align before building, spec then plan, test-first feedback loops,
