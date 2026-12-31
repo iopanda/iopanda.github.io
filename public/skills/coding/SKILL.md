@@ -181,3 +181,10 @@ speed unless design is cared for daily.
   reaching for the framework.
 - Software engineering fundamentals matter more, not less, when an
   agent writes the code.
+
+## References
+Load only the reference the task needs:
+- references/trellis.md — Trellis detection, install guidance, working through .trellis/
+- references/feedback-loops.md — test-first, the loop stack, debugging loop
+- references/review-checklist.md — reviewing your own and others' work
+URLs: https://iopanda.github.io/skills/coding/references/<file>

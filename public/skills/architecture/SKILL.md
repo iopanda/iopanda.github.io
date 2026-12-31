@@ -204,3 +204,11 @@ read beats a thirty-page one that is filed.
   review: small surfaces, honest diagrams, recorded reasons.
 - Understand the mechanism before reaching for the framework.
   Old-school programming, new tools.
+
+## References
+Load only the reference the task needs:
+- references/adr-template.md — when and how to write ADRs, template
+- references/nfr-checklist.md — non-functional requirements with numbers
+- references/patterns.md — pattern selection by forces, anti-patterns
+- references/review.md — evidence-based architecture review procedure
+URLs: https://iopanda.github.io/skills/architecture/references/<file>

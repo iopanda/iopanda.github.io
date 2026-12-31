@@ -61,7 +61,9 @@ Categories (Chinese names as shown on the site):
 ## Skills published here
 
 Skills are plain-text playbooks an agent can fetch and follow. Each skill
-lives at /skills/<name>/SKILL.md.
+lives at /skills/<name>/SKILL.md. Some skills also include references/
+files under /skills/<name>/references/ to load on demand — load only the
+ones the task needs; each skill's SKILL.md lists them.
 
 - coding: https://iopanda.github.io/skills/coding/SKILL.md
   How the author wants coding work done: Trellis-managed projects,
@@ -70,6 +72,12 @@ lives at /skills/<name>/SKILL.md.
   and how to report back.
 - architecture: https://iopanda.github.io/skills/architecture/SKILL.md
   System design and architecture: requirements and trade-offs first, domain language, deep modules, C4 diagrams, ADRs, failure modes, SLOs, evidence-based reviews.
+- design-principles: https://iopanda.github.io/skills/design-principles/SKILL.md
+  Durable decision rules that resolve trade-offs without asking. (Foundation trio after Lauren Tan/poteto: principles decide, goals measure, evidence checks.)
+- project-goals: https://iopanda.github.io/skills/project-goals/SKILL.md
+  Measurable project and subsystem goals with baselines and guardrails; judge work against them.
+- empirical-research: https://iopanda.github.io/skills/empirical-research/SKILL.md
+  Check an idea against evidence before building: falsifiable claim, desk-check vs principles/goals, cheapest falsifying test, recorded verdict.
 
 More skills will be added over time. Fetch this file again to see the
 current list.
