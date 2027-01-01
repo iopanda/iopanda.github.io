@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>iopanda</title>
+    <script>
+      // GitHub Pages 对未知路径返回本页（404），把原始路径转交给 SPA。
+      var l = window.location;
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          '/?/' +
+          l.pathname
+            .slice(1)
+            .split('/')
+            .map(function (s) {
+              return encodeURIComponent(s).replace(/%2F/g, '/');
+            })
+            .join('/') +
+          l.search +
+          l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
