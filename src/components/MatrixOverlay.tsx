@@ -109,7 +109,7 @@ export default function MatrixOverlay({ onDismiss }: Props) {
           {FULL.slice(0, count)}
           {done ? null : <span className="matrix-cursor" aria-hidden="true" />}
         </pre>
-        <p className="matrix-hint">{done ? '点击任意处继续 · Esc 关闭' : '接上了……'}</p>
+        <p className="matrix-hint">{done ? 'click anywhere to continue · Esc to close' : 'tracing…'}</p>
       </div>
     </div>
   );
