@@ -70,6 +70,32 @@ In the new year, I hope to have less empty talk and make more tangible things.
 
 I also hope these small experiments can be of some help to others.
 
+## How to use them
+
+Skills entry point (plain text for agents): https://iopanda.github.io/AGENT.md — send this URL to your agent, and it can use this site as a knowledge base, loading the skills below on demand.
+
+Five skills, direct links:
+
+- coding: https://iopanda.github.io/skills/coding/SKILL.md
+- architecture: https://iopanda.github.io/skills/architecture/SKILL.md
+- design-principles: https://iopanda.github.io/skills/design-principles/SKILL.md
+- project-goals: https://iopanda.github.io/skills/project-goals/SKILL.md
+- empirical-research: https://iopanda.github.io/skills/empirical-research/SKILL.md
+
+One-command install (run in your project directory; it installs only an AGENTS.md, while the skills are referenced by URL and always stay up to date):
+
+```bash
+curl -fsSL https://iopanda.github.io/skills/install.sh | bash
+```
+
+For Claude Code, add `--claude`:
+
+```bash
+curl -fsSL https://iopanda.github.io/skills/install.sh | bash -s -- --claude
+```
+
+Source repository: https://github.com/iopanda/iopanda-skills
+
 Finally, Happy New Year 2027 once again!
 
 May we all stay curious, keep learning, and create something in the new year.

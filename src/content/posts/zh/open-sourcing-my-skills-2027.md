@@ -70,6 +70,32 @@ AI 对行业新手的冲击，可能远比对资深从业者的冲击更大。�
 
 也希望这些小小的尝试，能够给其他人带来一点帮助。
 
+## 怎么用
+
+Skills 入口（给 agent 读的纯文本）：https://iopanda.github.io/AGENT.md —— 把这个地址发给你的 agent，它就能把本站当知识库用，并按需加载下面的 skills。
+
+五个 skill 直达：
+
+- coding：https://iopanda.github.io/skills/coding/SKILL.md
+- architecture：https://iopanda.github.io/skills/architecture/SKILL.md
+- design-principles：https://iopanda.github.io/skills/design-principles/SKILL.md
+- project-goals：https://iopanda.github.io/skills/project-goals/SKILL.md
+- empirical-research：https://iopanda.github.io/skills/empirical-research/SKILL.md
+
+一键安装（在你的项目目录里执行，只装一个 AGENTS.md，skills 按 URL 实时引用、永远是最新版）：
+
+```bash
+curl -fsSL https://iopanda.github.io/skills/install.sh | bash
+```
+
+用 Claude Code 的加 `--claude`：
+
+```bash
+curl -fsSL https://iopanda.github.io/skills/install.sh | bash -s -- --claude
+```
+
+源码仓库：https://github.com/iopanda/iopanda-skills
+
 最后，再次祝大家 2027 年新年快乐！
 
 愿新的一年，大家都能保持好奇，持续学习，有所创造。
